@@ -19,6 +19,8 @@
 <p>
   <a href="https://www.producthunt.com/products/axxess-triaxis?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-axxess-triaxis" target="_blank" rel="noopener noreferrer"><img alt="AXXESS TRIaxis - AI company brain for businesses premium AI prices out  | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1291289&amp;theme=light"></a>
   <a href="https://port4leo-sigma.vercel.app/u/axxess-triaxis"><img alt="PORT4LLEO Builder Score" src="https://port4leo-sigma.vercel.app/api/badge/axxess-triaxis"></a>
+  <!-- Gitalyze value copied from the gitalyze.dev badge on 2026-12-02. Static badge: update the score by hand. -->
+  <a href="https://gitalyze.dev?user=axxess-triaxis"><img alt="Gitalyze GitHub Profile Score: 42/100 (2026-12-02)" src="https://img.shields.io/badge/GitHub_Score-42%2F100-orange?style=for-the-badge&amp;logo=github"></a>
 </p>
 
 <p>

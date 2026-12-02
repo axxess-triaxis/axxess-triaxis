@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <!-- Self-generated card, kept fresh daily by .github/workflows/readme-stats.yml. The public github-readme-stats.vercel.app instance returned HTTP 503 on 2026-12-02 and showed a broken image, so the README no longer depends on it. -->
+  <!-- Self-generated card from .github/workflows/readme-stats.yml, refreshed at end of day only on days with public activity (or on a manual run). The public github-readme-stats.vercel.app instance returned HTTP 503 on 2026-12-02 and showed a broken image, so the README no longer depends on it. -->
   <a href="https://github.com/anuraghazra/github-readme-stats"><img alt="GitHub stats for axxess-triaxis, with rank" src="./profile/stats.svg"></a>
 </p>
 

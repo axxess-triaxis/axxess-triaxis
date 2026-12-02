@@ -12,8 +12,8 @@
 </p>
 
 <p>
-  <!-- Live card from the public github-readme-stats instance. include_all_commits is left off: on 2026-11-18 it returned "Could not fetch total commits". Fallback if the instance is rate-limited or down: src="./profile/stats.svg", kept fresh by .github/workflows/readme-stats.yml (both left in place, unused for now). -->
-  <a href="https://github.com/anuraghazra/github-readme-stats"><img alt="GitHub stats for axxess-triaxis, with rank" src="https://github-readme-stats.vercel.app/api?username=axxess-triaxis&amp;show_icons=true&amp;hide_border=true"></a>
+  <!-- Self-generated card from .github/workflows/readme-stats.yml, refreshed at end of day only on days with public activity (or on a manual run). The public github-readme-stats.vercel.app instance returned HTTP 503 on 2026-12-02 and showed a broken image, so the README no longer depends on it. -->
+  <a href="https://github.com/anuraghazra/github-readme-stats"><img alt="GitHub stats for axxess-triaxis, with rank" src="./profile/stats.svg"></a>
 </p>
 
 <p>

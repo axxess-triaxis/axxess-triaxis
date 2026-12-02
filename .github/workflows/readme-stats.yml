@@ -44,7 +44,10 @@ jobs:
         uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&count_private=true&hide_border=true
+          # Commits come from contribution data (contributionsCollection, plus private contributions via
+          # count_private), not include_all_commits: that flag uses the commit search API, which only sees
+          # default-branch commits and showed 1.8k against 2,404 commit contributions on 2026-12-02.
+          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&hide_border=true
           path: profile/stats.svg
           # README_STATS_TOKEN: fine-grained or classic PAT with repo + read:user, so private work counts.
           # Falls back to public data only until that secret exists.

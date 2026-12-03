@@ -1,0 +1,192 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { after, test } from "node:test";
+import {
+  agentsIn,
+  countLines,
+  countTestCases,
+  isFeatureTitle,
+  isLiveTestFile,
+  isTestFile,
+  isoWeek,
+  maxPerPeriod,
+  monthsBetween,
+  portfolioHackathons,
+  scanRepo,
+  streaks,
+} from "./detectors.mjs";
+
+const roots = [];
+after(() => roots.forEach((root) => rmSync(root, { recursive: true, force: true })));
+
+function tree(files) {
+  const root = mkdtempSync(join(tmpdir(), "ai-stats-"));
+  roots.push(root);
+  for (const [file, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), content);
+  }
+  return root;
+}
+
+test("countLines splits code, comment and blank lines", () => {
+  assert.deepEqual(countLines("// a\nconst x = 1;\n\n/*\n  * doc */\nx();\n", ["//", "/*", "*", "*/"]), { code: 2, comment: 3, blank: 1 });
+  assert.deepEqual(countLines("", ["#"]), { code: 0, comment: 0, blank: 0 });
+});
+
+test("test files, live tests and test cases", () => {
+  assert.ok(isTestFile("src/a.test.ts"));
+  assert.ok(isTestFile("tests/test_api.py"));
+  assert.ok(!isTestFile("src/testing.ts"));
+  assert.ok(isLiveTestFile("scripts/mcp-live-test.mjs"));
+  assert.ok(isLiveTestFile("e2e/login.spec.ts"));
+  assert.ok(!isLiveTestFile("src/a.test.ts"));
+  assert.ok(!isLiveTestFile("tests/integration/stripe.test.ts"), "integration tests often mock the provider");
+  assert.equal(countTestCases("it('a', () => {});\ntest(\"b\", fn);\ntest.each([1])('c', fn);\nfoo.it('x')", "a.test.ts"), 3);
+  assert.equal(countTestCases("def test_a():\n    pass\nasync def test_b():\n  pass\ndef helper(): pass", "test_x.py"), 2);
+});
+
+test("pyproject: dependency strings count, keyword lists do not", async () => {
+  const { dependencies } = await import("./detectors.mjs");
+  const root = tree({
+    "pyproject.toml": '[project]\nkeywords = [\n  "ai agents",\n  "rag",\n]\ndependencies = [\n  "fastapi>=0.110",\n  "langgraph[all] ==0.2",\n  "boto3",\n  "httpx ; python_version>\'3.9\'",\n]\n',
+  });
+  const deps = dependencies(root, ["pyproject.toml"]);
+  for (const dep of ["fastapi", "langgraph", "boto3", "httpx"]) assert.ok(deps.has(dep), dep);
+  for (const word of ["ai", "rag"]) assert.ok(!deps.has(word), `keyword ${word} is not a dependency`);
+  const { pyprojectDependencies } = await import("./detectors.mjs");
+  const poetry = pyprojectDependencies('[tool.poetry]\nname = "x"\ndescription = "y"\n[tool.poetry.dependencies]\npython = "^3.11"\nopenai = "^1"\nlangchain = { version = "0.2", extras = ["all"] }\n[project.optional-dependencies]\ndev = ["pytest>=8", "ruff"]\n[build-system]\nrequires = ["hatchling"]\n');
+  assert.deepEqual([...poetry].sort((a, b) => a.localeCompare(b)), ["hatchling", "langchain", "openai", "pytest", "ruff"]);
+});
+
+test("API tiers: embedded, integrated, live-tested", () => {
+  const root = tree({
+    "package.json": JSON.stringify({ dependencies: { "@anthropic-ai/sdk": "1", stripe: "1", openai: "4" } }),
+    "src/llm.ts": "import Anthropic from '@anthropic-ai/sdk';\nconst c = new Anthropic();",
+    "src/pay.ts": "import Stripe from 'stripe';\nconst s = new Stripe(key);",
+    "scripts/stripe-live-test.mjs": "const s = new Stripe(process.env.KEY);",
+    "src/graph.py": "requests.get('https://graph.facebook.com/v20.0/me')",
+    "e2e/anthropic-live.spec.ts": "test.skip(!process.env.ANTHROPIC_API_KEY, 'needs key'); await page.goto('/chat');",
+    "e2e/unrelated-live.spec.ts": "await page.goto('/twilio-docs');",
+  });
+  const { apis } = scanRepo(root);
+  assert.deepEqual(apis.anthropic, { embedded: true, integrated: true, liveTested: true }, "live test that needs the provider key");
+  assert.deepEqual(apis.stripe, { embedded: true, integrated: true, liveTested: true });
+  assert.deepEqual(apis.openai, { embedded: true, integrated: false, liveTested: false });
+  assert.deepEqual(apis.meta, { embedded: false, integrated: true, liveTested: false });
+  assert.equal(apis.twilio, undefined);
+});
+
+test("scanRepo counts languages, tests, stack, models, plugins, apps and walkthroughs", () => {
+  const root = tree({
+    "requirements.txt": "langgraph==0.2\nboto3>=1\n# comment\ntorch\nlangsmith\n",
+    "app/main.py": "# entry\nimport boto3\nMODEL = 'claude-sonnet-4-5'\nb = boto3.client('bedrock-runtime')\n",
+    "tests/test_main.py": "def test_ok():\n    assert True\n",
+    "node_modules/x/index.js": "ignored()",
+    "web/next.config.mjs": "export default {}",
+    "web/package.json": JSON.stringify({ dependencies: { next: "15", react: "19", "@capacitor/core": "6" } }),
+    "web/android/app/build.gradle": 'android { defaultConfig { applicationId "com.example.app" } }',
+    "web/capacitor.config.ts": "export default { appId: 'com.example.native', webDir: 'out' }",
+    "web/ios/App/App.xcodeproj/project.pbxproj": "PRODUCT_BUNDLE_IDENTIFIER = com.example.ios;",
+    "web/ios/App/App/Info.plist": "<plist/>",
+    "config/models.ts": "const m = ['openai.gpt-oss-20b-1:0', 'gpt-oss-20b'];",
+    "README.md": "Get it on https://play.google.com/store/apps/details?id=com.example.app",
+    ".claude-plugin/plugin.json": "{}",
+    "skills/audit/SKILL.md": "---\nname: audit\n---",
+    "mcp/server.ts": "import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\nserver.registerTool('a', {}, fn);\nserver.registerTool('b', {}, fn);",
+    "docs/LIVE_WALKTHROUGH_2026_11_01.md": "# Walkthrough",
+    ".github/workflows/codeql.yml": "name: CodeQL",
+    ".github/dependabot.yml": "version: 2",
+    "notebooks/eda.ipynb": JSON.stringify({ cells: [{ cell_type: "code", source: ["import pandas\n", "x = 1\n"] }, { cell_type: "markdown", source: "hi" }] }),
+  });
+  const scan = scanRepo(root);
+  assert.equal(scan.languages.Python.code, 5);
+  assert.equal(scan.languages.Python.comment, 1);
+  assert.equal(scan.languages["Jupyter Notebook"].code, 2);
+  assert.equal(scan.notebooks, 1);
+  assert.equal(scan.tests.files, 1);
+  assert.equal(scan.tests.cases, 1);
+  assert.ok(!Object.keys(scan.languages).some((language) => scan.languages[language].files > 10), "node_modules is skipped");
+  for (const item of ["Next.js", "React", "Capacitor", "GitHub Actions"]) assert.ok(scan.stack.includes(item), item);
+  assert.ok(scan.agentFrameworks.includes("LangGraph"));
+  assert.ok(scan.agentFrameworks.includes("Model Context Protocol") === false);
+  assert.ok(scan.mlTooling.includes("PyTorch"));
+  assert.ok(scan.observability.includes("LangSmith"));
+  assert.deepEqual(scan.models, ["claude-sonnet-4-5", "gpt-oss-20b"]);
+  assert.deepEqual(scan.apps.androidIds.sort((a, b) => a.localeCompare(b)), ["com.example.app", "com.example.native"]);
+  assert.deepEqual(scan.apps.iosBundleIds.sort((a, b) => a.localeCompare(b)), ["com.example.ios", "com.example.native"]);
+  assert.equal(scan.apis.bedrock.integrated, true);
+  assert.equal(scan.plugins.claudePlugins.length, 1);
+  assert.equal(scan.plugins.claudeSkills.length, 1);
+  assert.equal(scan.plugins.mcpServers.length, 1);
+  assert.equal(scan.plugins.mcpTools, 2);
+  assert.equal(scan.apps.androidProject, true);
+  assert.deepEqual(scan.apps.playStore, ["com.example.app"]);
+  assert.deepEqual(scan.walkthroughs, ["docs/LIVE_WALKTHROUGH_2026_11_01.md"]);
+  assert.equal(scan.codeql, true);
+  assert.equal(scan.dependabot, true);
+});
+
+test("agent attribution from trailers and authors", () => {
+  assert.deepEqual(agentsIn("fix: x\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>"), ["Claude"]);
+  assert.deepEqual(agentsIn("🤖 Generated with [Claude Code](https://claude.com/claude-code)"), ["Claude"]);
+  assert.deepEqual(agentsIn("feat: y", "chatgpt-codex-connector[bot]"), ["Codex"]);
+  assert.deepEqual(agentsIn("plain commit", "someone"), []);
+});
+
+test("maxPerPeriod finds the busiest day, week and month in IST", () => {
+  const items = [
+    { at: "2026-11-30T20:00:00Z", key: "a" }, // 2026-12-01 01:30 IST
+    { at: "2026-12-01T04:00:00Z", key: "b" },
+    { at: "2026-12-01T05:00:00Z", key: "b" },
+    { at: "2026-11-20T05:00:00Z", key: "c" },
+  ];
+  const result = maxPerPeriod(items);
+  assert.deepEqual(result.day, { count: 2, period: "2026-12-01" });
+  assert.equal(result.month.period, "2026-12");
+  assert.equal(maxPerPeriod([{ at: "2026-12-01T00:00:00Z" }, { at: "2026-12-01T01:00:00Z" }]).day.count, 2);
+  assert.equal(isoWeek(new Date("2026-12-03T00:00:00Z")), "2026-W49");
+});
+
+test("streaks, months and titles", () => {
+  const days = [
+    { date: "2026-11-28", count: 1 },
+    { date: "2026-11-29", count: 0 },
+    { date: "2026-11-30", count: 2 },
+    { date: "2026-12-01", count: 1 },
+    { date: "2026-12-02", count: 3 },
+    { date: "2026-12-03", count: 0 },
+  ];
+  assert.deepEqual(streaks(days, "2026-12-03"), { current: 3, longest: 3 });
+  assert.equal(monthsBetween("2025-03-15T00:00:00Z", "2026-12-03T00:00:00Z"), 20);
+  assert.ok(isFeatureTitle("feat(rag): OpenNLP"));
+  assert.ok(isFeatureTitle("feat!: breaking"));
+  assert.ok(!isFeatureTitle("fix: feature flag"));
+  assert.deepEqual(
+    portfolioHackathons("# x\nhackathons:\n  - name: A Hack\n    repo: r\n  # - name: Hidden\n  - name: \"B Hack\"\nother:\n  - name: Not\n"),
+    ["A Hack", "B Hack"],
+  );
+});
+
+test("review round 3: C pointer lines are code, block comment bodies are comments", () => {
+  const prefixes = ["//", "/*", "*", "*/"];
+  assert.deepEqual(countLines("*ptr = value;\n/* a\n * b\n */\nx();\n", prefixes), { code: 2, comment: 3, blank: 0 });
+  assert.deepEqual(countLines("/** doc */\n*p = 1;\n", prefixes), { code: 1, comment: 1, blank: 0 });
+});
+
+test("review round 3: .cjs sources are scanned for APIs", () => {
+  const root = tree({ "src/payments.cjs": "const Stripe = require('stripe');\nconst s = new Stripe(key);" });
+  assert.equal(scanRepo(root).apis.stripe?.integrated, true);
+});
+
+test("review round 3: a claude[bot] commit author counts without a trailer", () => {
+  assert.deepEqual(agentsIn("fix: x", "claude[bot] <209825114+claude[bot]@users.noreply.github.com>"), ["Claude"]);
+  assert.deepEqual(agentsIn("fix: x", "claude[bot]"), ["Claude"]);
+  assert.deepEqual(agentsIn("fix: x", "Jane Claudette <j@x.com>"), []);
+});
+
+test("review round 4: test.each with nested calls counts once", () => {
+  assert.equal(countTestCases("test.each(makeCases())('case %s', fn);\nit.each([[1, 2]])('x', fn);\ntest('plain', fn);\n", "a.test.ts"), 3);
+});

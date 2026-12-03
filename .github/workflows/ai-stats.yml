@@ -1,0 +1,90 @@
+name: AI stats
+
+on:
+  schedule:
+    - cron: "45 17 * * *" # end of day, 23:15 IST, after the Metrics and Readme stats workflows
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/ai-stats/**"
+      - ".github/workflows/ai-stats.yml"
+
+permissions:
+  contents: read
+
+concurrency: ai-stats
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test the scripts
+        run: node --test "scripts/ai-stats/*.test.mjs"
+
+  activity:
+    # End of day, only on days the account was active (same gate as readme-stats.yml). Manual runs always go
+    # ahead, and so does a failed check.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      active: ${{ steps.check.outputs.active }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/readme-activity.mjs active --owner "$GITHUB_REPOSITORY_OWNER" || echo "active=true" >> "$GITHUB_OUTPUT"
+
+  stats:
+    # Not run on pull requests: a full collection clones every repository and needs secrets that fork PRs do not
+    # get. PRs run the tests only; run this workflow by hand on the branch for an end-to-end check.
+    needs: [test, activity]
+    if: github.event_name != 'schedule' || needs.activity.outputs.active == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # commit profile/ai-stats.json and the generated SVGs
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Collect
+        env:
+          # METRICS_KEY: classic PAT with repo + read:user (already used by metrics.yml) so private repositories,
+          # private contributions and Dependabot alerts count. Without it, public data only.
+          GITHUB_TOKEN: ${{ secrets.METRICS_KEY || github.token }}
+          # Optional. Each source shows "not tracked" until its secret exists.
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: ${{ vars.LANGSMITH_ENDPOINT }}
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: node scripts/ai-stats/collect.mjs --owner "$GITHUB_REPOSITORY_OWNER" --out profile/ai-stats.json
+
+      - name: Render
+        run: node scripts/ai-stats/render.mjs --in profile/ai-stats.json --out profile
+
+      - name: Summary
+        run: |
+          {
+            echo "## AI stats"
+            echo
+            echo "| Metric | Status | Value |"
+            echo "|---|---|---|"
+            node -e 'const m=require("./profile/ai-stats.json").metrics;for(const [k,v] of Object.entries(m))console.log(`| ${k} | ${v.status} | ${v.status==="ok"?JSON.stringify(v.value).slice(0,80).replace(/\|/g,"/"):(v.reason??v.error??"")} |`)'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/ai-stats.json profile/ai-stats.svg profile/ai-stats-dark.svg profile/badges
+          git commit -m "Update AI stats" || exit 0
+          git pull --rebase
+          git push

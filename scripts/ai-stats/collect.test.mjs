@@ -1,0 +1,173 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { checkToken, git, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+
+test("cursor pagination follows rel=next", () => {
+  const header =
+    '<https://api.github.com/repos/o/r/dependabot/alerts?per_page=100&after=Y3Vyc29y>; rel="next", <https://api.github.com/repos/o/r/dependabot/alerts?per_page=100&before=YQ>; rel="prev"';
+  assert.equal(nextLink(header), "https://api.github.com/repos/o/r/dependabot/alerts?per_page=100&after=Y3Vyc29y");
+  assert.equal(nextLink('<https://x>; rel="prev"'), null);
+  assert.equal(nextLink(null), null);
+});
+
+test("private repository names never reach the public JSON", () => {
+  const result = {
+    scannedRepos: ["public-app", "SecretLab"],
+    errors: [{ repo: "me/SecretLab", error: "x" }],
+    m: { files: ["SecretLab/docs/a.md"], urls: ["https://secretlab-ed6tpbso5.vercel.app", "https://secretlab.example.com"] },
+  };
+  const out = JSON.stringify(hidePrivateNames(result, ["SecretLab"]));
+  assert.ok(!/secretlab/i.test(out), out);
+  assert.ok(out.includes("public-app"));
+  assert.ok(out.includes("me/(private repository)"));
+  assert.ok(out.includes("https://(private repository)-ed6tpbso5.vercel.app"));
+});
+
+test("a token GitHub rejects is dropped, so the run continues with public data", async () => {
+  const previous = { token: process.env.GITHUB_TOKEN, fetch: globalThis.fetch };
+  try {
+    process.env.GITHUB_TOKEN = TOKEN;
+    globalThis.fetch = async () => new Response("{}", { status: 401 });
+    assert.equal(await checkToken(), "rejected");
+    assert.equal(process.env.GITHUB_TOKEN, "");
+    process.env.GITHUB_TOKEN = TOKEN;
+    globalThis.fetch = async () => new Response("{}", { status: 200 });
+    assert.equal(await checkToken(), "valid");
+    assert.equal(process.env.GITHUB_TOKEN, TOKEN);
+    delete process.env.GITHUB_TOKEN;
+    assert.equal(await checkToken(), "none");
+  } finally {
+    globalThis.fetch = previous.fetch;
+    if (previous.token === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = previous.token;
+  }
+});
+
+const TOKEN = "ghp_regressionTestToken0123456789abcdef";
+const forms = [TOKEN, Buffer.from(`x-access-token:${TOKEN}`).toString("base64")];
+
+test("a failing git command never puts the token, or its base64, in the error", () => {
+  const previous = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = TOKEN;
+  const dir = mkdtempSync(join(tmpdir(), "ai-stats-leak-"));
+  try {
+    assert.throws(
+      () => git(["clone", "--quiet", "https://127.0.0.1:9/none.git", join(dir, "x")]),
+      (error) => {
+        for (const form of forms) assert.ok(!String(error.message).includes(form), "token leaked into error.message");
+        for (const form of forms) assert.ok(!String(error.stack).includes(form), "token leaked into error.stack");
+        assert.match(error.message, /^git clone failed/);
+        return true;
+      },
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    if (previous === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = previous;
+  }
+});
+
+test("redact removes tokens, their base64 and basic auth headers", () => {
+  const previous = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = TOKEN;
+  try {
+    const text = `a ${forms[0]} b ${forms[1]} c Authorization: Basic Zm9vOmJhcg== d gho_abcdefghijklmnopqrstuvwxyz0123456789 e`;
+    const out = redact(text);
+    for (const form of forms) assert.ok(!out.includes(form));
+    assert.ok(!out.includes("Zm9vOmJhcg=="));
+    assert.ok(!out.includes("gho_abcdefghijklmnopqrstuvwxyz0123456789"));
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = previous;
+  }
+});
+
+test("review round 3: private names are replaced in data values only, never in keys or structural fields", () => {
+  const result = {
+    tokenStatus: "valid",
+    metrics: {
+      stack: { status: "ok", value: ["stack"], items: ["stack/README.md"], unit: "%" },
+      loc: { status: "ok", value: 1, best: { period: "2026-W49", count: 2 } },
+    },
+  };
+  const out = hidePrivateNames(result, ["stack", "ok", "valid", "2026-W49"]);
+  assert.deepEqual(Object.keys(out.metrics), ["stack", "loc"], "keys kept");
+  assert.equal(out.metrics.loc.status, "ok", "structural field kept");
+  assert.equal(out.tokenStatus, "valid", "structural field kept");
+  assert.equal(out.metrics.loc.best.period, "2026-W49", "structural field kept");
+  assert.deepEqual(out.metrics.stack.value, ["(private repository)"]);
+  assert.deepEqual(out.metrics.stack.items, ["(private repository)/README.md"]);
+});
+
+test("review round 3: log lines never carry a private repository name", () => {
+  assert.equal(repoLabel({ full_name: "me/secret", private: true }), "(private repository)");
+  assert.equal(repoLabel({ full_name: "me/open", private: false }), "me/open");
+});
+
+// ---- review round 4 ----
+import { ciMetric, gh, linkPages, maskText, setPrivateNames } from "./collect.mjs";
+
+const withFetch = async (impl, fn) => {
+  const previous = globalThis.fetch;
+  globalThis.fetch = impl;
+  try {
+    return await fn();
+  } finally {
+    globalThis.fetch = previous;
+  }
+};
+
+test("review round 4: every log or error text masks private repository names, API paths included", () => {
+  setPrivateNames(["Secret-Lab"]);
+  try {
+    assert.equal(maskText("GitHub 502 for /repos/me/secret-lab/releases"), "GitHub 502 for /repos/me/(private repository)/releases");
+    assert.equal(maskText("clone me/open-app"), "clone me/open-app");
+  } finally {
+    setPrivateNames([]);
+  }
+});
+
+test("review round 4: a rate-limited 403 is retried, not treated as 'not readable'", async () => {
+  let calls = 0;
+  const result = await withFetch(
+    async () => {
+      calls += 1;
+      return calls === 1
+        ? new Response("{}", { status: 403, headers: { "retry-after": "1" } })
+        : new Response("[1,2]", { status: 200 });
+    },
+    () => gh("/repos/o/r/releases", { allow: [403, 404] }),
+  );
+  assert.deepEqual(result, [1, 2]);
+  assert.equal(calls, 2);
+});
+
+test("review round 4: paging that hits the cap with more pages left fails instead of truncating", async () => {
+  const page = () => new Response("[1]", { status: 200, headers: { link: '<https://api.github.com/x?page=9>; rel="next"' } });
+  await assert.rejects(() => withFetch(async () => page(), () => linkPages("/x", 2)), /page cap/);
+});
+
+test("review round 4: a 403 after successful pages is a failure, not a clean empty result", async () => {
+  let calls = 0;
+  await assert.rejects(
+    () =>
+      withFetch(async () => {
+        calls += 1;
+        return calls === 1
+          ? new Response("[1]", { status: 200, headers: { link: '<https://api.github.com/x?page=2>; rel="next"' } })
+          : new Response("{}", { status: 403 });
+      }, () => linkPages("/x")),
+    /403/,
+  );
+});
+
+test("review round 4: CI metric with failed run calls is unavailable or partial, never 'no runs'", () => {
+  assert.equal(ciMetric({ success: 0, failure: 0 }, ["a"]).status, "unavailable");
+  assert.equal(ciMetric({ success: 0, failure: 0 }, []).status, "not_tracked");
+  const partial = ciMetric({ success: 9, failure: 1 }, ["a"]);
+  assert.equal(partial.value, 90);
+  assert.deepEqual(partial.partial, ["a"]);
+});

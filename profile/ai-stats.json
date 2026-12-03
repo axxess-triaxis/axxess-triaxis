@@ -1,0 +1,647 @@
+{
+  "owner": "axxess-triaxis",
+  "generatedAt": "2026-12-03T18:20:39.451Z",
+  "viewer": "axxess-triaxis",
+  "tokenStatus": "valid",
+  "scannedRepos": [
+    "axxess-triaxis",
+    "AXXESSTRIAXIS",
+    "asura",
+    "pulsemesh",
+    "Linksmarty",
+    "triaxis-ventures",
+    "codespaces-react",
+    "Roadslug",
+    "STILL",
+    "callismatic",
+    "Omnidamus",
+    "Picketty",
+    "GALL-e-LEO",
+    "repowatch-app",
+    "CopperNick-Vision",
+    "geoint-x",
+    "RepoWatch",
+    "port4lleo",
+    "(private repository)"
+  ],
+  "errors": [],
+  "metrics": {
+    "apisLiveTested": {
+      "status": "ok",
+      "value": 2,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; provider used in a live, e2e or smoke test or script",
+      "items": [
+        "GitHub",
+        "LangSmith"
+      ]
+    },
+    "apisIntegratedNotLiveTested": {
+      "status": "ok",
+      "value": 24,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; used in source, no live test",
+      "items": [
+        "Amazon Bedrock",
+        "Anthropic",
+        "AWS (other services)",
+        "Firebase",
+        "Google Cloud (other)",
+        "Google Gemini / Vertex",
+        "Google Workspace (Gmail, Drive)",
+        "Groq",
+        "Kaggle",
+        "Linear",
+        "Meta WhatsApp / Graph",
+        "Microsoft Graph",
+        "MLflow",
+        "OpenAI",
+        "PostHog",
+        "Resend",
+        "SendGrid",
+        "Sentry",
+        "SerpApi",
+        "Slack",
+        "Speechmatics",
+        "Supabase",
+        "Twilio",
+        "Vercel API"
+      ]
+    },
+    "apisIntegrated": {
+      "status": "ok",
+      "value": 26,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; client or endpoint used in non-test source",
+      "items": [
+        "Amazon Bedrock",
+        "Anthropic",
+        "AWS (other services)",
+        "Firebase",
+        "GitHub",
+        "Google Cloud (other)",
+        "Google Gemini / Vertex",
+        "Google Workspace (Gmail, Drive)",
+        "Groq",
+        "Kaggle",
+        "LangSmith",
+        "Linear",
+        "Meta WhatsApp / Graph",
+        "Microsoft Graph",
+        "MLflow",
+        "OpenAI",
+        "PostHog",
+        "Resend",
+        "SendGrid",
+        "Sentry",
+        "SerpApi",
+        "Slack",
+        "Speechmatics",
+        "Supabase",
+        "Twilio",
+        "Vercel API"
+      ]
+    },
+    "apisEmbedded": {
+      "status": "ok",
+      "value": 27,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; SDK declared in a manifest or used in source",
+      "items": [
+        "Amazon Bedrock",
+        "Anthropic",
+        "AssemblyAI",
+        "AWS (other services)",
+        "Firebase",
+        "GitHub",
+        "Google Cloud (other)",
+        "Google Gemini / Vertex",
+        "Google Workspace (Gmail, Drive)",
+        "Groq",
+        "Kaggle",
+        "LangSmith",
+        "Linear",
+        "Meta WhatsApp / Graph",
+        "Microsoft Graph",
+        "MLflow",
+        "OpenAI",
+        "PostHog",
+        "Resend",
+        "SendGrid",
+        "Sentry",
+        "SerpApi",
+        "Slack",
+        "Speechmatics",
+        "Supabase",
+        "Twilio",
+        "Vercel API"
+      ],
+      "declaredOnly": [
+        "AssemblyAI"
+      ]
+    },
+    "loc": {
+      "status": "ok",
+      "value": 164705,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; non-blank, non-comment lines, YAML/HTML/CSS left out",
+      "withMarkupAndConfig": 171250,
+      "comments": 9959,
+      "topLanguages": [
+        {
+          "language": "TypeScript",
+          "code": 109626,
+          "share": 64
+        },
+        {
+          "language": "Python",
+          "code": 41487,
+          "share": 24.2
+        },
+        {
+          "language": "SQL",
+          "code": 6537,
+          "share": 3.8
+        },
+        {
+          "language": "YAML",
+          "code": 5205,
+          "share": 3
+        },
+        {
+          "language": "JavaScript",
+          "code": 4562,
+          "share": 2.7
+        },
+        {
+          "language": "C#",
+          "code": 1185,
+          "share": 0.7
+        },
+        {
+          "language": "CSS",
+          "code": 783,
+          "share": 0.5
+        },
+        {
+          "language": "HTML",
+          "code": 557,
+          "share": 0.3
+        }
+      ]
+    },
+    "testFiles": {
+      "status": "ok",
+      "value": 604,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03"
+    },
+    "testCases": {
+      "status": "ok",
+      "value": 3505,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; one per it()/test()/def test_ call site"
+    },
+    "liveTestFiles": {
+      "status": "ok",
+      "value": 31,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03"
+    },
+    "ciSuccessRate30d": {
+      "status": "ok",
+      "value": 79,
+      "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
+      "unit": "%",
+      "runs": {
+        "success": 1009,
+        "failure": 268
+      },
+      "partial": []
+    },
+    "workflows": {
+      "status": "ok",
+      "value": 38,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03"
+    },
+    "contributions": {
+      "status": "ok",
+      "value": 3034,
+      "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
+      "commits": 2428,
+      "pullRequests": 506,
+      "reviews": 40,
+      "issues": 35,
+      "repositories": 24,
+      "private": 0,
+      "calendar": 3034,
+      "activeDays": 111,
+      "streak": {
+        "current": 4,
+        "longest": 31
+      }
+    },
+    "apiCallsLangsmith": {
+      "status": "not_tracked",
+      "value": null,
+      "reason": "LANGSMITH_API_KEY not set"
+    },
+    "apiCallsPosthog": {
+      "status": "not_tracked",
+      "value": null,
+      "reason": "POSTHOG_PERSONAL_API_KEY or POSTHOG_PROJECT_ID not set"
+    },
+    "codebaseMb": {
+      "status": "ok",
+      "value": 8.7,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; bytes of counted source files",
+      "repoDiskMb": 123.6
+    },
+    "appsWeb": {
+      "status": "ok",
+      "value": 2,
+      "source": "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time",
+      "live": [
+        "https://axxess-triaxis.github.io/asura",
+        "https://axxess-triaxis.github.io/RepoWatch"
+      ],
+      "notLive": [
+        {
+          "url": "https://investor.triaxisventures.com",
+          "status": 402
+        },
+        {
+          "url": "https://triaxis-product-investor-demo-kr8mmsmgt.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://axxesstriaxis-ed6tpbso5.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://triaxis-product-investor-demo-tlwtdaoq4.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://triaxis-www-frontend-import-84t1otvtm.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://repowatch-app-y936-nruiuhyri.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://repowatch-q2lu6fid3-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://geoint-x.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://frontend-8ry8okm2c-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://geoint-i3y6tqtis-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://frontend-fhr68ft9j-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 404
+        },
+        {
+          "url": "https://port4leo-4fi35qndx-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://builderscore-pg1647qos.vercel.app",
+          "status": 402
+        }
+      ],
+      "partial": []
+    },
+    "appsAndroid": {
+      "status": "ok",
+      "value": 1,
+      "source": "Play Store links and Android application IDs found in repos, listing answering 200 at collection time",
+      "ids": [
+        "com.triaxis.axxess"
+      ],
+      "checked": [
+        "com.triaxis.axxess"
+      ],
+      "androidProjects": [
+        "AXXESSTRIAXIS"
+      ]
+    },
+    "appsIos": {
+      "status": "ok",
+      "value": 0,
+      "source": "App Store links and iOS bundle IDs found in repos, listed by the iTunes lookup API at collection time",
+      "ids": [],
+      "checked": [
+        "com.triaxis.axxess"
+      ],
+      "iosProjects": [
+        "AXXESSTRIAXIS"
+      ]
+    },
+    "appsGithubReleases": {
+      "status": "ok",
+      "value": 2,
+      "source": "own repositories with at least one published GitHub Release",
+      "repos": [
+        "AXXESSTRIAXIS",
+        "geoint-x"
+      ],
+      "releases": 2,
+      "partial": []
+    },
+    "pluginsAnthropic": {
+      "status": "ok",
+      "value": 10,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; .claude-plugin/plugin.json and SKILL.md files",
+      "plugins": 2,
+      "skills": 8
+    },
+    "pluginsOpenai": {
+      "status": "ok",
+      "value": 0,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; .codex-plugin manifests and ai-plugin.json",
+      "codexPlugins": 0,
+      "manifests": 0
+    },
+    "mcpServers": {
+      "status": "ok",
+      "value": 5,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; files that start an MCP server",
+      "tools": 14
+    },
+    "featuresReleased": {
+      "status": "ok",
+      "value": 71,
+      "source": "merged pull requests by the owner titled feat: (Conventional Commits)",
+      "last30Days": 38,
+      "releases": 2
+    },
+    "mergedPullRequests": {
+      "status": "ok",
+      "value": 452,
+      "source": "GitHub search is:pr is:merged author:owner",
+      "last30Days": 174
+    },
+    "walkthroughs": {
+      "status": "ok",
+      "value": 4,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; docs named *walkthrough*",
+      "files": [
+        "AXXESSTRIAXIS/docs/PRODUCT_WALKTHROUGH.md",
+        "AXXESSTRIAXIS/docs/qa-artifacts/QA3_READINESS_2026_07_24/QA3_MANUAL_WALKTHROUGH_SCRIPT.md",
+        "AXXESSTRIAXIS/docs/readiness/ANDROID_BETA_0_9_V3_WALKTHROUGH_TRIAGE_2026_08_24.md",
+        "AXXESSTRIAXIS/docs/readiness/TENANT_PARTITIONING_LIVE_TWO_TENANT_WALKTHROUGH_2026_07_28.md"
+      ]
+    },
+    "agentsGithub": {
+      "status": "ok",
+      "value": {
+        "commits": {
+          "day": {
+            "count": 52,
+            "period": "2026-11-25"
+          },
+          "week": {
+            "count": 148,
+            "period": "2026-W32"
+          },
+          "month": {
+            "count": 332,
+            "period": "2026-08"
+          }
+        },
+        "pullRequests": {
+          "day": {
+            "count": 22,
+            "period": "2026-11-25"
+          },
+          "week": {
+            "count": 47,
+            "period": "2026-W47"
+          },
+          "month": {
+            "count": 142,
+            "period": "2026-11"
+          }
+        },
+        "distinctAgents": {
+          "day": {
+            "count": 2,
+            "period": "2026-08-22"
+          },
+          "week": {
+            "count": 2,
+            "period": "2026-W48"
+          },
+          "month": {
+            "count": 2,
+            "period": "2026-11"
+          }
+        }
+      },
+      "source": "commit trailers and PR bodies naming an AI agent (Co-Authored-By, Generated with, agent bot authors); periods in IST",
+      "agents": [
+        "Claude",
+        "Copilot"
+      ],
+      "agentCommits": 1051,
+      "agentPullRequests": 354
+    },
+    "agentsLocal": {
+      "status": "ok",
+      "value": {
+        "distinct": {
+          "day": {
+            "count": 25,
+            "period": "2026-11-26"
+          },
+          "week": {
+            "count": 38,
+            "period": "2026-W49"
+          },
+          "month": {
+            "count": 48,
+            "period": "2026-11"
+          }
+        },
+        "concurrent": {
+          "count": 13,
+          "at": "2026-11-30"
+        }
+      },
+      "source": "profile/agents-local.json (local transcripts, counts only)",
+      "asOf": "2026-12-03T11:44:52.099Z",
+      "tools": {
+        "Claude Code": 106
+      },
+      "sessions": 106
+    },
+    "codingHours": {
+      "status": "not_tracked",
+      "value": null,
+      "reason": "WAKATIME_API_KEY not set"
+    },
+    "monthsOnGithub": {
+      "status": "ok",
+      "value": 5,
+      "source": "GitHub account created_at",
+      "createdAt": "2026-07-02T06:30:23Z"
+    },
+    "stack": {
+      "status": "ok",
+      "value": [
+        "Apache OpenNLP",
+        "AWS CDK",
+        "AWS Lambda",
+        "AWS SAM",
+        "Capacitor",
+        "Docker",
+        "FastAPI",
+        "GitHub Actions",
+        "Next.js",
+        "Playwright",
+        "PostgreSQL",
+        "pytest",
+        "React",
+        "React Native / Expo",
+        "Render",
+        "Supabase",
+        "Tailwind CSS",
+        "Terraform",
+        "Vercel",
+        "Vite",
+        "Vitest"
+      ],
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; manifests and config files",
+      "languages": [
+        "TypeScript",
+        "Python",
+        "SQL",
+        "YAML",
+        "JavaScript",
+        "C#",
+        "CSS",
+        "HTML"
+      ]
+    },
+    "agentFrameworks": {
+      "status": "ok",
+      "value": [
+        "LangChain",
+        "LangGraph",
+        "Model Context Protocol",
+        "Strands Agents"
+      ],
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; dependencies"
+    },
+    "vectorStores": {
+      "status": "ok",
+      "value": [
+        "pgvector"
+      ],
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; dependencies and SQL"
+    },
+    "mlTooling": {
+      "status": "ok",
+      "value": [
+        "Kaggle",
+        "MLflow",
+        "NumPy",
+        "pandas",
+        "PyTorch",
+        "Rasterio / GDAL",
+        "Weights & Biases"
+      ],
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; dependencies"
+    },
+    "observability": {
+      "status": "ok",
+      "value": [
+        "LangSmith",
+        "PostHog",
+        "Sentry"
+      ],
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; dependencies and guardrail calls"
+    },
+    "models": {
+      "status": "ok",
+      "value": [
+        "amazon.nova-lite-v1:0",
+        "amazon.nova-pro-v1:0",
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-4-6",
+        "deepseek-chat",
+        "deepseek-v4.1-flash",
+        "gemini-3.8-flash",
+        "gpt-2",
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-oss-120b",
+        "gpt-oss-20b",
+        "qwen3-max-thinking",
+        "qwen3.6-27b",
+        "qwen3.8-27b"
+      ],
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; model IDs named in source and config"
+    },
+    "notebooks": {
+      "status": "ok",
+      "value": 2,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03"
+    },
+    "agentInstructionFiles": {
+      "status": "ok",
+      "value": 3,
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; CLAUDE.md, AGENTS.md, GEMINI.md"
+    },
+    "security": {
+      "status": "ok",
+      "value": {
+        "codeql": 2,
+        "dependabot": 1,
+        "repos": 19
+      },
+      "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; CodeQL workflow and dependabot.yml present",
+      "openDependabotAlerts": 20,
+      "alertReposReadable": 2,
+      "partial": []
+    },
+    "hackathons": {
+      "status": "ok",
+      "value": 8,
+      "source": "portfolio.yml hackathons plus repositories with a hackathon topic",
+      "portfolio": [
+        "Agents for Humans Hackathon",
+        "Call-E Hackathon"
+      ],
+      "topicRepos": [
+        "Omnidamus",
+        "Picketty",
+        "GALL-e-LEO",
+        "CopperNick-Vision",
+        "RepoWatch",
+        "port4lleo"
+      ]
+    },
+    "repositories": {
+      "status": "ok",
+      "value": 24,
+      "source": "GitHub /user/repos (owner)",
+      "own": 19,
+      "forks": 5,
+      "private": 1
+    },
+    "stars": {
+      "status": "ok",
+      "value": 1,
+      "source": "own repositories"
+    },
+    "followers": {
+      "status": "ok",
+      "value": 1,
+      "source": "GitHub /users/:owner"
+    }
+  }
+}

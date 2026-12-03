@@ -1,7 +1,8 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-03T11:56:20.734Z",
+  "generatedAt": "2026-12-03T12:02:27.614Z",
   "viewer": "axxess-triaxis",
+  "tokenStatus": "valid",
   "scannedRepos": [
     "axxess-triaxis",
     "Linksmarty",
@@ -39,9 +40,9 @@
       "value": 24,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; used in source, no live test",
       "items": [
-        "AWS (other services)",
         "Amazon Bedrock",
         "Anthropic",
+        "AWS (other services)",
         "Firebase",
         "Google Cloud (other)",
         "Google Gemini / Vertex",
@@ -49,9 +50,9 @@
         "Groq",
         "Kaggle",
         "Linear",
-        "MLflow",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
+        "MLflow",
         "OpenAI",
         "PostHog",
         "Resend",
@@ -70,9 +71,9 @@
       "value": 26,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; client or endpoint used in non-test source",
       "items": [
-        "AWS (other services)",
         "Amazon Bedrock",
         "Anthropic",
+        "AWS (other services)",
         "Firebase",
         "GitHub",
         "Google Cloud (other)",
@@ -82,9 +83,9 @@
         "Kaggle",
         "LangSmith",
         "Linear",
-        "MLflow",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
+        "MLflow",
         "OpenAI",
         "PostHog",
         "Resend",
@@ -103,10 +104,10 @@
       "value": 27,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; SDK declared in a manifest or used in source",
       "items": [
-        "AWS (other services)",
         "Amazon Bedrock",
         "Anthropic",
         "AssemblyAI",
+        "AWS (other services)",
         "Firebase",
         "GitHub",
         "Google Cloud (other)",
@@ -116,9 +117,9 @@
         "Kaggle",
         "LangSmith",
         "Linear",
-        "MLflow",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
+        "MLflow",
         "OpenAI",
         "PostHog",
         "Resend",
@@ -196,16 +197,16 @@
     },
     "liveTestFiles": {
       "status": "ok",
-      "value": 32,
+      "value": 31,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03"
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 87.2,
+      "value": 87.3,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 491,
+        "success": 494,
         "failure": 72
       }
     },
@@ -487,10 +488,10 @@
     "stack": {
       "status": "ok",
       "value": [
+        "Apache OpenNLP",
         "AWS CDK",
         "AWS Lambda",
         "AWS SAM",
-        "Apache OpenNLP",
         "Capacitor",
         "Docker",
         "FastAPI",
@@ -498,6 +499,7 @@
         "Next.js",
         "Playwright",
         "PostgreSQL",
+        "pytest",
         "React",
         "React Native / Expo",
         "Render",
@@ -506,8 +508,7 @@
         "Terraform",
         "Vercel",
         "Vite",
-        "Vitest",
-        "pytest"
+        "Vitest"
       ],
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; manifests and config files",
       "languages": [
@@ -544,9 +545,9 @@
         "Kaggle",
         "MLflow",
         "NumPy",
+        "pandas",
         "PyTorch",
-        "Rasterio / GDAL",
-        "pandas"
+        "Rasterio / GDAL"
       ],
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; dependencies"
     },
@@ -599,8 +600,8 @@
         "repos": 19
       },
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; CodeQL workflow and dependabot.yml present",
-      "openDependabotAlerts": 17,
-      "alertReposReadable": 2
+      "openDependabotAlerts": null,
+      "alertReposReadable": 0
     },
     "hackathons": {
       "status": "ok",

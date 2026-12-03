@@ -43,6 +43,7 @@ test("test files, live tests and test cases", () => {
   assert.ok(isLiveTestFile("scripts/mcp-live-test.mjs"));
   assert.ok(isLiveTestFile("e2e/login.spec.ts"));
   assert.ok(!isLiveTestFile("src/a.test.ts"));
+  assert.ok(!isLiveTestFile("tests/integration/stripe.test.ts"), "integration tests often mock the provider");
   assert.equal(countTestCases("it('a', () => {});\ntest(\"b\", fn);\ntest.each([1])('c', fn);\nfoo.it('x')", "a.test.ts"), 3);
   assert.equal(countTestCases("def test_a():\n    pass\nasync def test_b():\n  pass\ndef helper(): pass", "test_x.py"), 2);
 });

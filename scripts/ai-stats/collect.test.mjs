@@ -3,14 +3,39 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { git, hidePrivateNames, redact } from "./collect.mjs";
+import { checkToken, git, hidePrivateNames, redact } from "./collect.mjs";
 
 test("private repository names never reach the public JSON", () => {
-  const result = { scannedRepos: ["public-app", "secret-lab"], errors: [{ repo: "me/secret-lab", error: "x" }], m: { files: ["secret-lab/docs/a.md", "secret-lab-two/b.md"] } };
-  const out = JSON.stringify(hidePrivateNames(result, ["secret-lab"]));
-  assert.ok(!/secret-lab(?!-two)/.test(out));
-  assert.ok(out.includes("public-app") && out.includes("secret-lab-two"));
+  const result = {
+    scannedRepos: ["public-app", "SecretLab"],
+    errors: [{ repo: "me/SecretLab", error: "x" }],
+    m: { files: ["SecretLab/docs/a.md"], urls: ["https://secretlab-ed6tpbso5.vercel.app", "https://secretlab.example.com"] },
+  };
+  const out = JSON.stringify(hidePrivateNames(result, ["SecretLab"]));
+  assert.ok(!/secretlab/i.test(out), out);
+  assert.ok(out.includes("public-app"));
   assert.ok(out.includes("me/(private repository)"));
+  assert.ok(out.includes("https://(private repository)-ed6tpbso5.vercel.app"));
+});
+
+test("a token GitHub rejects is dropped, so the run continues with public data", async () => {
+  const previous = { token: process.env.GITHUB_TOKEN, fetch: globalThis.fetch };
+  try {
+    process.env.GITHUB_TOKEN = TOKEN;
+    globalThis.fetch = async () => new Response("{}", { status: 401 });
+    assert.equal(await checkToken(), "rejected");
+    assert.equal(process.env.GITHUB_TOKEN, "");
+    process.env.GITHUB_TOKEN = TOKEN;
+    globalThis.fetch = async () => new Response("{}", { status: 200 });
+    assert.equal(await checkToken(), "valid");
+    assert.equal(process.env.GITHUB_TOKEN, TOKEN);
+    delete process.env.GITHUB_TOKEN;
+    assert.equal(await checkToken(), "none");
+  } finally {
+    globalThis.fetch = previous.fetch;
+    if (previous.token === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = previous.token;
+  }
 });
 
 const TOKEN = "ghp_regressionTestToken0123456789abcdef";

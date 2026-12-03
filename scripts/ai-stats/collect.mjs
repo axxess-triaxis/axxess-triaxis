@@ -82,6 +82,22 @@ async function graphql(query, variables) {
   return json.data;
 }
 
+/**
+ * Drops a token GitHub rejects (expired or revoked), so the run goes on with public data instead of failing.
+ * Returns "valid", "rejected" or "none".
+ */
+export async function checkToken() {
+  if (!token()) return "none";
+  const response = await fetch("https://api.github.com/user", {
+    headers: { authorization: `Bearer ${token()}`, "user-agent": "ai-stats" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (response.status !== 401) return "valid";
+  process.env.GITHUB_TOKEN = "";
+  log("GitHub rejected the token (401): continuing with public data only");
+  return "rejected";
+}
+
 async function listRepos(owner) {
   let viewer = null;
   if (token()) viewer = (await gh("/user", { allow: [401, 403] }))?.login ?? null;
@@ -165,8 +181,11 @@ async function repoApiFacts(repo, since30) {
   } catch {
     /* Actions disabled */
   }
-  const alerts = await gh(`/repos/${name}/dependabot/alerts?state=open&per_page=100`, { allow: [403, 404] });
-  if (Array.isArray(alerts)) facts.openAlerts = alerts.length;
+  try {
+    facts.openAlerts = (await ghPages(`/repos/${name}/dependabot/alerts?state=open`, { max: 20 })).length;
+  } catch {
+    facts.openAlerts = null; // 403/404: alerts off or not readable with this token
+  }
   return facts;
 }
 
@@ -323,6 +342,7 @@ export async function collect(options) {
   if (!owner) throw new Error("--owner is required");
   const now = new Date();
   const since30 = new Date(now - 30 * 86_400_000).toISOString().slice(0, 10);
+  const tokenStatus = await checkToken();
   const user = await gh(`/users/${owner}`);
   const { viewer, repos } = await listRepos(owner);
   const only = options.only ? new Set(options.only.split(",").map((name) => name.toLowerCase())) : null;
@@ -342,7 +362,15 @@ export async function collect(options) {
       git(["clone", "--quiet", "--filter=blob:none", "--no-tags", "--single-branch", `https://github.com/${repo.full_name}.git`, dir]);
       const scan = repo.size === 0 ? null : scanRepo(dir);
       const commits = repo.size === 0 ? [] : commitLog(dir);
-      const facts = await repoApiFacts(repo, since30);
+      // A failing side call (releases, deployments, runs) must not drop the repository's scan from every total.
+      let facts;
+      try {
+        facts = await repoApiFacts(repo, since30);
+      } catch (error) {
+        facts = { releases: 0, webUrls: [], runs: { success: 0, failure: 0 }, openAlerts: null };
+        errors.push({ repo: repo.full_name, error: `API facts: ${redact(error.message).slice(0, 160)}` });
+      }
+      facts.webUrls = facts.webUrls.map((url) => ({ url, private: repo.private }));
       scanned.push({ repo, scan, commits, facts });
     } catch (error) {
       errors.push({ repo: repo.full_name, error: redact(error.message).slice(0, 200) });
@@ -387,8 +415,12 @@ export async function collect(options) {
   };
 
   // Apps
-  const urls = [...new Set(scans.flatMap(({ facts }) => facts.webUrls).map(trimSlashes))];
-  const checks = await Promise.all(urls.map(liveCheck));
+  const urlPrivacy = new Map();
+  for (const { url, private: isPrivate } of scans.flatMap(({ facts }) => facts.webUrls))
+    urlPrivacy.set(trimSlashes(url), urlPrivacy.get(trimSlashes(url)) || isPrivate);
+  const checks = await Promise.all([...urlPrivacy.keys()].map(liveCheck));
+  // A private repository's sites are counted but not listed: their host names often contain the repository name.
+  const shown = (check) => (urlPrivacy.get(check.url) ? { ...check, url: "(private repository site)" } : check);
   const liveWeb = checks.filter((check) => check.live);
   // Store listings: links found in repos plus the IDs the native projects declare. Only a listing that exists now counts.
   const playIds = [...new Set(scans.flatMap(({ scan }) => [...scan.apps.playStore, ...scan.apps.androidIds]))];
@@ -475,7 +507,7 @@ export async function collect(options) {
     codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files`, {
       repoDiskMb: Math.round(sum(own.map((repo) => repo.size)) / 102.4) / 10,
     }),
-    appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => c.url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: c.url, status: c.status })) }),
+    appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })) }),
     appsAndroid: playIds.length || scans.some(({ scan }) => scan.apps.androidProject)
       ? ok(playLive.length, "Play Store links and Android application IDs found in repos, listing answering 200 at collection time", { ids: playLive, checked: playIds, androidProjects: scans.filter(({ scan }) => scan.apps.androidProject).map(({ repo }) => repo.name) })
       : notTracked("no Android project or Play Store link found"),
@@ -518,7 +550,7 @@ export async function collect(options) {
     followers: ok(user.followers, "GitHub /users/:owner"),
   };
 
-  const result = { owner, generatedAt: now.toISOString(), viewer, scannedRepos: scans.map(({ repo }) => repo.name), errors, metrics };
+  const result = { owner, generatedAt: now.toISOString(), viewer, tokenStatus, scannedRepos: scans.map(({ repo }) => repo.name), errors, metrics };
   return hidePrivateNames(result, repos.filter((repo) => repo.private).map((repo) => repo.name));
 }
 
@@ -526,7 +558,9 @@ export async function collect(options) {
 export function hidePrivateNames(result, privateNames) {
   if (!privateNames.length) return result;
   const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`(?<![A-Za-z0-9_.-])(${privateNames.map(escape).join("|")})(?![A-Za-z0-9_-])`, "g");
+  // Case-insensitive, and a following "-" still matches: hosts like myrepo-abc123.vercel.app lower-case the name
+  // and append a hash. Erring toward hiding a public name that starts with a private one is the safe side.
+  const pattern = new RegExp(`(?<![A-Za-z0-9_.])(${privateNames.map(escape).join("|")})(?![A-Za-z0-9_])`, "gi");
   return JSON.parse(JSON.stringify(result).replace(pattern, "(private repository)"));
 }
 

@@ -131,7 +131,7 @@ export const isTestFile = (file) =>
 
 /** Live tests call real services: named live/e2e/smoke, or scripts that say so. */
 export const isLiveTestFile = (file) =>
-  /(^|[/._-])(live|e2e|smoke|integration)([/._-]|$)/i.test(file) && (isTestFile(file) || /(^|\/)scripts\//.test(file));
+  /(^|[/._-])(live|e2e|smoke)([/._-]|$)/i.test(file) && (isTestFile(file) || /(^|\/)scripts\//.test(file));
 
 /** Test cases: one per test call site. */
 export function countTestCases(text, file) {

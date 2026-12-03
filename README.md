@@ -1,15 +1,43 @@
 <a href="https://www.git-ranker.com/users/axxess-triaxis"><img alt="Git Ranker tier and score for axxess-triaxis" src="https://www.git-ranker.com/api/v1/badges/U_kgDOEdJPfQ"></a>
 
 <p>
-  <!-- CodersRank values from the founder's CV, "updated 2 Dec 2026" (profile https://profile.codersrank.io/user/axxess-triaxis/).
-       Static badges: the live api.codersrank.io/v2 badges returned 404 or timed out. Update by hand. -->
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="CodersRank: top 1%, score 733.1 (2026-12-02)" src="https://img.shields.io/badge/CodersRank-Top%201%25%20%28score%20733.1%29-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="T-SQL on CodersRank: top 0.6% worldwide (2026-12-02)" src="https://img.shields.io/badge/T--SQL-Top%200.6%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="PLpgSQL on CodersRank: top 2% worldwide (2026-12-02)" src="https://img.shields.io/badge/PLpgSQL-Top%202%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="TypeScript on CodersRank: top 4% worldwide (2026-12-02)" src="https://img.shields.io/badge/TypeScript-Top%204%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Python on CodersRank: top 5% worldwide (2026-12-02)" src="https://img.shields.io/badge/Python-Top%205%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Next.js on CodersRank: top 4% (2026-12-02)" src="https://img.shields.io/badge/Next.js-Top%204%25-8B1E2D"></a>
+  <!-- CodersRank values copied from https://profile.codersrank.io/user/axxess-triaxis/ on 2026-12-03 (score 732.5; the founder's screenshot the same day showed 733.1). Static badges: the live
+       api.codersrank.io/v2 badges returned 404 or timed out and showed "inaccessible". Update by hand. -->
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="CodersRank rank: top 1%, score 732.5 (2026-12-03)" src="https://img.shields.io/badge/CodersRank-Top%201%25%20%28score%20732.5%29-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="TSQL on CodersRank: top 0.6% worldwide (2026-12-03)" src="https://img.shields.io/badge/TSQL-Top%200.6%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="PLpgSQL on CodersRank: top 2% worldwide (2026-12-03)" src="https://img.shields.io/badge/PLpgSQL-Top%202%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="TypeScript on CodersRank: top 4% worldwide (2026-12-03)" src="https://img.shields.io/badge/TypeScript-Top%204%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Next.js on CodersRank: top 4% (2026-12-03)" src="https://img.shields.io/badge/Next.js-Top%204%25-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Python on CodersRank: top 5% worldwide (2026-12-03)" src="https://img.shields.io/badge/Python-Top%205%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Pytest on CodersRank: top 5% (2026-12-03)" src="https://img.shields.io/badge/Pytest-Top%205%25-8B1E2D"></a>
 </p>
+
+<details>
+<summary><b>CodersRank detail</b>: score 732.5, top 1%, based on 23 GitHub repos, 1 GitLab repo and 1 self-hosted repo (2026-12-03)</summary>
+
+**Badges:** Mega Streak (30 days). Associate Developer in TypeScript, JavaScript, TSQL and Python. In India: Top 5 in PLpgSQL, Pytest and TSQL; Top 50 in Chrono, FastAPI, Next.js, SQL and Serde; Top 100 in C#, HCL, Rust and TypeScript.
+
+| Language | Experience | Worldwide | India |
+|---|---:|---|---|
+| TypeScript | 181.4 | Top 4% of 118K | Top 4% of 2K |
+| Python | 120.3 | Top 5% of 166K | Top 4% of 3K |
+| JSON | 114.1 | Top 6% of 283K | Top 11% of 4K |
+| JavaScript | 105 | Top 8% of 280K | Top 12% of 5K |
+| PLpgSQL | 56.5 | Top 2% of 7K | Top 4% of 90 |
+| TSQL | 47 | Top 0.6% of 55K | Top 1% of 765 |
+| C# | 20.6 | Top 26% of 74K | Top 16% of 639 |
+| CSS | 20.1 | Top 25% of 266K | Top 36% of 5K |
+| HTML | 17.3 | Top 27% of 293K | Top 38% of 5K |
+| SQL | 12.5 | Top 6% of 52K | Top 7% of 709 |
+| Rust | 10.1 | Top 45% of 15K | Top 31% of 203 |
+| Jupyter Notebook | 7.9 | Top 62% of 37K | Top 64% of 1K |
+| Java | 7.8 | Top 47% of 131K | Top 51% of 3K |
+
+**Technologies (rank):** NextJS top 4%, Pytest top 5%, ReactJS top 8%, Fastapi top 11%, Starlette top 20%, NumPy top 28%, Entity Framework Core top 28%, JUnit top 30%, SQLAlchemy top 34%, NodeJS top 36%, Chrono top 39%, Scipy top 45%, Serde top 49%, PyTorch top 51%, node-mongodb-native top 63%, Pandas top 77%, Typer top 84%, Angular top 93%.
+
+Source: [CodersRank profile](https://profile.codersrank.io/user/axxess-triaxis/), read 2026-12-03.
+
+</details>
 
 <p>
   <!-- Self-generated card from .github/workflows/readme-stats.yml (github-readme-stats definitions: all-time authored
@@ -64,7 +92,7 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 | Public repositories | **23** (18 original, 5 research forks) | GitHub REST `/user`, 2026-12-03 |
 | Languages | 19; original code about 70% TypeScript, 23% Python, plus JavaScript, PLpgSQL, C#, Rust, Go | GitHub profile analysis, 2026-12-02 |
 | Core code | about 280K lines across the suite | *founder-stated* (CV) |
-| CodersRank | **733.1, top 1%** overall; T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 5% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/), 2026-12-02 |
+| CodersRank | **732.5, top 1%** overall (733.1 on the CV, same day); T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 5% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/), 2026-12-03 |
 | Git Ranker | Emerald tier, score 8,714, top 16.58% | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis), 2026-12-02 |
 | GitScore | top 3% of GitHub accounts | [GitScore](https://gitscore.live/axxess-triaxis), 2026-12-02 |
 | Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis), 2026-12-03 |

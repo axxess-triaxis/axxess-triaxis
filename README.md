@@ -50,6 +50,7 @@ Source: [CodersRank profile](https://profile.codersrank.io/user/axxess-triaxis/)
   <a href="https://port4leo-sigma.vercel.app/u/axxess-triaxis"><img alt="PORT4LLEO Builder Score" src="https://port4leo-sigma.vercel.app/api/badge/axxess-triaxis"></a>
   <!-- Gitalyze value read from gitalyze.dev on 2026-12-03 (43/100, "ML/AI Engineer"). Static badge: update by hand. -->
   <a href="https://gitalyze.dev?user=axxess-triaxis"><img alt="Gitalyze GitHub Profile Score: 43/100 (2026-12-03)" src="https://img.shields.io/badge/GitHub_Score-43%2F100-orange?style=for-the-badge&amp;logo=github"></a>
+  <a href="https://gitiq.vercel.app/?ref=badge"><img alt="GitIQ score for axxess-triaxis" src="https://gitiq.vercel.app/api/badge/axxess-triaxis?format=shields"></a>
 </p>
 
 <p>

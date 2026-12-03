@@ -186,3 +186,7 @@ test("review round 3: a claude[bot] commit author counts without a trailer", () 
   assert.deepEqual(agentsIn("fix: x", "claude[bot]"), ["Claude"]);
   assert.deepEqual(agentsIn("fix: x", "Jane Claudette <j@x.com>"), []);
 });
+
+test("review round 4: test.each with nested calls counts once", () => {
+  assert.equal(countTestCases("test.each(makeCases())('case %s', fn);\nit.each([[1, 2]])('x', fn);\ntest('plain', fn);\n", "a.test.ts"), 3);
+});

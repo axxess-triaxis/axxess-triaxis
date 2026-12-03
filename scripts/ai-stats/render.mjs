@@ -52,7 +52,10 @@ export function badgeSpecs(data) {
   const callParts = [];
   if (m.apiCallsLangsmith?.status === "ok") callParts.push(`${compact(m.apiCallsLangsmith.value)} LLM`);
   if (m.apiCallsPosthog?.status === "ok") callParts.push(`${compact(m.apiCallsPosthog.value)} events`);
-  const callsStatus = callParts.length ? "ok" : m.apiCallsLangsmith?.status === "unavailable" || m.apiCallsPosthog?.status === "unavailable" ? "unavailable" : "not_tracked";
+  const callsFailed = m.apiCallsLangsmith?.status === "unavailable" || m.apiCallsPosthog?.status === "unavailable";
+  const callsStatus = callParts.length ? "ok" : callsFailed ? "unavailable" : "not_tracked";
+  // One source counted and the other failed: show the count, but marked partial rather than complete.
+  if (callParts.length && callsFailed) callParts[callParts.length - 1] += " (partial)";
   const agents = m.agentsGithub?.status === "ok" ? m.agentsGithub.value : null;
   const local = m.agentsLocal?.status === "ok" ? m.agentsLocal.value : null;
   const hours = m.codingHours;

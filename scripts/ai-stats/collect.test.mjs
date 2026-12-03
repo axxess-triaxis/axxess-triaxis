@@ -106,3 +106,68 @@ test("review round 3: log lines never carry a private repository name", () => {
   assert.equal(repoLabel({ full_name: "me/secret", private: true }), "(private repository)");
   assert.equal(repoLabel({ full_name: "me/open", private: false }), "me/open");
 });
+
+// ---- review round 4 ----
+import { ciMetric, gh, linkPages, maskText, setPrivateNames } from "./collect.mjs";
+
+const withFetch = async (impl, fn) => {
+  const previous = globalThis.fetch;
+  globalThis.fetch = impl;
+  try {
+    return await fn();
+  } finally {
+    globalThis.fetch = previous;
+  }
+};
+
+test("review round 4: every log or error text masks private repository names, API paths included", () => {
+  setPrivateNames(["Secret-Lab"]);
+  try {
+    assert.equal(maskText("GitHub 502 for /repos/me/secret-lab/releases"), "GitHub 502 for /repos/me/(private repository)/releases");
+    assert.equal(maskText("clone me/open-app"), "clone me/open-app");
+  } finally {
+    setPrivateNames([]);
+  }
+});
+
+test("review round 4: a rate-limited 403 is retried, not treated as 'not readable'", async () => {
+  let calls = 0;
+  const result = await withFetch(
+    async () => {
+      calls += 1;
+      return calls === 1
+        ? new Response("{}", { status: 403, headers: { "retry-after": "1" } })
+        : new Response("[1,2]", { status: 200 });
+    },
+    () => gh("/repos/o/r/releases", { allow: [403, 404] }),
+  );
+  assert.deepEqual(result, [1, 2]);
+  assert.equal(calls, 2);
+});
+
+test("review round 4: paging that hits the cap with more pages left fails instead of truncating", async () => {
+  const page = () => new Response("[1]", { status: 200, headers: { link: '<https://api.github.com/x?page=9>; rel="next"' } });
+  await assert.rejects(() => withFetch(async () => page(), () => linkPages("/x", 2)), /page cap/);
+});
+
+test("review round 4: a 403 after successful pages is a failure, not a clean empty result", async () => {
+  let calls = 0;
+  await assert.rejects(
+    () =>
+      withFetch(async () => {
+        calls += 1;
+        return calls === 1
+          ? new Response("[1]", { status: 200, headers: { link: '<https://api.github.com/x?page=2>; rel="next"' } })
+          : new Response("{}", { status: 403 });
+      }, () => linkPages("/x")),
+    /403/,
+  );
+});
+
+test("review round 4: CI metric with failed run calls is unavailable or partial, never 'no runs'", () => {
+  assert.equal(ciMetric({ success: 0, failure: 0 }, ["a"]).status, "unavailable");
+  assert.equal(ciMetric({ success: 0, failure: 0 }, []).status, "not_tracked");
+  const partial = ciMetric({ success: 9, failure: 1 }, ["a"]);
+  assert.equal(partial.value, 90);
+  assert.deepEqual(partial.partial, ["a"]);
+});

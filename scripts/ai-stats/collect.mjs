@@ -24,8 +24,16 @@ import {
 const ok = (value, source, extra = {}) => ({ status: "ok", value, source, ...extra });
 const notTracked = (reason) => ({ status: "not_tracked", value: null, reason });
 const unavailable = (error, source) => ({ status: "unavailable", value: null, source, error: redact(error?.message ?? error).slice(0, 200) });
-// Log lines carry remote text (repository names, API errors): control characters are replaced so a value cannot forge lines.
-const log = (...args) => console.log("[ai-stats]", ...args.map((arg) => String(arg).replace(/[\u0000-\u001f\u007f]/g, " ")));
+// The Actions log of a public repository is public. Every log line goes through maskText, so no private repository
+// name can reach it by any path (clone lines, API paths in retries, error messages).
+let privatePattern = null;
+export function setPrivateNames(names) {
+  const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  privatePattern = names.length ? new RegExp(`(?<![A-Za-z0-9_.])(${names.map(escape).join("|")})(?![A-Za-z0-9_])`, "gi") : null;
+}
+export const maskText = (text) => (privatePattern ? String(text).replace(privatePattern, "(private repository)") : String(text));
+// Control characters are replaced so a remote value cannot forge log lines.
+const log = (...args) => console.log("[ai-stats]", ...args.map((arg) => maskText(redact(arg)).replace(/[\u0000-\u001f\u007f]/g, " ")));
 const byText = (a, b) => a.localeCompare(b);
 const trimSlashes = (url) => {
   let end = url.length;
@@ -36,15 +44,16 @@ const trimSlashes = (url) => {
 // ---- GitHub ----
 const token = () => process.env.GITHUB_TOKEN || "";
 
-async function gh(path, { allow = [], raw = false } = {}) {
+export async function gh(path, { allow = [], raw = false } = {}) {
   const headers = { accept: "application/vnd.github+json", "user-agent": "ai-stats", "x-github-api-version": "2022-11-28" };
   if (token()) headers.authorization = `Bearer ${token()}`;
   for (let attempt = 1; ; attempt += 1) {
     const response = await fetch(path.startsWith("http") ? path : `https://api.github.com${path}`, { headers, signal: AbortSignal.timeout(60_000) });
-    if (allow.includes(response.status)) return null;
-    // Secondary rate limits and transient 5xx: wait and try again, at most three times.
+    // Rate limits come first: a rate-limited 403 is a wait, never "not readable".
     const limited = (response.status === 403 || response.status === 429) &&
       (response.headers.get("retry-after") || response.headers.get("x-ratelimit-remaining") === "0");
+    if (!limited && allow.includes(response.status)) return null;
+    // Secondary rate limits and transient 5xx: wait and try again, at most three times.
     if ((limited || response.status >= 500) && attempt < 4) {
       const reset = Number(response.headers.get("x-ratelimit-reset")) * 1000 - Date.now();
       const wait = Number(response.headers.get("retry-after")) * 1000 || (reset > 0 ? reset + 1000 : 5000);
@@ -64,9 +73,9 @@ async function ghPages(path, { max = 10, key } = {}) {
     const data = await gh(`${path}${sep}per_page=100&page=${page}`);
     const list = key ? data[key] : data;
     items.push(...list);
-    if (list.length < 100) break;
+    if (list.length < 100) return items;
   }
-  return items;
+  throw new Error(`page cap reached (${max} pages) for ${path.split("?")[0]}`);
 }
 
 /** The URL of rel="next" in a Link header, or null. */
@@ -80,20 +89,30 @@ export function nextLink(header) {
 
 /**
  * Every item of an endpoint, following Link rel="next" (works for page-number and cursor paging alike, e.g.
- * releases and Dependabot alerts). 403/404 (feature off, or not readable with this token) gives null; any other
- * error is thrown. key: the property holding the list when the body is an object (workflow_runs).
+ * releases and Dependabot alerts). 403/404 on the first page (feature off, or not readable with this token) gives
+ * null. A 403/404 after pages were read, reaching maxPages with more left, or any other error is thrown, so a
+ * partial list never passes for a complete one. key: the property holding the list (workflow_runs).
  */
-async function linkPages(path, maxPages = 20, key) {
+export async function linkPages(path, maxPages = 20, key) {
   const items = [];
   let url = path;
-  for (let page = 0; url && page < maxPages; page += 1) {
-    const response = await gh(url, { allow: [403, 404], raw: true });
+  for (let page = 0; url; page += 1) {
+    if (page === maxPages) throw new Error(`page cap reached (${maxPages} pages) for ${path.split("?")[0]}`);
+    const response = await gh(url, { allow: page === 0 ? [403, 404] : [], raw: true });
     if (response === null) return null;
     const body = await response.json();
     items.push(...(key ? body[key] : body));
     url = nextLink(response.headers.get("link"));
   }
   return items;
+}
+
+/** CI pass rate. Failed run calls make it partial, or unavailable when nothing could be counted; never "no runs". */
+export function ciMetric(runs, partialRepos) {
+  const source = "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)";
+  if (!(runs.success + runs.failure))
+    return partialRepos.length ? unavailable(`run calls failed for ${partialRepos.length} repositories`, source) : notTracked("no completed runs in 30 days");
+  return ok(Math.round((runs.success / (runs.success + runs.failure)) * 1000) / 10, source, { unit: "%", runs, partial: partialRepos });
 }
 
 /** How a repository appears in logs: the Actions log of a public repository is public, so private names never do. */
@@ -134,8 +153,8 @@ async function listRepos(owner) {
   // Own token: private repositories too. Otherwise public only.
   const repos =
     viewer && viewer.toLowerCase() === owner.toLowerCase()
-      ? await ghPages("/user/repos?affiliation=owner&sort=pushed")
-      : await ghPages(`/users/${owner}/repos?type=owner&sort=pushed`);
+      ? await ghPages("/user/repos?affiliation=owner&sort=pushed", { max: 50 })
+      : await ghPages(`/users/${owner}/repos?type=owner&sort=pushed`, { max: 50 });
   return { viewer, repos: repos.filter((repo) => !repo.disabled) };
 }
 
@@ -203,7 +222,8 @@ async function repoApiFacts(repo, since30) {
   if (repo.homepage && /^https?:\/\//.test(repo.homepage)) facts.webUrls.push(repo.homepage);
   if (repo.has_pages) facts.webUrls.push(`https://${repo.owner.login.toLowerCase()}.github.io/${repo.name}/`);
   await attempt("releases", async () => {
-    const releases = (await linkPages(`/repos/${name}/releases?per_page=100`)) ?? [];
+    const releases = await linkPages(`/repos/${name}/releases?per_page=100`);
+    if (releases === null) throw new Error("releases not readable (403/404)");
     facts.releases = releases.filter((release) => !release.draft).length;
   });
   await attempt("deployments", async () => {
@@ -219,7 +239,7 @@ async function repoApiFacts(repo, since30) {
   });
   await attempt("runs", async () => {
     // 404 here means Actions is off for the repository: no runs, not a failure.
-    const runs = (await linkPages(`/repos/${name}/actions/runs?status=completed&created=%3E%3D${since30}&per_page=100`, 3, "workflow_runs")) ?? [];
+    const runs = (await linkPages(`/repos/${name}/actions/runs?status=completed&created=%3E%3D${since30}&per_page=100`, 20, "workflow_runs")) ?? [];
     for (const run of runs) {
       if (run.conclusion === "success") facts.runs.success += 1;
       else if (["failure", "timed_out", "startup_failure"].includes(run.conclusion)) facts.runs.failure += 1;
@@ -388,6 +408,7 @@ export async function collect(options) {
   const tokenStatus = await checkToken();
   const user = await gh(`/users/${owner}`);
   const { viewer, repos } = await listRepos(owner);
+  setPrivateNames(repos.filter((repo) => repo.private).map((repo) => repo.name));
   const only = options.only ? new Set(options.only.split(",").map((name) => name.toLowerCase())) : null;
   const own = repos.filter((repo) => !repo.fork && !repo.archived && (!only || only.has(repo.name.toLowerCase())));
   const forks = repos.filter((repo) => repo.fork);
@@ -534,10 +555,7 @@ export async function collect(options) {
     testFiles: ok(sum(scans.map(({ scan }) => scan.tests.files)), repoSource),
     testCases: ok(sum(scans.map(({ scan }) => scan.tests.cases)), `${repoSource}; one per it()/test()/def test_ call site`),
     liveTestFiles: ok(sum(scans.map(({ scan }) => scan.tests.liveFiles)), repoSource),
-    ciSuccessRate30d:
-      runs.success + runs.failure
-        ? ok(Math.round((runs.success / (runs.success + runs.failure)) * 1000) / 10, "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)", { unit: "%", runs, partial: partial("runs") })
-        : notTracked("no completed runs in 30 days"),
+    ciSuccessRate30d: ciMetric(runs, partial("runs")),
     workflows: ok(sum(scans.map(({ scan }) => scan.workflows.length)), repoSource),
     contributions: contrib.error
       ? unavailable(contrib.error, "GitHub GraphQL contributionsCollection")
@@ -627,6 +645,6 @@ async function main(argv) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   main(process.argv.slice(2)).catch((error) => {
-    console.error(`ai-stats: ${redact(error.stack ?? error.message)}`);
+    console.error(`ai-stats: ${maskText(redact(error.stack ?? error.message))}`);
     process.exitCode = 1;
   });

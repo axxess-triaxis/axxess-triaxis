@@ -79,3 +79,9 @@ test("review round 3: a metric with failed API calls says partial, not a clean n
   assert.equal(specs["apps-github"], "1 repos / 2 releases (partial)");
   assert.equal(specs.ci, "90%");
 });
+
+test("review round 4: API calls badge shows a failed source instead of hiding it", () => {
+  const mixed = { ...data, metrics: { ...data.metrics, apiCallsLangsmith: { status: "ok", value: 1200 }, apiCallsPosthog: { status: "unavailable", value: null } } };
+  const spec = badgeSpecs(mixed).find(([id]) => id === "api-calls");
+  assert.equal(spec[2], "1,200 LLM (partial)");
+});

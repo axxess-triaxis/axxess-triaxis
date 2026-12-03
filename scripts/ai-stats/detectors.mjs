@@ -159,7 +159,11 @@ export function countTestCases(text, file) {
       return rest[0] === "def" && /^test_\w*\(/.test(rest.slice(1).join(""));
     }).length;
   if (/\.go$/.test(file)) return (text.match(/^func\s+Test\w*\s*\(/gm) ?? []).length;
-  return (text.match(/(^|[^\w.])(it|test)(\.(each\([^)]*\)|only|concurrent|skip))?\s*\(\s*["'`]/gm) ?? []).length;
+  // Plain and modified calls need a title string; .each(...) is counted at the call site, whatever its
+  // arguments contain (nested calls included).
+  const plain = text.match(/(^|[^\w.])(it|test)(\.(only|concurrent|skip))?\s*\(\s*["'`]/gm) ?? [];
+  const each = text.match(/(^|[^\w.])(it|test)\.each\s*[(`]/gm) ?? [];
+  return plain.length + each.length;
 }
 
 /** External APIs, matched by package (embedded) and by use in code (integrated). */

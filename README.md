@@ -87,15 +87,15 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 | Commits | **2,404** | GitHub GraphQL `totalCommitContributions`, 2026-12-03 |
 | Pull requests opened / merged | **505 / 446** | GitHub search `author:axxess-triaxis is:pr`, 2026-12-03 |
 | Issues opened | **35** | GitHub search `author:axxess-triaxis is:issue`, 2026-12-03 |
-| PR reviews | 40 | GitHub profile analysis, 2026-12-02 |
-| Activity | 110 active days, longest streak 31 days, peak 132 contributions on 29 Oct 2026 (the day the suite was verified end to end) | GitHub profile analysis, 2026-12-02 |
+| PR reviews | 40 | *CV* (GitHub profile analysis), 2026-12-02 |
+| Activity | 110 active days, longest streak 31 days, peak 132 contributions on 29 Oct 2026 (the day the suite was verified end to end) | *CV* (GitHub profile analysis), 2026-12-02 |
 | Public repositories | **23** (18 original, 5 research forks) | GitHub REST `/user`, 2026-12-03 |
-| Languages | 19; original code about 70% TypeScript, 23% Python, plus JavaScript, PLpgSQL, C#, Rust, Go | GitHub profile analysis, 2026-12-02 |
-| Core code | about 280K lines across the suite | *founder-stated* (CV) |
-| CodersRank | **732.5, top 1%** overall (733.1 on the CV, same day); T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 5% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/), 2026-12-03 |
-| Git Ranker | Emerald tier, score 8,714, top 16.58% | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis), 2026-12-02 |
-| GitScore | top 3% of GitHub accounts | [GitScore](https://gitscore.live/axxess-triaxis), 2026-12-02 |
-| Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis), 2026-12-03 |
+| Languages | 19; original code about 70% TypeScript, 23% Python, plus JavaScript, PLpgSQL, C#, Rust, Go | *CV* (GitHub profile analysis), 2026-12-02 |
+| Core code | about 280K lines across the suite | *CV*, founder-stated, 2026-12-02 |
+| CodersRank | **732.5, top 1%** overall (733.1 on the CV, same day); T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 5% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/) profile, read 2026-12-03 |
+| Git Ranker | Emerald tier, score 8,714, top 16.58% | *CV*, 2026-12-02 (live badge at the top) |
+| GitScore | top 3% of GitHub accounts | *CV*, 2026-12-02 (live card at the top) |
+| Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis) report, read 2026-12-03 |
 
 Third-party scores are computed from public repository activity. They are not audited rankings.
 
@@ -107,11 +107,13 @@ company with me as the human in the loop.
 
 | Product | What it does | Size and evidence | State |
 |---|---|---|---|
-| [**AXXESS TRIaxis**](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | **The product we sell.** AI operating platform for regulated organisations: orchestration, policy enforcement, workflows, connectors, tasks, CRM, meetings, documents and RAG. HITL gates block high-risk actions until approved; it sources its own leads with a person approving each one. Next.js 16, React 19, TypeScript, Supabase (RLS), AWS Lambda, Capacitor. | 243K LOC, 42.7K test LOC, 470+ test files, 478 merged PRs (*CV*) | [Live app](https://landing.triaxisventures.com), [demo](https://investor.triaxisventures.com), [AXXESS Lite](https://lite.triaxisventures.com); Android on Google Play, production track ([closeout](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/docs/readiness/ANDROID_BETA_0_9_PRODUCTION_RELEASE_CLOSEOUT_2026_08_30.md)) |
-| [**Callismatic**](https://github.com/axxess-triaxis/callismatic) | Calls, sales and outreach: voicemail transcription, spam triage, scheduling, CRM updates and MCP tool calls. Python, Strands Agents, Bedrock/Nova, AssemblyAI, Twilio. | 9.4K LOC, 141 passing tests, 21 merged PRs; 4.7x faster concurrent triage (18.7 s vs 87.2 s) (*CV*) | Inbound live on AWS Lambda; outbound calls built and switched off until TRAI DLT registration |
-| [**Omnidamus**](https://github.com/axxess-triaxis/Omnidamus) | One conversation per customer across WhatsApp, SMS/RCS and email, with consent, 24-hour rules and DLQs. Python, Lambda, DynamoDB, SNS, SQS, SES. | 5.3K LOC, 172 passing tests, 16 merged PRs (*CV*) | Live on AWS (ap-southeast-2); WhatsApp, SMS and SES verified end to end |
-| [**STILL**](https://github.com/axxess-triaxis/STILL) | The bus that makes it one suite: versioned CloudEvents on EventBridge, DynamoDB idempotency claims, retries, replay archive and DLQs, so Callismatic leads and Omnidamus threads become AXXESS tasks exactly once. | 2.5K LOC, 63 passing tests, 12 merged PRs (*CV*) | Production verified end to end on 2026-10-29 |
-| [**PORT4LLEO**](https://github.com/axxess-triaxis/port4lleo) | Governance and security: a GitHub App and CLI that audits repos (stale PRs, Dependabot alerts, untested deploys, unmasked PII) and scores how a builder ships, separating verified GitHub facts from heuristics. Grew out of [RepoWatch](https://github.com/axxess-triaxis/RepoWatch). | 38 merged PRs with RepoWatch (*CV*) | Live at [port4leo-sigma.vercel.app](https://port4leo-sigma.vercel.app) |
+| [**AXXESS TRIaxis**](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | **The product we sell.** AI operating platform for regulated organisations: orchestration, policy enforcement, workflows, connectors, tasks, CRM, meetings, documents and RAG. HITL gates block high-risk actions until approved; it sources its own leads with a person approving each one. Next.js 16, React 19, TypeScript, Supabase (RLS), AWS Lambda, Capacitor. | 243K LOC, 42.7K test LOC, 470+ test files (*CV, 2026-12-02*); 478 merged PRs, 335 of them mine, the rest Dependabot and other bots (GitHub search, 2026-12-03) | [Live app](https://landing.triaxisventures.com), [demo](https://investor.triaxisventures.com), [AXXESS Lite](https://lite.triaxisventures.com); Android on Google Play, production track ([closeout](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/docs/readiness/ANDROID_BETA_0_9_PRODUCTION_RELEASE_CLOSEOUT_2026_08_30.md)) |
+| [**Callismatic**](https://github.com/axxess-triaxis/callismatic) | Calls, sales and outreach: voicemail transcription, spam triage, scheduling, CRM updates and MCP tool calls. Python, Strands Agents, Bedrock/Nova, AssemblyAI, Twilio. | 9.4K LOC, 141 passing tests, 21 merged PRs; 4.7x faster concurrent triage (18.7 s vs 87.2 s) (*CV, 2026-12-02*) | Inbound live on AWS Lambda; outbound calls built and switched off until TRAI DLT registration |
+| [**Omnidamus**](https://github.com/axxess-triaxis/Omnidamus) | One conversation per customer across WhatsApp, SMS/RCS and email, with consent, 24-hour rules and DLQs. Python, Lambda, DynamoDB, SNS, SQS, SES. | 5.3K LOC, 172 passing tests, 16 merged PRs (*CV, 2026-12-02*) | Live on AWS (ap-southeast-2); WhatsApp, SMS and SES verified end to end |
+| [**STILL**](https://github.com/axxess-triaxis/STILL) | The bus that makes it one suite: versioned CloudEvents on EventBridge, DynamoDB idempotency claims, retries, replay archive and DLQs, so Callismatic leads and Omnidamus threads become AXXESS tasks exactly once. | 2.5K LOC, 63 passing tests, 12 merged PRs (*CV, 2026-12-02*) | Production verified end to end on 2026-10-29 |
+| [**PORT4LLEO**](https://github.com/axxess-triaxis/port4lleo) | Governance and security: a GitHub App and CLI that audits repos (stale PRs, Dependabot alerts, untested deploys, unmasked PII) and scores how a builder ships, separating verified GitHub facts from heuristics. Grew out of [RepoWatch](https://github.com/axxess-triaxis/RepoWatch). | 38 merged PRs with RepoWatch (*CV, 2026-12-02*) | Live at [port4leo-sigma.vercel.app](https://port4leo-sigma.vercel.app) |
+
+Per-product merged PR counts include bot PRs, so together they come to more than the 446 PRs I authored.
 
 **What it costs.** Every product except AXXESS TRIaxis was built at zero incremental cost (*founder-stated*). Known
 running costs are small and paid from AWS credits: STILL under USD 2 a month, Omnidamus a USD 0.50 Route 53 zone,
@@ -169,7 +171,7 @@ FRM Part I · CAIIB · AWS AI & ML Scholar (2026). NexFellow Fellow · NVIDIA In
 ## How I hold claims
 
 Every status above links to something you can check: a live URL, a PR, a verification doc or a dated read of a public
-score. Numbers marked *CV* or *founder-stated* come from my own records, not from a check anyone can rerun from this
+score. Numbers marked *CV* come from my CV of 2 December 2026 and *founder-stated* from my own records, not from a check anyone can rerun from this
 page. The full evidence rules for AXXESS are in its [CLAUDE.md](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/CLAUDE.md).
 
 ## Stack

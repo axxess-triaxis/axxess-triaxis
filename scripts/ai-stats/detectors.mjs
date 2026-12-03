@@ -276,7 +276,9 @@ export function pyprojectDependencies(text) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     if (line.startsWith("[") && !line.startsWith("[\"")) {
-      table = line.replace(/^\[+|\]+$/g, "").trim();
+      let start = 0;
+      while (line[start] === "[") start += 1;
+      table = trimEndChars(line.slice(start), "]").trim();
       inDepArray = false;
       continue;
     }

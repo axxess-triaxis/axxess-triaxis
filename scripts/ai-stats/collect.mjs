@@ -134,6 +134,9 @@ async function listRepos(owner) {
   return { viewer, repos: repos.filter((repo) => !repo.disabled) };
 }
 
+// git is run by absolute path from a system-owned location, so nothing on PATH can stand in for it.
+const GIT_BINARY = process.platform === "win32" ? "C:\\Program Files\\Git\\cmd\\git.exe" : "/usr/bin/git";
+
 const basicAuth = () => Buffer.from(`x-access-token:${token()}`).toString("base64");
 
 /** Removes the token, its base64 form, any basic auth header and anything shaped like a GitHub token. */
@@ -151,16 +154,14 @@ export function redact(text) {
  * redacted stderr only.
  */
 export function git(args, cwd) {
-  // Fixed, system-owned directories only: the default Git for Windows install, or the usual Unix locations.
-  const PATH = process.platform === "win32" ? "C:\\Program Files\\Git\\cmd;C:\\Windows\\System32" : "/usr/local/bin:/usr/bin:/bin";
-  const env = { ...process.env, PATH, GIT_TERMINAL_PROMPT: "0" };
+  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
   if (token()) {
     env.GIT_CONFIG_COUNT = "1";
     env.GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader";
     env.GIT_CONFIG_VALUE_0 = `Authorization: Basic ${basicAuth()}`;
   }
   try {
-    return execFileSync("git", args, { cwd, env, encoding: "utf8", maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
+    return execFileSync(GIT_BINARY, args, { cwd, env, encoding: "utf8", maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
   } catch (error) {
     const stderr = redact(error.stderr).trim().split(/\r?\n/).filter((line) => /^(fatal|error):/.test(line)).slice(-1)[0] ?? `exit ${error.status}`;
     // Secret-looking file names (seen in a real repository) are not repeated either.

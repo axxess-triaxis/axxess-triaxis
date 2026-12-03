@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-03T12:02:27.614Z",
+  "generatedAt": "2026-12-03T12:08:55.725Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -206,7 +206,7 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 494,
+        "success": 497,
         "failure": 72
       }
     },
@@ -600,8 +600,8 @@
         "repos": 19
       },
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; CodeQL workflow and dependabot.yml present",
-      "openDependabotAlerts": null,
-      "alertReposReadable": 0
+      "openDependabotAlerts": 17,
+      "alertReposReadable": 2
     },
     "hackathons": {
       "status": "ok",

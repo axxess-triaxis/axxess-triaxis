@@ -1,14 +1,14 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-03T12:08:55.725Z",
+  "generatedAt": "2026-12-03T12:48:13.950Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
     "axxess-triaxis",
-    "Linksmarty",
-    "AXXESSTRIAXIS",
     "asura",
     "pulsemesh",
+    "Linksmarty",
+    "AXXESSTRIAXIS",
     "triaxis-ventures",
     "codespaces-react",
     "Roadslug",
@@ -138,19 +138,19 @@
     },
     "loc": {
       "status": "ok",
-      "value": 163909,
+      "value": 164705,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; non-blank, non-comment lines, YAML/HTML/CSS left out",
-      "withMarkupAndConfig": 170460,
-      "comments": 9939,
+      "withMarkupAndConfig": 171250,
+      "comments": 9959,
       "topLanguages": [
         {
           "language": "TypeScript",
           "code": 109626,
-          "share": 64.3
+          "share": 64
         },
         {
           "language": "Python",
-          "code": 41336,
+          "code": 41487,
           "share": 24.2
         },
         {
@@ -161,7 +161,7 @@
         {
           "language": "YAML",
           "code": 5205,
-          "share": 3.1
+          "share": 3
         },
         {
           "language": "JavaScript",
@@ -169,30 +169,30 @@
           "share": 2.7
         },
         {
+          "language": "C#",
+          "code": 1185,
+          "share": 0.7
+        },
+        {
           "language": "CSS",
-          "code": 789,
+          "code": 783,
           "share": 0.5
         },
         {
           "language": "HTML",
           "code": 557,
           "share": 0.3
-        },
-        {
-          "language": "C#",
-          "code": 540,
-          "share": 0.3
         }
       ]
     },
     "testFiles": {
       "status": "ok",
-      "value": 603,
+      "value": 604,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03"
     },
     "testCases": {
       "status": "ok",
-      "value": 3488,
+      "value": 3494,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -202,13 +202,14 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 87.3,
+      "value": 87.2,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 497,
-        "failure": 72
-      }
+        "success": 506,
+        "failure": 74
+      },
+      "partial": []
     },
     "workflows": {
       "status": "ok",
@@ -217,15 +218,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 3026,
+      "value": 3034,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 2420,
+      "commits": 2428,
       "pullRequests": 506,
       "reviews": 40,
       "issues": 35,
       "repositories": 24,
       "private": 0,
-      "calendar": 3026,
+      "calendar": 3034,
       "activeDays": 111,
       "streak": {
         "current": 4,
@@ -309,7 +310,8 @@
           "url": "https://builderscore-pg1647qos.vercel.app",
           "status": 402
         }
-      ]
+      ],
+      "partial": []
     },
     "appsAndroid": {
       "status": "ok",
@@ -345,7 +347,8 @@
         "AXXESSTRIAXIS",
         "geoint-x"
       ],
-      "releases": 2
+      "releases": 2,
+      "partial": []
     },
     "pluginsAnthropic": {
       "status": "ok",
@@ -369,16 +372,16 @@
     },
     "featuresReleased": {
       "status": "ok",
-      "value": 70,
+      "value": 71,
       "source": "merged pull requests by the owner titled feat: (Conventional Commits)",
-      "last30Days": 37,
+      "last30Days": 38,
       "releases": 2
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 450,
+      "value": 452,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 172
+      "last30Days": 174
     },
     "walkthroughs": {
       "status": "ok",
@@ -442,8 +445,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1045,
-      "agentPullRequests": 352
+      "agentCommits": 1051,
+      "agentPullRequests": 354
     },
     "agentsLocal": {
       "status": "ok",
@@ -517,9 +520,9 @@
         "SQL",
         "YAML",
         "JavaScript",
+        "C#",
         "CSS",
-        "HTML",
-        "C#"
+        "HTML"
       ]
     },
     "agentFrameworks": {
@@ -547,7 +550,8 @@
         "NumPy",
         "pandas",
         "PyTorch",
-        "Rasterio / GDAL"
+        "Rasterio / GDAL",
+        "Weights & Biases"
       ],
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; dependencies"
     },
@@ -600,8 +604,9 @@
         "repos": 19
       },
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; CodeQL workflow and dependabot.yml present",
-      "openDependabotAlerts": 17,
-      "alertReposReadable": 2
+      "openDependabotAlerts": 19,
+      "alertReposReadable": 2,
+      "partial": []
     },
     "hackathons": {
       "status": "ok",

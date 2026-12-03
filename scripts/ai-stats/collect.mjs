@@ -126,8 +126,8 @@ export function redact(text) {
  * redacted stderr only.
  */
 export function git(args, cwd) {
-  // Fixed, system-owned PATH on CI runners; Windows keeps its own so a local run still finds git.
-  const PATH = process.platform === "win32" ? process.env.PATH : "/usr/local/bin:/usr/bin:/bin";
+  // Fixed, system-owned directories only: the default Git for Windows install, or the usual Unix locations.
+  const PATH = process.platform === "win32" ? "C:\\Program Files\\Git\\cmd;C:\\Windows\\System32" : "/usr/local/bin:/usr/bin:/bin";
   const env = { ...process.env, PATH, GIT_TERMINAL_PROMPT: "0" };
   if (token()) {
     env.GIT_CONFIG_COUNT = "1";

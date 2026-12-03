@@ -48,6 +48,19 @@ test("test files, live tests and test cases", () => {
   assert.equal(countTestCases("def test_a():\n    pass\nasync def test_b():\n  pass\ndef helper(): pass", "test_x.py"), 2);
 });
 
+test("pyproject: dependency strings count, keyword lists do not", async () => {
+  const { dependencies } = await import("./detectors.mjs");
+  const root = tree({
+    "pyproject.toml": '[project]\nkeywords = [\n  "ai agents",\n  "rag",\n]\ndependencies = [\n  "fastapi>=0.110",\n  "langgraph[all] ==0.2",\n  "boto3",\n  "httpx ; python_version>\'3.9\'",\n]\n',
+  });
+  const deps = dependencies(root, ["pyproject.toml"]);
+  for (const dep of ["fastapi", "langgraph", "boto3", "httpx"]) assert.ok(deps.has(dep), dep);
+  for (const word of ["ai", "rag"]) assert.ok(!deps.has(word), `keyword ${word} is not a dependency`);
+  const { pyprojectDependencies } = await import("./detectors.mjs");
+  const poetry = pyprojectDependencies('[tool.poetry]\nname = "x"\ndescription = "y"\n[tool.poetry.dependencies]\npython = "^3.11"\nopenai = "^1"\nlangchain = { version = "0.2", extras = ["all"] }\n[project.optional-dependencies]\ndev = ["pytest>=8", "ruff"]\n[build-system]\nrequires = ["hatchling"]\n');
+  assert.deepEqual([...poetry].sort((a, b) => a.localeCompare(b)), ["hatchling", "langchain", "openai", "pytest", "ruff"]);
+});
+
 test("API tiers: embedded, integrated, live-tested", () => {
   const root = tree({
     "package.json": JSON.stringify({ dependencies: { "@anthropic-ai/sdk": "1", stripe: "1", openai: "4" } }),

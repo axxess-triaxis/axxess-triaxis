@@ -249,16 +249,53 @@ export function dependencies(root, files) {
         if (match && !line.trim().startsWith("#") && !line.trim().startsWith("-")) deps.add(match[1].toLowerCase());
       }
     } else if (name === "pyproject.toml") {
-      const text = read(root, file);
-      for (const line of text.split(/\r?\n/)) {
-        const match = line.trimStart().match(/^["']([A-Za-z0-9_.-]+)[\s[<>=!~;"']/);
-        if (match) deps.add(match[1].toLowerCase());
-      }
-      for (const match of text.matchAll(/^([A-Za-z0-9_-]+)\s*=\s*["{]/gm)) {
-        const dep = match[1].toLowerCase();
-        if (!["name", "version", "description", "python", "readme", "license", "requires-python"].includes(dep)) deps.add(dep);
-      }
+      for (const dep of pyprojectDependencies(read(root, file))) deps.add(dep);
     }
+  }
+  return deps;
+}
+
+/**
+ * Dependency names from pyproject.toml. Only quoted strings inside a dependency array (dependencies, requires,
+ * optional-dependencies, dependency-groups) and keys of a Poetry dependency table count, so keyword or
+ * classifier lists are never taken for packages.
+ */
+export function pyprojectDependencies(text) {
+  const deps = new Set();
+  let table = "";
+  let inDepArray = false;
+  const depTable = () => /dependencies$|^dependency-groups$|^project\.optional-dependencies$/.test(table);
+  const addQuoted = (chunk) => {
+    for (const piece of chunk.split(",")) {
+      const value = piece.trim().replace(/^["']/, "");
+      const name = value.match(/^[A-Za-z0-9_.-]+/)?.[0];
+      if (name && /^["']/.test(piece.trim())) deps.add(name.toLowerCase());
+    }
+  };
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("[") && !line.startsWith("[\"")) {
+      table = line.replace(/^\[+|\]+$/g, "").trim();
+      inDepArray = false;
+      continue;
+    }
+    // A "]" inside a quoted requirement (extras, as in "pkg[all]") does not close the array.
+    const closes = (chunk) => chunk.replace(/"[^"]*"|'[^']*'/g, "").includes("]");
+    if (inDepArray) {
+      addQuoted(line);
+      if (closes(line)) inDepArray = false;
+      continue;
+    }
+    const eq = line.indexOf("=");
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim().replace(/^["']|["']$/g, "");
+    const value = line.slice(eq + 1).trim();
+    const arrayKey = key === "dependencies" || key === "requires" || depTable();
+    if (arrayKey && value.startsWith("[")) {
+      addQuoted(value.slice(1));
+      inDepArray = !closes(value.slice(1));
+    } else if (depTable() && /^tool\.poetry\./.test(table) && key.toLowerCase() !== "python") deps.add(key.toLowerCase());
   }
   return deps;
 }

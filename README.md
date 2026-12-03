@@ -233,21 +233,21 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-01 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-03 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
-| [Roadslug](https://github.com/axxess-triaxis/Roadslug) | 2026-12-01 | [Roadslug v1: evidence-based skills gap analysis CLI](https://github.com/axxess-triaxis/Roadslug/pull/1) |
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-11-27 | [feat(rag): Apache OpenNLP 3.0 enrichment for RAG ingestion (flag off)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/591) |
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-11-26 | [fix(lead-sourcing): give gpt-oss room to reason before it answers (run ad073faf)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/596) |
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-11-26 | [MCP: idempotent tools/call, get\_pending\_tool\_call, 202 for notifications](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/579) |
-| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-11-27 | [Initial commit](https://github.com/axxess-triaxis/Linksmarty/commit/1fae1d6402fa089753468ebc4aa9ecf2a8d2d0de) |
-| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-01 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/pulsemesh/pull/3) |
-| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-11-28 | [Harden PulseMesh for deployment and production auth](https://github.com/axxess-triaxis/pulsemesh/pull/2) |
-| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-11-28 | [Scaffold PulseMesh polyglot incident operations platform](https://github.com/axxess-triaxis/pulsemesh/pull/1) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-03 | [Add opt-in Weights &amp; Biases tracking](https://github.com/axxess-triaxis/asura/pull/10) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-02 | [Add Render Blueprint for the docs site](https://github.com/axxess-triaxis/asura/pull/9) |
 | [asura](https://github.com/axxess-triaxis/asura) | 2026-11-28 | [Add test CI and CodeQL analysis](https://github.com/axxess-triaxis/asura/pull/7) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-11-28 | [Add ARC-AGI evaluation integration](https://github.com/axxess-triaxis/asura/pull/6) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-11-28 | [Harden Kaggle and MLflow integrations](https://github.com/axxess-triaxis/asura/pull/5) |
+| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-03 | [feat: persist and serve incident assignments](https://github.com/axxess-triaxis/pulsemesh/pull/6) |
+| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-02 | [feat: define assignment and field-report domain model contracts](https://github.com/axxess-triaxis/pulsemesh/pull/5) |
+| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-01 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/pulsemesh/pull/3) |
+| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-11-27 | [Initial commit](https://github.com/axxess-triaxis/Linksmarty/commit/1fae1d6402fa089753468ebc4aa9ecf2a8d2d0de) |
+| [Roadslug](https://github.com/axxess-triaxis/Roadslug) | 2026-12-01 | [Roadslug v1: evidence-based skills gap analysis CLI](https://github.com/axxess-triaxis/Roadslug/pull/1) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/STILL/pull/14) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-11-20 | [feat(axxess): send customer job results to the AXXESS stack results route](https://github.com/axxess-triaxis/STILL/pull/13) |
 | [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/callismatic/pull/22) |

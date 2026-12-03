@@ -10,7 +10,7 @@ on:
       - ".github/workflows/ai-stats.yml"
 
 permissions:
-  contents: write # commit profile/ai-stats.json and the generated SVGs
+  contents: read
 
 concurrency: ai-stats
 
@@ -46,6 +46,8 @@ jobs:
     if: github.event_name != 'schedule' || needs.activity.outputs.active == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write # commit profile/ai-stats.json and the generated SVGs
     steps:
       - uses: actions/checkout@v6
 

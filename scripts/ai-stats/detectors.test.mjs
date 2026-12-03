@@ -101,8 +101,8 @@ test("scanRepo counts languages, tests, stack, models, plugins, apps and walkthr
   assert.ok(scan.mlTooling.includes("PyTorch"));
   assert.ok(scan.observability.includes("LangSmith"));
   assert.deepEqual(scan.models, ["claude-sonnet-4-5", "gpt-oss-20b"]);
-  assert.deepEqual(scan.apps.androidIds.sort(), ["com.example.app", "com.example.native"]);
-  assert.deepEqual(scan.apps.iosBundleIds.sort(), ["com.example.ios", "com.example.native"]);
+  assert.deepEqual(scan.apps.androidIds.sort((a, b) => a.localeCompare(b)), ["com.example.app", "com.example.native"]);
+  assert.deepEqual(scan.apps.iosBundleIds.sort((a, b) => a.localeCompare(b)), ["com.example.ios", "com.example.native"]);
   assert.equal(scan.apis.bedrock.integrated, true);
   assert.equal(scan.plugins.claudePlugins.length, 1);
   assert.equal(scan.plugins.claudeSkills.length, 1);

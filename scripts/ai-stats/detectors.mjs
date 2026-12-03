@@ -48,7 +48,21 @@ export const LANGUAGES = {
 };
 const COUNTED = new Set(Object.keys(LANGUAGES));
 // Generated or lock files are never code, whatever their extension.
-const GENERATED = /(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|uv\.lock|poetry\.lock|.*\.min\.(js|css)|.*\.d\.ts|.*\.map|next-env\.d\.ts)$/;
+const LOCK_FILES = new Set(["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "uv.lock", "poetry.lock", "next-env.d.ts"]);
+const GENERATED_SUFFIXES = [".min.js", ".min.css", ".d.ts", ".map"];
+const GENERATED = {
+  test(file) {
+    const name = file.slice(file.lastIndexOf("/") + 1);
+    return LOCK_FILES.has(name) || GENERATED_SUFFIXES.some((suffix) => name.endsWith(suffix));
+  },
+};
+const byText = (a, b) => a.localeCompare(b);
+/** Removes trailing characters in the given set, without a backtracking regular expression. */
+const trimEndChars = (text, chars) => {
+  let end = text.length;
+  while (end > 0 && chars.includes(text[end - 1])) end -= 1;
+  return text.slice(0, end);
+};
 
 /** Every file under root, as paths relative to root with forward slashes. */
 export function listFiles(root) {
@@ -69,7 +83,7 @@ export function listFiles(root) {
     }
   };
   walk(root);
-  return files.sort();
+  return files.sort(byText);
 }
 
 export function read(root, file) {
@@ -121,7 +135,12 @@ export const isLiveTestFile = (file) =>
 
 /** Test cases: one per test call site. */
 export function countTestCases(text, file) {
-  if (/\.py$/.test(file)) return (text.match(/^\s*(async\s+)?def\s+test_\w*\s*\(/gm) ?? []).length;
+  if (/\.py$/.test(file))
+    return text.split(/\r?\n/).filter((line) => {
+      const words = line.trim().split(/\s+/);
+      const rest = words[0] === "async" ? words.slice(1) : words;
+      return rest[0] === "def" && /^test_\w*\(/.test(rest.slice(1).join(""));
+    }).length;
   if (/\.go$/.test(file)) return (text.match(/^func\s+Test\w*\s*\(/gm) ?? []).length;
   return (text.match(/(^|[^\w.])(it|test)(\.(each\([^)]*\)|only|concurrent|skip))?\s*\(\s*["'`]/gm) ?? []).length;
 }
@@ -231,7 +250,10 @@ export function dependencies(root, files) {
       }
     } else if (name === "pyproject.toml") {
       const text = read(root, file);
-      for (const match of text.matchAll(/^\s*["']([A-Za-z0-9_.-]+)\s*(?:\[[^\]]*\])?\s*[<>=!~;"']/gm)) deps.add(match[1].toLowerCase());
+      for (const line of text.split(/\r?\n/)) {
+        const match = line.trimStart().match(/^["']([A-Za-z0-9_.-]+)[\s[<>=!~;"']/);
+        if (match) deps.add(match[1].toLowerCase());
+      }
       for (const match of text.matchAll(/^([A-Za-z0-9_-]+)\s*=\s*["{]/gm)) {
         const dep = match[1].toLowerCase();
         if (!["name", "version", "description", "python", "readme", "license", "requires-python"].includes(dep)) deps.add(dep);
@@ -381,7 +403,7 @@ export function modelIds(root, files) {
     if (!/\.(m?[jt]sx?|py|ya?ml|json|toml|env\.example)$/.test(file) || GENERATED.test(file) || /package(-lock)?\.json$/.test(file)) continue;
     for (const match of read(root, file).matchAll(MODEL_ID)) {
       // Bedrock version suffixes (openai.gpt-oss-20b-1:0) name the same model as gpt-oss-20b.
-      const id = match[1].toLowerCase().replace(/[.:-]+$/, "").replace(/^(gpt-oss-\d+b)-\d+(:\d+)?$/, "$1");
+      const id = trimEndChars(match[1].toLowerCase(), ".:-").replace(/^(gpt-oss-\d+b)-\d+(?::\d+)?$/, "$1");
       if (id.length > 3 && !/\*|\$\{/.test(id)) ids.add(id);
     }
   }
@@ -420,7 +442,7 @@ export function appSignals(root, files) {
   const iosBundleIds = new Set();
   for (const file of files) {
     if (/(^|\/)android\/app\/build\.gradle(\.kts)?$/.test(file))
-      for (const m of read(root, file).matchAll(/applicationId\s*=?\s*["']([A-Za-z0-9_.]+)["']/g)) androidIds.add(m[1]);
+      for (const m of read(root, file).matchAll(/applicationId[\s=]*["']([A-Za-z0-9_.]+)["']/g)) androidIds.add(m[1]);
     if (/(^|\/)capacitor\.config\.(ts|js|json)$/.test(file)) {
       const id = read(root, file).match(/["']?appId["']?\s*:\s*["']([A-Za-z0-9_.-]+)["']/)?.[1];
       if (id) {
@@ -489,7 +511,7 @@ export function scanRepo(root) {
     vectorStores: detectList(VECTOR_STORES, deps, files, root, { contentPattern: true }),
     mlTooling: detectList(ML_TOOLING, deps, files, root),
     observability: detectList(OBSERVABILITY, deps, files, root, { contentPattern: true }),
-    models: [...modelIds(root, files)].sort(),
+    models: [...modelIds(root, files)].sort(byText),
     plugins: plugins(root, files),
     apps: appSignals(root, files),
     walkthroughs: walkthroughDocs(files),
@@ -585,8 +607,12 @@ export function portfolioHackathons(text) {
   let inSection = false;
   for (const line of text.split(/\r?\n/)) {
     if (/^\S/.test(line) && !line.startsWith("#")) inSection = /^hackathons:\s*$/.test(line);
-    const match = inSection && line.match(/^\s*-\s*name:\s*(.+?)\s*$/);
-    if (match) names.push(match[1].replace(/^["']|["']$/g, ""));
+    const entry = line.trim();
+    if (!inSection || !entry.startsWith("-")) continue;
+    const rest = entry.slice(1).trimStart();
+    if (!rest.startsWith("name:")) continue;
+    const value = rest.slice(5).trim().replace(/^["']/, "").replace(/["']$/, "");
+    if (value) names.push(value);
   }
   return names;
 }

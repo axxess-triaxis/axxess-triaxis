@@ -24,7 +24,14 @@ import {
 const ok = (value, source, extra = {}) => ({ status: "ok", value, source, ...extra });
 const notTracked = (reason) => ({ status: "not_tracked", value: null, reason });
 const unavailable = (error, source) => ({ status: "unavailable", value: null, source, error: redact(error?.message ?? error).slice(0, 200) });
-const log = (...args) => console.log("[ai-stats]", ...args);
+// Log lines carry remote text (repository names, API errors): control characters are replaced so a value cannot forge lines.
+const log = (...args) => console.log("[ai-stats]", ...args.map((arg) => String(arg).replace(/[\u0000-\u001f\u007f]/g, " ")));
+const byText = (a, b) => a.localeCompare(b);
+const trimSlashes = (url) => {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === "/") end -= 1;
+  return url.slice(0, end);
+};
 
 // ---- GitHub ----
 const token = () => process.env.GITHUB_TOKEN || "";
@@ -103,7 +110,9 @@ export function redact(text) {
  * redacted stderr only.
  */
 export function git(args, cwd) {
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
+  // Fixed, system-owned PATH on CI runners; Windows keeps its own so a local run still finds git.
+  const PATH = process.platform === "win32" ? process.env.PATH : "/usr/local/bin:/usr/bin:/bin";
+  const env = { ...process.env, PATH, GIT_TERMINAL_PROMPT: "0" };
   if (token()) {
     env.GIT_CONFIG_COUNT = "1";
     env.GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader";
@@ -368,7 +377,7 @@ export async function collect(options) {
       for (const key of Object.keys(entry)) entry[key] ||= usage[key];
     }
   const names = Object.fromEntries(PROVIDERS.map((provider) => [provider.id, provider.name]));
-  const pick = (test) => Object.entries(apiTiers).filter(([, tier]) => test(tier)).map(([id]) => names[id]).sort();
+  const pick = (test) => Object.entries(apiTiers).filter(([, tier]) => test(tier)).map(([id]) => names[id]).sort(byText);
   const apis = {
     liveTested: pick((tier) => tier.liveTested),
     integratedNotLiveTested: pick((tier) => tier.integrated && !tier.liveTested),
@@ -378,7 +387,7 @@ export async function collect(options) {
   };
 
   // Apps
-  const urls = [...new Set(scans.flatMap(({ facts }) => facts.webUrls).map((url) => url.replace(/\/+$/, "")))];
+  const urls = [...new Set(scans.flatMap(({ facts }) => facts.webUrls).map(trimSlashes))];
   const checks = await Promise.all(urls.map(liveCheck));
   const liveWeb = checks.filter((check) => check.live);
   // Store listings: links found in repos plus the IDs the native projects declare. Only a listing that exists now counts.
@@ -424,7 +433,7 @@ export async function collect(options) {
     ...agentCommits.flatMap((commit) => commit.agents.map((agent) => ({ at: commit.at, key: agent }))),
     ...agentPrs.flatMap((pr) => agentsIn(`${pr.title}\n${pr.body ?? ""}`, pr.user?.login).map((agent) => ({ at: pr.created_at, key: agent }))),
   ];
-  const agentNames = [...new Set(distinctAgentEvents.map((event) => event.key))].sort();
+  const agentNames = [...new Set(distinctAgentEvents.map((event) => event.key))].sort(byText);
 
   // Contributions
   let contrib;
@@ -440,7 +449,7 @@ export async function collect(options) {
 
   const runs = scans.reduce((acc, { facts }) => ({ success: acc.success + facts.runs.success, failure: acc.failure + facts.runs.failure }), { success: 0, failure: 0 });
   const alertCounts = scans.map(({ facts }) => facts.openAlerts).filter((value) => value !== null);
-  const union = (key) => [...new Set(scans.flatMap(({ scan }) => scan[key]))].sort();
+  const union = (key) => [...new Set(scans.flatMap(({ scan }) => scan[key]))].sort(byText);
 
   const [hours, langsmith, posthog] = await Promise.all([wakatime(), langsmithCalls(new Date(now - 30 * 86_400_000).toISOString()), posthogEvents()]);
 

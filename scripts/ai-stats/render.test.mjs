@@ -70,5 +70,5 @@ test("local agents: segments, concurrency and counts only", () => {
   assert.equal(summary.max.concurrent.count, 2);
   assert.equal(summary.max.distinct.day.count, 2);
   assert.equal(summary.max.distinct.week.count, 3);
-  assert.deepEqual(Object.keys(summary).sort(), ["generatedAt", "max", "sessions", "tools"]);
+  assert.deepEqual(Object.keys(summary).sort((a, b) => a.localeCompare(b)), ["generatedAt", "max", "sessions", "tools"]);
 });

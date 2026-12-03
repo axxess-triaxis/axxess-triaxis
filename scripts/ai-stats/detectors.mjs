@@ -100,10 +100,27 @@ export function read(root, file) {
 export function countLines(text, prefixes) {
   const result = { code: 0, comment: 0, blank: 0 };
   if (!text) return result;
+  // "*" and "*/" mark a comment line only inside a /* ... */ block; outside one, "*ptr = x;" is code.
+  const blockAware = prefixes.includes("/*");
+  const lineMarkers = prefixes.filter((prefix) => !["*", "*/", "/*"].includes(prefix));
+  let inBlock = false;
   for (const raw of text.replace(/\r?\n$/, "").split(/\r?\n/)) {
     const line = raw.trim();
-    if (!line) result.blank += 1;
-    else if (prefixes.some((prefix) => line.startsWith(prefix))) result.comment += 1;
+    if (!line) {
+      result.blank += 1;
+      continue;
+    }
+    if (blockAware && inBlock) {
+      result.comment += 1;
+      if (line.includes("*/")) inBlock = false;
+      continue;
+    }
+    if (blockAware && line.startsWith("/*")) {
+      result.comment += 1;
+      inBlock = !line.slice(2).includes("*/");
+      continue;
+    }
+    if (lineMarkers.some((prefix) => line.startsWith(prefix))) result.comment += 1;
     else result.code += 1;
   }
   return result;
@@ -309,7 +326,7 @@ const packageMatches = (provider, deps) => [...deps].some((dep) => provider.pack
  * liveTested (used in a live, e2e or smoke test or script).
  */
 export function apiUsage(root, files, deps) {
-  const source = files.filter((file) => /\.(m?[jt]sx?|cts|mts|py|go|rb|java|kt|swift)$/.test(file) && !GENERATED.test(file));
+  const source = files.filter((file) => /\.([cm]?[jt]sx?|py|go|rb|java|kt|swift)$/.test(file) && !GENERATED.test(file));
   const texts = source.map((file) => [file, read(root, file)]);
   const usage = {};
   for (const provider of PROVIDERS) {
@@ -564,7 +581,7 @@ export function scanRepo(root) {
 // ---- Agent attribution, from commit messages and pull request bodies ----
 
 const AGENT_MARKERS = [
-  ["Claude", /co-authored-by:\s*claude|generated with \[claude code\]|noreply@anthropic\.com|^claude\[bot\]$/im],
+  ["Claude", /co-authored-by:\s*claude|generated with \[claude code\]|noreply@anthropic\.com|(^|[\s<+])claude\[bot\]/im],
   ["Codex", /co-authored-by:\s*codex|chatgpt-codex-connector|codex@openai\.com|generated (with|by) codex/im],
   ["Copilot", /co-authored-by:\s*copilot|^copilot(-swe-agent)?(\[bot\])?$|copilot-swe-agent/im],
   ["Cursor", /co-authored-by:\s*cursor|cursoragent@cursor\.com/im],

@@ -79,20 +79,25 @@ export function nextLink(header) {
 }
 
 /**
- * Counts items across an endpoint that pages by cursor (Link rel="next"), such as Dependabot alerts.
- * 403/404 (feature off, or not readable with this token) gives null; any other error is thrown.
+ * Every item of an endpoint, following Link rel="next" (works for page-number and cursor paging alike, e.g.
+ * releases and Dependabot alerts). 403/404 (feature off, or not readable with this token) gives null; any other
+ * error is thrown. key: the property holding the list when the body is an object (workflow_runs).
  */
-async function countCursorPages(path, maxPages = 20) {
-  let count = 0;
+async function linkPages(path, maxPages = 20, key) {
+  const items = [];
   let url = path;
   for (let page = 0; url && page < maxPages; page += 1) {
     const response = await gh(url, { allow: [403, 404], raw: true });
     if (response === null) return null;
-    count += (await response.json()).length;
+    const body = await response.json();
+    items.push(...(key ? body[key] : body));
     url = nextLink(response.headers.get("link"));
   }
-  return count;
+  return items;
 }
+
+/** How a repository appears in logs: the Actions log of a public repository is public, so private names never do. */
+export const repoLabel = (repo) => (repo.private ? "(private repository)" : repo.full_name);
 
 async function graphql(query, variables) {
   if (!token()) throw new Error("GraphQL needs GITHUB_TOKEN");
@@ -184,35 +189,46 @@ function commitLog(dir) {
 
 async function repoApiFacts(repo, since30) {
   const name = repo.full_name;
-  const facts = { releases: 0, webUrls: [], runs: { success: 0, failure: 0 }, openAlerts: null };
-  const releases = await gh(`/repos/${name}/releases?per_page=100`, { allow: [404] });
-  facts.releases = (releases ?? []).filter((release) => !release.draft).length;
+  // Each call fails on its own: a failure is recorded in facts.failed (so the metric reads "partial") instead of
+  // looking like a real zero, and the other calls still count.
+  const facts = { releases: 0, webUrls: [], runs: { success: 0, failure: 0 }, openAlerts: null, failed: [] };
+  const attempt = async (call, fn) => {
+    try {
+      await fn();
+    } catch (error) {
+      facts.failed.push(call);
+      log(`${call} for ${repoLabel(repo)}: ${redact(error.message)}`);
+    }
+  };
   if (repo.homepage && /^https?:\/\//.test(repo.homepage)) facts.webUrls.push(repo.homepage);
   if (repo.has_pages) facts.webUrls.push(`https://${repo.owner.login.toLowerCase()}.github.io/${repo.name}/`);
-  const deployments = (await gh(`/repos/${name}/deployments?per_page=50`, { allow: [404, 409] })) ?? [];
-  const seen = new Set();
-  for (const deployment of deployments) {
-    if (!/prod/i.test(deployment.environment) || seen.has(deployment.environment)) continue;
-    seen.add(deployment.environment);
-    const statuses = (await gh(`/repos/${name}/deployments/${deployment.id}/statuses?per_page=1`, { allow: [404] })) ?? [];
-    const latest = statuses[0];
-    if (latest?.state === "success" && latest.environment_url) facts.webUrls.push(latest.environment_url);
-  }
-  try {
-    const runs = await ghPages(`/repos/${name}/actions/runs?status=completed&created=%3E%3D${since30}`, { max: 3, key: "workflow_runs" });
+  await attempt("releases", async () => {
+    const releases = (await linkPages(`/repos/${name}/releases?per_page=100`)) ?? [];
+    facts.releases = releases.filter((release) => !release.draft).length;
+  });
+  await attempt("deployments", async () => {
+    const deployments = (await gh(`/repos/${name}/deployments?per_page=50`, { allow: [404, 409] })) ?? [];
+    const seen = new Set();
+    for (const deployment of deployments) {
+      if (!/prod/i.test(deployment.environment) || seen.has(deployment.environment)) continue;
+      seen.add(deployment.environment);
+      const statuses = (await gh(`/repos/${name}/deployments/${deployment.id}/statuses?per_page=1`, { allow: [404] })) ?? [];
+      const latest = statuses[0];
+      if (latest?.state === "success" && latest.environment_url) facts.webUrls.push(latest.environment_url);
+    }
+  });
+  await attempt("runs", async () => {
+    // 404 here means Actions is off for the repository: no runs, not a failure.
+    const runs = (await linkPages(`/repos/${name}/actions/runs?status=completed&created=%3E%3D${since30}&per_page=100`, 3, "workflow_runs")) ?? [];
     for (const run of runs) {
       if (run.conclusion === "success") facts.runs.success += 1;
       else if (["failure", "timed_out", "startup_failure"].includes(run.conclusion)) facts.runs.failure += 1;
     }
-  } catch {
-    /* Actions disabled */
-  }
-  try {
-    facts.openAlerts = await countCursorPages(`/repos/${name}/dependabot/alerts?state=open&per_page=100`);
-  } catch (error) {
-    facts.openAlerts = null;
-    log(`dependabot alerts for ${name}: ${redact(error.message)}`);
-  }
+  });
+  await attempt("alerts", async () => {
+    const alerts = await linkPages(`/repos/${name}/dependabot/alerts?state=open&per_page=100`);
+    facts.openAlerts = alerts === null ? null : alerts.length; // null: alerts off or not readable with this token
+  });
   return facts;
 }
 
@@ -385,23 +401,18 @@ export async function collect(options) {
     const dir = join(work, repo.name);
     try {
       rmSync(dir, { recursive: true, force: true });
-      log(`clone ${repo.full_name}`);
+      log(`clone ${repoLabel(repo)}`);
       git(["clone", "--quiet", "--filter=blob:none", "--no-tags", "--single-branch", `https://github.com/${repo.full_name}.git`, dir]);
       const scan = repo.size === 0 ? null : scanRepo(dir);
       const commits = repo.size === 0 ? [] : commitLog(dir);
-      // A failing side call (releases, deployments, runs) must not drop the repository's scan from every total.
-      let facts;
-      try {
-        facts = await repoApiFacts(repo, since30);
-      } catch (error) {
-        facts = { releases: 0, webUrls: [], runs: { success: 0, failure: 0 }, openAlerts: null };
-        errors.push({ repo: repo.full_name, error: `API facts: ${redact(error.message).slice(0, 160)}` });
-      }
+      // Side calls fail one by one inside repoApiFacts; the scan always stays in the totals.
+      const facts = await repoApiFacts(repo, since30);
+      if (facts.failed.length) errors.push({ repo: repo.full_name, error: `API calls failed: ${facts.failed.join(", ")}` });
       facts.webUrls = facts.webUrls.map((url) => ({ url, private: repo.private }));
       scanned.push({ repo, scan, commits, facts });
     } catch (error) {
       errors.push({ repo: repo.full_name, error: redact(error.message).slice(0, 200) });
-      log(`skip ${repo.full_name}: ${redact(error.message)}`);
+      log(`skip ${repoLabel(repo)}: ${redact(error.message)}`);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -508,7 +519,9 @@ export async function collect(options) {
 
   const runs = scans.reduce((acc, { facts }) => ({ success: acc.success + facts.runs.success, failure: acc.failure + facts.runs.failure }), { success: 0, failure: 0 });
   const alertCounts = scans.map(({ facts }) => facts.openAlerts).filter((value) => value !== null);
-  const union = (key) => [...new Set(scans.flatMap(({ scan }) => scan[key]))].sort(byText);
+  // Repositories whose call for this metric failed: the metric is then marked partial, never a clean number.
+  const partial = (call) => scanned.filter(({ facts }) => facts.failed.includes(call)).map(({ repo }) => repo.name);
+  const union =(key) => [...new Set(scans.flatMap(({ scan }) => scan[key]))].sort(byText);
 
   const [hours, langsmith, posthog] = await Promise.all([wakatime(), langsmithCalls(new Date(now - 30 * 86_400_000).toISOString()), posthogEvents()]);
 
@@ -523,7 +536,7 @@ export async function collect(options) {
     liveTestFiles: ok(sum(scans.map(({ scan }) => scan.tests.liveFiles)), repoSource),
     ciSuccessRate30d:
       runs.success + runs.failure
-        ? ok(Math.round((runs.success / (runs.success + runs.failure)) * 1000) / 10, "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)", { unit: "%", runs })
+        ? ok(Math.round((runs.success / (runs.success + runs.failure)) * 1000) / 10, "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)", { unit: "%", runs, partial: partial("runs") })
         : notTracked("no completed runs in 30 days"),
     workflows: ok(sum(scans.map(({ scan }) => scan.workflows.length)), repoSource),
     contributions: contrib.error
@@ -534,14 +547,14 @@ export async function collect(options) {
     codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files`, {
       repoDiskMb: Math.round(sum(own.map((repo) => repo.size)) / 102.4) / 10,
     }),
-    appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })) }),
+    appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })), partial: partial("deployments") }),
     appsAndroid: playIds.length || scans.some(({ scan }) => scan.apps.androidProject)
       ? ok(playLive.length, "Play Store links and Android application IDs found in repos, listing answering 200 at collection time", { ids: playLive, checked: playIds, androidProjects: scans.filter(({ scan }) => scan.apps.androidProject).map(({ repo }) => repo.name) })
       : notTracked("no Android project or Play Store link found"),
     appsIos: appStoreIds.length || bundleIds.length || scans.some(({ scan }) => scan.apps.iosProject)
       ? ok(appStoreLive.length, "App Store links and iOS bundle IDs found in repos, listed by the iTunes lookup API at collection time", { ids: appStoreLive, checked: [...appStoreIds, ...bundleIds], iosProjects: scans.filter(({ scan }) => scan.apps.iosProject).map(({ repo }) => repo.name) })
       : notTracked("no iOS project or App Store link found"),
-    appsGithubReleases: ok(githubReleased.length, "own repositories with at least one published GitHub Release", { repos: githubReleased, releases: sum(scanned.map(({ facts }) => facts.releases)) }),
+    appsGithubReleases: ok(githubReleased.length, "own repositories with at least one published GitHub Release", { repos: githubReleased, releases: sum(scanned.map(({ facts }) => facts.releases)), partial: partial("releases") }),
     pluginsAnthropic: ok(pluginTotals("claudePlugins") + pluginTotals("claudeSkills"), `${repoSource}; .claude-plugin/plugin.json and SKILL.md files`, { plugins: pluginTotals("claudePlugins"), skills: pluginTotals("claudeSkills") }),
     pluginsOpenai: ok(pluginTotals("codexPlugins") + pluginTotals("openaiManifests"), `${repoSource}; .codex-plugin manifests and ai-plugin.json`, { codexPlugins: pluginTotals("codexPlugins"), manifests: pluginTotals("openaiManifests") }),
     mcpServers: ok(pluginTotals("mcpServers"), `${repoSource}; files that start an MCP server`, { tools: sum(scans.map(({ scan }) => scan.plugins.mcpTools)) }),
@@ -569,7 +582,7 @@ export async function collect(options) {
     security: ok(
       { codeql: scans.filter(({ scan }) => scan.codeql).length, dependabot: scans.filter(({ scan }) => scan.dependabot).length, repos: scans.length },
       `${repoSource}; CodeQL workflow and dependabot.yml present`,
-      { openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null, alertReposReadable: alertCounts.length },
+      { openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null, alertReposReadable: alertCounts.length, partial: partial("alerts") },
     ),
     hackathons: ok(new Set([...portfolio, ...topicHackathons]).size, "portfolio.yml hackathons plus repositories with a hackathon topic", { portfolio, topicRepos: topicHackathons }),
     repositories: ok(repos.length, viewer ? "GitHub /user/repos (owner)" : "GitHub /users/:owner/repos (public)", { own: own.length, forks: forks.length, private: repos.filter((repo) => repo.private).length }),
@@ -588,7 +601,16 @@ export function hidePrivateNames(result, privateNames) {
   // Case-insensitive, and a following "-" still matches: hosts like myrepo-abc123.vercel.app lower-case the name
   // and append a hash. Erring toward hiding a public name that starts with a private one is the safe side.
   const pattern = new RegExp(`(?<![A-Za-z0-9_.])(${privateNames.map(escape).join("|")})(?![A-Za-z0-9_])`, "gi");
-  return JSON.parse(JSON.stringify(result).replace(pattern, "(private repository)"));
+  // Only data values change: object keys and the fields the renderer reads as structure stay exact, so a private
+  // repository named like "stack" or "ok" cannot break the output.
+  const STRUCTURAL = new Set(["status", "unit", "period", "generatedAt", "asOf", "since", "createdAt", "owner", "viewer", "tokenStatus"]);
+  const walk = (node, key) => {
+    if (typeof node === "string") return STRUCTURAL.has(key) ? node : node.replace(pattern, "(private repository)");
+    if (Array.isArray(node)) return node.map((item) => walk(item, key));
+    if (node && typeof node === "object") return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, walk(v, k)]));
+    return node;
+  };
+  return walk(result, null);
 }
 
 async function main(argv) {

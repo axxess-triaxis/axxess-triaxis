@@ -57,6 +57,10 @@ export function badgeSpecs(data) {
   const local = m.agentsLocal?.status === "ok" ? m.agentsLocal.value : null;
   const hours = m.codingHours;
   const contributions = m.contributions;
+  // Metrics built from per-repository API calls say "(partial)" when any of those calls failed.
+  const partialOf = { ci: m.ciSuccessRate30d, "apps-web": m.appsWeb, "apps-github": m.appsGithubReleases, security: m.security };
+  const markPartial = ([id, label, message, state]) =>
+    state === "ok" && partialOf[id]?.partial?.length ? [id, label, `${message} (partial)`, state] : [id, label, message, state];
   return [
     ["apis-live-tested", "APIs live-tested", val(m.apisLiveTested), status(m.apisLiveTested)],
     ["apis-integrated-not-live", "APIs integrated, not live-tested", val(m.apisIntegratedNotLiveTested), status(m.apisIntegratedNotLiveTested)],
@@ -97,7 +101,7 @@ export function badgeSpecs(data) {
     ["security", "CodeQL / Dependabot repos", m.security?.status === "ok" ? `${m.security.value.codeql} / ${m.security.value.dependabot} of ${m.security.value.repos}` : missing(m.security), status(m.security)],
     ["hackathons", "hackathons", val(m.hackathons), status(m.hackathons)],
     ["repos", "repositories", m.repositories?.status === "ok" ? `${m.repositories.value} (${m.repositories.forks} forks)` : missing(m.repositories), status(m.repositories)],
-  ];
+  ].map(markPartial);
 }
 
 const THEMES = {

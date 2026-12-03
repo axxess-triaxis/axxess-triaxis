@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, git, hidePrivateNames, nextLink, redact } from "./collect.mjs";
+import { checkToken, git, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -83,4 +83,26 @@ test("redact removes tokens, their base64 and basic auth headers", () => {
     if (previous === undefined) delete process.env.GITHUB_TOKEN;
     else process.env.GITHUB_TOKEN = previous;
   }
+});
+
+test("review round 3: private names are replaced in data values only, never in keys or structural fields", () => {
+  const result = {
+    tokenStatus: "valid",
+    metrics: {
+      stack: { status: "ok", value: ["stack"], items: ["stack/README.md"], unit: "%" },
+      loc: { status: "ok", value: 1, best: { period: "2026-W49", count: 2 } },
+    },
+  };
+  const out = hidePrivateNames(result, ["stack", "ok", "valid", "2026-W49"]);
+  assert.deepEqual(Object.keys(out.metrics), ["stack", "loc"], "keys kept");
+  assert.equal(out.metrics.loc.status, "ok", "structural field kept");
+  assert.equal(out.tokenStatus, "valid", "structural field kept");
+  assert.equal(out.metrics.loc.best.period, "2026-W49", "structural field kept");
+  assert.deepEqual(out.metrics.stack.value, ["(private repository)"]);
+  assert.deepEqual(out.metrics.stack.items, ["(private repository)/README.md"]);
+});
+
+test("review round 3: log lines never carry a private repository name", () => {
+  assert.equal(repoLabel({ full_name: "me/secret", private: true }), "(private repository)");
+  assert.equal(repoLabel({ full_name: "me/open", private: false }), "me/open");
 });

@@ -72,3 +72,10 @@ test("local agents: segments, concurrency and counts only", () => {
   assert.equal(summary.max.distinct.week.count, 3);
   assert.deepEqual(Object.keys(summary).sort((a, b) => a.localeCompare(b)), ["generatedAt", "max", "sessions", "tools"]);
 });
+
+test("review round 3: a metric with failed API calls says partial, not a clean number", () => {
+  const partial = { ...data, metrics: { ...data.metrics, appsGithubReleases: { status: "ok", value: 1, releases: 2, partial: ["a"] }, ciSuccessRate30d: { status: "ok", value: 90, partial: [] } } };
+  const specs = Object.fromEntries(badgeSpecs(partial).map(([id, , message]) => [id, message]));
+  assert.equal(specs["apps-github"], "1 repos / 2 releases (partial)");
+  assert.equal(specs.ci, "90%");
+});

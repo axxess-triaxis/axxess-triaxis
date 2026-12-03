@@ -32,7 +32,7 @@ function tree(files) {
 }
 
 test("countLines splits code, comment and blank lines", () => {
-  assert.deepEqual(countLines("// a\nconst x = 1;\n\n  * doc\nx();\n", ["//", "/*", "*", "*/"]), { code: 2, comment: 2, blank: 1 });
+  assert.deepEqual(countLines("// a\nconst x = 1;\n\n/*\n  * doc */\nx();\n", ["//", "/*", "*", "*/"]), { code: 2, comment: 3, blank: 1 });
   assert.deepEqual(countLines("", ["#"]), { code: 0, comment: 0, blank: 0 });
 });
 
@@ -168,4 +168,21 @@ test("streaks, months and titles", () => {
     portfolioHackathons("# x\nhackathons:\n  - name: A Hack\n    repo: r\n  # - name: Hidden\n  - name: \"B Hack\"\nother:\n  - name: Not\n"),
     ["A Hack", "B Hack"],
   );
+});
+
+test("review round 3: C pointer lines are code, block comment bodies are comments", () => {
+  const prefixes = ["//", "/*", "*", "*/"];
+  assert.deepEqual(countLines("*ptr = value;\n/* a\n * b\n */\nx();\n", prefixes), { code: 2, comment: 3, blank: 0 });
+  assert.deepEqual(countLines("/** doc */\n*p = 1;\n", prefixes), { code: 1, comment: 1, blank: 0 });
+});
+
+test("review round 3: .cjs sources are scanned for APIs", () => {
+  const root = tree({ "src/payments.cjs": "const Stripe = require('stripe');\nconst s = new Stripe(key);" });
+  assert.equal(scanRepo(root).apis.stripe?.integrated, true);
+});
+
+test("review round 3: a claude[bot] commit author counts without a trailer", () => {
+  assert.deepEqual(agentsIn("fix: x", "claude[bot] <209825114+claude[bot]@users.noreply.github.com>"), ["Claude"]);
+  assert.deepEqual(agentsIn("fix: x", "claude[bot]"), ["Claude"]);
+  assert.deepEqual(agentsIn("fix: x", "Jane Claudette <j@x.com>"), []);
 });

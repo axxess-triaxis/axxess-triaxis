@@ -1,14 +1,14 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-03T12:48:13.950Z",
+  "generatedAt": "2026-12-03T18:20:39.451Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
     "axxess-triaxis",
+    "AXXESSTRIAXIS",
     "asura",
     "pulsemesh",
     "Linksmarty",
-    "AXXESSTRIAXIS",
     "triaxis-ventures",
     "codespaces-react",
     "Roadslug",
@@ -192,7 +192,7 @@
     },
     "testCases": {
       "status": "ok",
-      "value": 3494,
+      "value": 3505,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -202,12 +202,12 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 87.2,
+      "value": 79,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 506,
-        "failure": 74
+        "success": 1009,
+        "failure": 268
       },
       "partial": []
     },
@@ -247,7 +247,7 @@
       "status": "ok",
       "value": 8.7,
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; bytes of counted source files",
-      "repoDiskMb": 123.4
+      "repoDiskMb": 123.6
     },
     "appsWeb": {
       "status": "ok",
@@ -604,7 +604,7 @@
         "repos": 19
       },
       "source": "19 own repositories (forks and archived left out), default branch, cloned 2026-12-03; CodeQL workflow and dependabot.yml present",
-      "openDependabotAlerts": 19,
+      "openDependabotAlerts": 20,
       "alertReposReadable": 2,
       "partial": []
     },

@@ -1,26 +1,27 @@
 <a href="https://www.git-ranker.com/users/axxess-triaxis"><img alt="Git Ranker tier and score for axxess-triaxis" src="https://www.git-ranker.com/api/v1/badges/U_kgDOEdJPfQ"></a>
 
 <p>
-  <!-- CodersRank values copied from https://profile.codersrank.io/user/axxess-triaxis/ on 2026-11-24. Static badges: the live
-       api.codersrank.io/v2 badges returned 404 or timed out and showed "inaccessible". Update by hand. -->
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="CodersRank rank: top 2%, score 623.7 (2026-11-24)" src="https://img.shields.io/badge/CodersRank-Top%202%25%20%28score%20623.7%29-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="TSQL on CodersRank: top 0.6% worldwide (2026-11-24)" src="https://img.shields.io/badge/TSQL-Top%200.6%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="PLpgSQL on CodersRank: top 2% worldwide (2026-11-24)" src="https://img.shields.io/badge/PLpgSQL-Top%202%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="TypeScript on CodersRank: top 4% worldwide (2026-11-24)" src="https://img.shields.io/badge/TypeScript-Top%204%25%20worldwide-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Next.js on CodersRank: top 4% (2026-11-24)" src="https://img.shields.io/badge/Next.js-Top%204%25-8B1E2D"></a>
-  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Python on CodersRank: top 6% worldwide (2026-11-24)" src="https://img.shields.io/badge/Python-Top%206%25%20worldwide-8B1E2D"></a>
+  <!-- CodersRank values from the founder's CV, "updated 2 Dec 2026" (profile https://profile.codersrank.io/user/axxess-triaxis/).
+       Static badges: the live api.codersrank.io/v2 badges returned 404 or timed out. Update by hand. -->
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="CodersRank: top 1%, score 733.1 (2026-12-02)" src="https://img.shields.io/badge/CodersRank-Top%201%25%20%28score%20733.1%29-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="T-SQL on CodersRank: top 0.6% worldwide (2026-12-02)" src="https://img.shields.io/badge/T--SQL-Top%200.6%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="PLpgSQL on CodersRank: top 2% worldwide (2026-12-02)" src="https://img.shields.io/badge/PLpgSQL-Top%202%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="TypeScript on CodersRank: top 4% worldwide (2026-12-02)" src="https://img.shields.io/badge/TypeScript-Top%204%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Python on CodersRank: top 5% worldwide (2026-12-02)" src="https://img.shields.io/badge/Python-Top%205%25%20worldwide-8B1E2D"></a>
+  <a href="https://profile.codersrank.io/user/axxess-triaxis/"><img alt="Next.js on CodersRank: top 4% (2026-12-02)" src="https://img.shields.io/badge/Next.js-Top%204%25-8B1E2D"></a>
 </p>
 
 <p>
-  <!-- Self-generated card from .github/workflows/readme-stats.yml, refreshed at end of day only on days with public activity (or on a manual run). The public github-readme-stats.vercel.app instance returned HTTP 503 on 2026-12-02 and showed a broken image, so the README no longer depends on it. -->
+  <!-- Self-generated card from .github/workflows/readme-stats.yml (github-readme-stats definitions: all-time authored
+       commits and PRs, so it will not match the table below). Refreshed at end of day on active days, or on a manual run. -->
   <a href="https://github.com/anuraghazra/github-readme-stats"><img alt="GitHub stats for axxess-triaxis, with rank" src="./profile/stats.svg"></a>
 </p>
 
 <p>
-  <a href="https://www.producthunt.com/products/axxess-triaxis?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-axxess-triaxis" target="_blank" rel="noopener noreferrer"><img alt="AXXESS TRIaxis - AI company brain for businesses premium AI prices out  | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1291289&amp;theme=light"></a>
+  <a href="https://www.producthunt.com/products/axxess-triaxis?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-axxess-triaxis" target="_blank" rel="noopener noreferrer"><img alt="AXXESS TRIaxis on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1291289&amp;theme=light"></a>
   <a href="https://port4leo-sigma.vercel.app/u/axxess-triaxis"><img alt="PORT4LLEO Builder Score" src="https://port4leo-sigma.vercel.app/api/badge/axxess-triaxis"></a>
-  <!-- Gitalyze value copied from the gitalyze.dev badge on 2026-12-02. Static badge: update the score by hand. -->
-  <a href="https://gitalyze.dev?user=axxess-triaxis"><img alt="Gitalyze GitHub Profile Score: 42/100 (2026-12-02)" src="https://img.shields.io/badge/GitHub_Score-42%2F100-orange?style=for-the-badge&amp;logo=github"></a>
+  <!-- Gitalyze value read from gitalyze.dev on 2026-12-03 (43/100, "ML/AI Engineer"). Static badge: update by hand. -->
+  <a href="https://gitalyze.dev?user=axxess-triaxis"><img alt="Gitalyze GitHub Profile Score: 43/100 (2026-12-03)" src="https://img.shields.io/badge/GitHub_Score-43%2F100-orange?style=for-the-badge&amp;logo=github"></a>
 </p>
 
 <p>
@@ -32,44 +33,72 @@
   </a>
 </p>
 
-Founder and Managing Director, **Triaxis Ventures Private Limited**, co-founded with Ritashree Mahanta.
+# Sudipta Koushik Sarmah
 
-I build AI systems that organizations can govern: explainable, auditable, and with a human in the loop where it matters.
+**Founder, sole engineer and product lead, [Triaxis Ventures Private Limited](https://triaxisventures.com)** (Guwahati, India), co-founded with Ritashree Mahanta.
+[LinkedIn](https://www.linkedin.com/in/sudipta-koushik-sarmah-676072164) · [triaxisventures.com](https://triaxisventures.com)
+
+Nine years in banking (SBI and HDFC Bank: treasury, derivatives, working capital, branch credit), then zero lines of code
+in July 2026. Since then I have architected, written, tested and shipped **the AXXESS Suite**, an integrated suite for
+organisational automation, for about US$1,300 in total infrastructure and tooling spend (*founder-stated*).
+
+I treat AI as a production engineering discipline: tenant isolation, idempotent event routing, evaluation gates,
+observability and human-in-the-loop authority are built in from the start. I use Claude Code and Codex as coding agents
+and own the architecture, data model, security boundaries, review, and every merge, deploy and external action myself.
 
 > **Main repo: [axxess-triaxis/AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS)**, home of AXXESS TRIaxis, the AI workspace Triaxis Ventures sells.
 > Live at [landing.triaxisventures.com](https://landing.triaxisventures.com). Its README links every status claim to a file in the repo.
 
-## One product to sell, four that run the company
+## By the numbers
 
-Triaxis Ventures sells **AXXESS TRIaxis**. Everything else I build runs the company itself.
-Triaxis Ventures is Tenant 0, the dogfooded tenant, on every one of these apps, AXXESS included.
-That is where I do QA, audits, UX testing, walkthroughs, and the improvements that pilot and
-survey feedback ask for.
+Account created 2 July 2026. Each number says where it comes from and when it was read.
 
-| Product | What it does for Triaxis | State, checked 2026-10-29 unless dated |
+| | Number | Source, date |
 |---|---|---|
-| [**AXXESS TRIaxis**](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | **The product we sell.** An AI operating platform for regulated organizations: AI orchestration, policy enforcement, workflows, connectors, human-in-the-loop review and audit evidence. It also sources its own sales leads, with a person approving each one before it reaches the CRM. Next.js, TypeScript, Supabase, Capacitor (web, iOS, Android). | Checked 2026-11-18: [live app](https://landing.triaxisventures.com) (sign-in), [demo](https://investor.triaxisventures.com), [AXXESS Lite](https://lite.triaxisventures.com). Android on Google Play, production track ([closeout](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/docs/readiness/ANDROID_BETA_0_9_PRODUCTION_RELEASE_CLOSEOUT_2026_08_30.md)). Lead sourcing: first production run 2026-11-18 ([closeout](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/docs/readiness/LEAD_SOURCING_PROD_RUN1_CLOSEOUT_2026_11_18.md)); automatic schedules and discovery are still in open PRs |
-| [**PORT4LLEO**](https://github.com/axxess-triaxis/port4lleo) | Governance, security checks, builder analysis and product improvements: a GitHub App that audits repos and scores how a builder ships. | Live at [port4leo-sigma.vercel.app](https://port4leo-sigma.vercel.app) |
-| [**Callismatic**](https://github.com/axxess-triaxis/callismatic) | Sales and outreach: triages inbound calls, voicemails and WhatsApp messages, researches leads, and places callbacks. | Live on AWS Lambda (us-east-1) |
-| [**Omnidamus**](https://github.com/axxess-triaxis/Omnidamus) | SMS, WhatsApp and email outreach and customer service, as one conversation across channels. | Deployed on AWS (ap-southeast-2); WhatsApp sending blocked on Meta's display-name review ([evidence](https://github.com/axxess-triaxis/Omnidamus/blob/master/docs/LIVE_VERIFICATION.md)) |
-| [**STILL**](https://github.com/axxess-triaxis/STILL) | Joins them into one stack: an Amazon EventBridge bus on which Callismatic leads and Omnidamus completed conversations become AXXESS tasks. | Deployed; Callismatic leads and an Omnidamus conversation verified end to end into AXXESS tasks on 2026-10-29 |
+| GitHub contributions (last year) | **3,005** | GitHub GraphQL `contributionCalendar`, 2026-12-03 |
+| Commits | **2,404** | GitHub GraphQL `totalCommitContributions`, 2026-12-03 |
+| Pull requests opened / merged | **505 / 446** | GitHub search `author:axxess-triaxis is:pr`, 2026-12-03 |
+| Issues opened | **35** | GitHub search `author:axxess-triaxis is:issue`, 2026-12-03 |
+| PR reviews | 40 | GitHub profile analysis, 2026-12-02 |
+| Activity | 110 active days, longest streak 31 days, peak 132 contributions on 29 Oct 2026 (the day the suite was verified end to end) | GitHub profile analysis, 2026-12-02 |
+| Public repositories | **23** (18 original, 5 research forks) | GitHub REST `/user`, 2026-12-03 |
+| Languages | 19; original code about 70% TypeScript, 23% Python, plus JavaScript, PLpgSQL, C#, Rust, Go | GitHub profile analysis, 2026-12-02 |
+| Core code | about 280K lines across the suite | *founder-stated* (CV) |
+| CodersRank | **733.1, top 1%** overall; T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 5% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/), 2026-12-02 |
+| Git Ranker | Emerald tier, score 8,714, top 16.58% | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis), 2026-12-02 |
+| GitScore | top 3% of GitHub accounts | [GitScore](https://gitscore.live/axxess-triaxis), 2026-12-02 |
+| Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis), 2026-12-03 |
 
-**The aim.** A roughly 80% automated startup, with me as the human in the loop: AXXESS builds,
-sells, serves customers, tests and does marketing outreach on itself, through these products.
-I want Triaxis Ventures to be a repeatable, very low-cost, lean prototype of an AI-native startup.
+Third-party scores are computed from public repository activity. They are not audited rankings.
 
-**What it costs.** Every product except AXXESS TRIaxis was built at zero incremental cost
-(*founder-stated, source artifact needed*). The known running costs are small and paid from AWS
-credits: STILL is estimated at under USD 2 a month, Omnidamus keeps a Route 53 zone at USD 0.50
-a month, and Amazon Bedrock tokens are billed per use.
+## The AXXESS Suite: one product to sell, four that run the company
 
-## Other open source
+Triaxis Ventures sells **AXXESS TRIaxis**. The rest run the company itself, with Triaxis Ventures as Tenant 0 on every
+one of them: the suite builds, sells, serves customers, tests and markets itself, aiming at a roughly 80% automated
+company with me as the human in the loop.
+
+| Product | What it does | Size and evidence | State |
+|---|---|---|---|
+| [**AXXESS TRIaxis**](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | **The product we sell.** AI operating platform for regulated organisations: orchestration, policy enforcement, workflows, connectors, tasks, CRM, meetings, documents and RAG. HITL gates block high-risk actions until approved; it sources its own leads with a person approving each one. Next.js 16, React 19, TypeScript, Supabase (RLS), AWS Lambda, Capacitor. | 243K LOC, 42.7K test LOC, 470+ test files, 478 merged PRs (*CV*) | [Live app](https://landing.triaxisventures.com), [demo](https://investor.triaxisventures.com), [AXXESS Lite](https://lite.triaxisventures.com); Android on Google Play, production track ([closeout](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/docs/readiness/ANDROID_BETA_0_9_PRODUCTION_RELEASE_CLOSEOUT_2026_08_30.md)) |
+| [**Callismatic**](https://github.com/axxess-triaxis/callismatic) | Calls, sales and outreach: voicemail transcription, spam triage, scheduling, CRM updates and MCP tool calls. Python, Strands Agents, Bedrock/Nova, AssemblyAI, Twilio. | 9.4K LOC, 141 passing tests, 21 merged PRs; 4.7x faster concurrent triage (18.7 s vs 87.2 s) (*CV*) | Inbound live on AWS Lambda; outbound calls built and switched off until TRAI DLT registration |
+| [**Omnidamus**](https://github.com/axxess-triaxis/Omnidamus) | One conversation per customer across WhatsApp, SMS/RCS and email, with consent, 24-hour rules and DLQs. Python, Lambda, DynamoDB, SNS, SQS, SES. | 5.3K LOC, 172 passing tests, 16 merged PRs (*CV*) | Live on AWS (ap-southeast-2); WhatsApp, SMS and SES verified end to end |
+| [**STILL**](https://github.com/axxess-triaxis/STILL) | The bus that makes it one suite: versioned CloudEvents on EventBridge, DynamoDB idempotency claims, retries, replay archive and DLQs, so Callismatic leads and Omnidamus threads become AXXESS tasks exactly once. | 2.5K LOC, 63 passing tests, 12 merged PRs (*CV*) | Production verified end to end on 2026-10-29 |
+| [**PORT4LLEO**](https://github.com/axxess-triaxis/port4lleo) | Governance and security: a GitHub App and CLI that audits repos (stale PRs, Dependabot alerts, untested deploys, unmasked PII) and scores how a builder ships, separating verified GitHub facts from heuristics. Grew out of [RepoWatch](https://github.com/axxess-triaxis/RepoWatch). | 38 merged PRs with RepoWatch (*CV*) | Live at [port4leo-sigma.vercel.app](https://port4leo-sigma.vercel.app) |
+
+**What it costs.** Every product except AXXESS TRIaxis was built at zero incremental cost (*founder-stated*). Known
+running costs are small and paid from AWS credits: STILL under USD 2 a month, Omnidamus a USD 0.50 Route 53 zone,
+and Bedrock tokens per use.
+
+## Research and prototypes
 
 | Project | What it is |
 |---|---|
-| [RepoWatch](https://github.com/axxess-triaxis/RepoWatch) | The governance auditor PORT4LLEO's audits grew out of: Dependabot alerts, stale PRs, untested deploys, exposed PII, repo sprawl. A CLI and a Claude Code plugin. |
-| [RepoWatch GitHub App](https://github.com/axxess-triaxis/repowatch-app) | RepoWatch as a GitHub App that posts a weekly audit as one issue. The AWS CDK code is built and the listing pages are live; the AWS backend is not deployed yet. |
-| [GEOINT-X](https://github.com/axxess-triaxis/geoint-x) | Geospatial change intelligence for Assam: Sentinel-2 land-use change and wetland encroachment monitoring with a human verification workflow. Live at [geoint-x.vercel.app](https://geoint-x.vercel.app). |
+| [Asura](https://github.com/axxess-triaxis/asura) | A small decoder-only language model written from scratch (RMSNorm, RoPE, SwiGLU, byte-level tokenizer) with training, held-out evaluation and a seeds sweep runner. It turns my AI safety papers into pre-registered experiments. First Assamese pilot (100K sentences, Kaggle T4) is a pipeline baseline, not usable generation. |
+| [PulseMesh](https://github.com/axxess-triaxis/pulsemesh) | Polyglot incident operations: Angular, .NET 10 with a transactional outbox, Redpanda/Kafka, a Go WebSocket gateway, a Rust stream processor, and advisory-only Python triage behind an approval guard. A vertical slice, not production-ready. |
+| [Roadslug](https://github.com/axxess-triaxis/Roadslug) | Developer skills-gap analyser: maps evidence in public repos to a target role, every skill pinned to a file and commit, and proposes build-to-proof projects. |
+| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | Early stage: LinkedIn lead research and founder-approved social reach for AXXESS. No scraping, no automated LinkedIn messages. |
+| [RepoWatch GitHub App](https://github.com/axxess-triaxis/repowatch-app) | RepoWatch as a GitHub App posting a weekly audit issue. CDK code built, listing pages live; AWS backend not deployed yet. |
+| [arc-agi-benchmarking](https://github.com/axxess-triaxis/arc-agi-benchmarking) (fork) | Groq adapter: 2 of 2 ARC-AGI-2 public demo tasks; first ARC-AGI-3 baseline 0 of 7 levels. |
 
 ## Hackathon builds
 
@@ -77,25 +106,49 @@ a month, and Amazon Bedrock tokens are billed per use.
 |---|---|---|
 | [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | AWS CDS Agentic AI Partner Hackathon | Cross-channel conversation agent (see above) |
 | [Callismatic](https://github.com/axxess-triaxis/callismatic) | Agents for Humans and Call-E (both submitted 2026-09-14), plus others [listed in its README](https://github.com/axxess-triaxis/callismatic#callismatic) | Sales and outreach agent (see above) |
-| [GEOINT-X](https://github.com/axxess-triaxis/geoint-x) | North-East SEVA FIRST Innovation Challenge 2026 (NESFIC-D-21, D-17) | Land-use change and encroachment monitoring |
-| [CopperNick-Vision](https://github.com/axxess-triaxis/CopperNick-Vision) | Build with AI: Code for Communities (hack2skill / Google Cloud), Track 05 | Cyclone impact and infrastructure vulnerability forecaster, with passive sky scanning. API live on [Cloud Run](https://coppernick-222356459208.asia-south1.run.app/docs) |
+| [GEOINT-X](https://github.com/axxess-triaxis/geoint-x) | North-East SEVA FIRST Innovation Challenge 2026 (NESFIC-D-21, D-17) | Sentinel-2 land-use change and encroachment monitoring for Assam with scene provenance and human review. Live at [geoint-x.vercel.app](https://geoint-x.vercel.app) |
+| [CopperNick-Vision](https://github.com/axxess-triaxis/CopperNick-Vision) | Build with AI: Code for Communities (hack2skill / Google Cloud), Track 05 | Cyclone impact and infrastructure vulnerability forecaster. API live on [Cloud Run](https://coppernick-222356459208.asia-south1.run.app/docs) |
 | [Picketty](https://github.com/axxess-triaxis/Picketty) | AI Infra Summit 2026 (Intel online track, Speechmatics bonus track) | Simulated two-arm robot that sets a table from a spoken instruction |
 | [GALL-e-LEO](https://github.com/axxess-triaxis/GALL-e-LEO) | GOSIM Agent Observer | Sky-survey scheduling agent |
-| [RepoWatch](https://github.com/axxess-triaxis/RepoWatch) | IBM Bob 2.0 Hackathon | Engineering governance auditor |
+| [RepoWatch](https://github.com/axxess-triaxis/RepoWatch) | IBM Bob 2.0 Hackathon | Engineering governance auditor, grown into PORT4LLEO |
 
-Also benchmarking on ARC-AGI (abstract reasoning) in my fork of
-[arc-agi-benchmarking](https://github.com/axxess-triaxis/arc-agi-benchmarking): a Groq adapter,
-2 of 2 on the ARC-AGI-2 public demo tasks, and a first ARC-AGI-3 baseline of 0 of 7 levels.
+## AI safety research
+
+Nine years inside regulated banking, much of it in Northeast India's informal economy, showed me how systems built on
+clean, formal data misread messy reality. My papers ask the same of frontier AI:
+
+- **The Uncanny Valley of Intelligence**: cognitive simulation, data asymmetry and systemic risk.
+- **The Hardest Tradeoff in AI Safety**: strategic imperfection and interpretability collapse.
+- **Why AI Trained on Clean Data Struggles**, and why Northeast India matters for AI.
+- **The Imported Algo and the Chowk (Chor) Bazaar**: imported credit models in informal economies.
+
+Research Group Member, Center for AI and Digital Policy (CAIDP). Asura turns these into experiments; results are
+reported only when runs complete.
+
+## Before code: banking
+
+| Role | Where | When |
+|---|---|---|
+| Senior Manager, Business Banking Working Capital | HDFC Bank, Guwahati and North East India | May 2024 to Jul 2025 |
+| Corporate Dealer, Treasury Advisory Group; State Head, Rajasthan | HDFC Bank, Jaipur | Sep 2022 to Apr 2024 |
+| Deputy Manager, Global Markets (Treasury RM) | State Bank of India, Mumbai and Pune | Nov 2020 to Sep 2022 |
+| Probationary Officer to Deputy Manager, Branch Operations, Credit and Liabilities | State Bank of India, Kerala and other states | Nov 2016 to Dec 2020 |
+
+Since Jul 2025 I have also worked as an independent AI domain evaluator (frontier model evaluations of reasoning, tool
+use and domain accuracy) and expert-network advisor. BBA (Financial Management), University of Calcutta · CFA Level I ·
+FRM Part I · CAIIB · AWS AI & ML Scholar (2026). NexFellow Fellow · NVIDIA Inception.
 
 ## How I hold claims
 
-Every status above links to something you can check: a live URL, a PR, or a verification doc.
-Anything I can't yet back with an artifact is marked founder-stated. The full evidence rules for
-AXXESS are in its [CLAUDE.md](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/CLAUDE.md).
+Every status above links to something you can check: a live URL, a PR, a verification doc or a dated read of a public
+score. Numbers marked *CV* or *founder-stated* come from my own records, not from a check anyone can rerun from this
+page. The full evidence rules for AXXESS are in its [CLAUDE.md](https://github.com/axxess-triaxis/AXXESSTRIAXIS/blob/main/CLAUDE.md).
 
 ## Stack
 
-TypeScript · Python · Next.js · React · Supabase · AWS (Lambda, EventBridge, SAM, CDK, Bedrock) · Capacitor · Vercel
+TypeScript · Python · SQL/PLpgSQL · C#/.NET · Go · Rust · Next.js · React · Supabase/PostgreSQL · AWS (Lambda, EventBridge,
+SQS, SNS, SES, DynamoDB, SAM, CDK, Bedrock) · Strands Agents · MCP · Kafka/Redpanda · Docker · Terraform · GitHub Actions ·
+Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work

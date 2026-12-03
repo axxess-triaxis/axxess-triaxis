@@ -69,6 +69,31 @@ async function ghPages(path, { max = 10, key } = {}) {
   return items;
 }
 
+/** The URL of rel="next" in a Link header, or null. */
+export function nextLink(header) {
+  for (const part of String(header ?? "").split(",")) {
+    const [target, ...params] = part.split(";").map((piece) => piece.trim());
+    if (params.includes('rel="next"') && target.startsWith("<") && target.endsWith(">")) return target.slice(1, -1);
+  }
+  return null;
+}
+
+/**
+ * Counts items across an endpoint that pages by cursor (Link rel="next"), such as Dependabot alerts.
+ * 403/404 (feature off, or not readable with this token) gives null; any other error is thrown.
+ */
+async function countCursorPages(path, maxPages = 20) {
+  let count = 0;
+  let url = path;
+  for (let page = 0; url && page < maxPages; page += 1) {
+    const response = await gh(url, { allow: [403, 404], raw: true });
+    if (response === null) return null;
+    count += (await response.json()).length;
+    url = nextLink(response.headers.get("link"));
+  }
+  return count;
+}
+
 async function graphql(query, variables) {
   if (!token()) throw new Error("GraphQL needs GITHUB_TOKEN");
   const response = await fetch("https://api.github.com/graphql", {
@@ -182,9 +207,10 @@ async function repoApiFacts(repo, since30) {
     /* Actions disabled */
   }
   try {
-    facts.openAlerts = (await ghPages(`/repos/${name}/dependabot/alerts?state=open`, { max: 20 })).length;
-  } catch {
-    facts.openAlerts = null; // 403/404: alerts off or not readable with this token
+    facts.openAlerts = await countCursorPages(`/repos/${name}/dependabot/alerts?state=open&per_page=100`);
+  } catch (error) {
+    facts.openAlerts = null;
+    log(`dependabot alerts for ${name}: ${redact(error.message)}`);
   }
   return facts;
 }

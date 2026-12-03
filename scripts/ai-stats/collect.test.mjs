@@ -3,7 +3,15 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, git, hidePrivateNames, redact } from "./collect.mjs";
+import { checkToken, git, hidePrivateNames, nextLink, redact } from "./collect.mjs";
+
+test("cursor pagination follows rel=next", () => {
+  const header =
+    '<https://api.github.com/repos/o/r/dependabot/alerts?per_page=100&after=Y3Vyc29y>; rel="next", <https://api.github.com/repos/o/r/dependabot/alerts?per_page=100&before=YQ>; rel="prev"';
+  assert.equal(nextLink(header), "https://api.github.com/repos/o/r/dependabot/alerts?per_page=100&after=Y3Vyc29y");
+  assert.equal(nextLink('<https://x>; rel="prev"'), null);
+  assert.equal(nextLink(null), null);
+});
 
 test("private repository names never reach the public JSON", () => {
   const result = {

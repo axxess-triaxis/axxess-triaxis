@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { git, hidePrivateNames, redact } from "./collect.mjs";
+
+test("private repository names never reach the public JSON", () => {
+  const result = { scannedRepos: ["public-app", "secret-lab"], errors: [{ repo: "me/secret-lab", error: "x" }], m: { files: ["secret-lab/docs/a.md", "secret-lab-two/b.md"] } };
+  const out = JSON.stringify(hidePrivateNames(result, ["secret-lab"]));
+  assert.ok(!/secret-lab(?!-two)/.test(out));
+  assert.ok(out.includes("public-app") && out.includes("secret-lab-two"));
+  assert.ok(out.includes("me/(private repository)"));
+});
+
+const TOKEN = "ghp_regressionTestToken0123456789abcdef";
+const forms = [TOKEN, Buffer.from(`x-access-token:${TOKEN}`).toString("base64")];
+
+test("a failing git command never puts the token, or its base64, in the error", () => {
+  const previous = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = TOKEN;
+  const dir = mkdtempSync(join(tmpdir(), "ai-stats-leak-"));
+  try {
+    assert.throws(
+      () => git(["clone", "--quiet", "https://127.0.0.1:9/none.git", join(dir, "x")]),
+      (error) => {
+        for (const form of forms) assert.ok(!String(error.message).includes(form), "token leaked into error.message");
+        for (const form of forms) assert.ok(!String(error.stack).includes(form), "token leaked into error.stack");
+        assert.match(error.message, /^git clone failed/);
+        return true;
+      },
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    if (previous === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = previous;
+  }
+});
+
+test("redact removes tokens, their base64 and basic auth headers", () => {
+  const previous = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = TOKEN;
+  try {
+    const text = `a ${forms[0]} b ${forms[1]} c Authorization: Basic Zm9vOmJhcg== d gho_abcdefghijklmnopqrstuvwxyz0123456789 e`;
+    const out = redact(text);
+    for (const form of forms) assert.ok(!out.includes(form));
+    assert.ok(!out.includes("Zm9vOmJhcg=="));
+    assert.ok(!out.includes("gho_abcdefghijklmnopqrstuvwxyz0123456789"));
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = previous;
+  }
+});

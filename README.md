@@ -1,5 +1,4 @@
 <a href="https://www.git-ranker.com/users/axxess-triaxis"><img alt="Git Ranker tier and score for axxess-triaxis" src="https://www.git-ranker.com/api/v1/badges/U_kgDOEdJPfQ"></a>
-codeyes-b65bdb
 <p>
   <!-- CodersRank values copied from https://profile.codersrank.io/user/axxess-triaxis/ on 2026-12-03 (score 732.5; the founder's screenshot the same day showed 733.1). Static badges: the live
        api.codersrank.io/v2 badges returned 404 or timed out and showed "inaccessible". Update by hand. -->
@@ -36,6 +35,40 @@ codeyes-b65bdb
 **Technologies (rank):** NextJS top 4%, Pytest top 5%, ReactJS top 8%, Fastapi top 11%, Starlette top 20%, NumPy top 28%, Entity Framework Core top 28%, JUnit top 30%, SQLAlchemy top 34%, NodeJS top 36%, Chrono top 39%, Scipy top 45%, Serde top 49%, PyTorch top 51%, node-mongodb-native top 63%, Pandas top 77%, Typer top 84%, Angular top 93%.
 
 Source: [CodersRank profile](https://profile.codersrank.io/user/axxess-triaxis/), read 2026-12-03.
+
+</details>
+
+<p>
+  <!-- AI-Native Builder (ai-native-builder.com) Claude Code report, read 2026-12-05: 100 of 108 sessions
+       sampled, 2026-07-26 to 2026-12-05. Static badges; update by hand. -->
+  <img alt="Claude Code maturity: 7.6/10, AI-Native Builder (2026-12-05)" src="https://img.shields.io/badge/Claude%20Code-7.6%2F10%20AI--Native%20Builder-D97757">
+  <img alt="Autonomy calibration 10/10" src="https://img.shields.io/badge/Autonomy-10%2F10-D97757">
+  <img alt="Oversight quality 9.8/10" src="https://img.shields.io/badge/Oversight-9.8%2F10-D97757">
+  <img alt="Task breadth 10/10" src="https://img.shields.io/badge/Task%20breadth-10%2F10-D97757">
+  <img alt="Max consecutive tool calls 117.5" src="https://img.shields.io/badge/Max%20tool--call%20chain-117.5-D97757">
+</p>
+
+<details>
+<summary><b>Claude Code maturity detail</b>: 7.6/10, AI-Native Builder, 108 sessions (2026-07-26 to 2026-12-05)</summary>
+
+| Dimension | Weight | Score |
+|---|---:|---:|
+| Delegation Intelligence | 25% | 4.4 |
+| Autonomy Calibration | 20% | 10.0 |
+| Oversight Quality | 20% | 9.8 |
+| Complexity Progression | 15% | 5.0 |
+| Task Breadth | 10% | 10.0 |
+| New Work Generation | 10% | 7.9 |
+
+| Benchmark (site's Anthropic engineering cohort) | Feb '25 | Aug '25 | Me |
+|---|---:|---:|---:|
+| Max consecutive tool calls (higher is better) | 9.8 | 21.2 | 117.5 |
+| Avg human turns per session (lower is better) | 6.2 | 4.1 | 10.8 |
+| Avg task complexity, 1-5 (higher is better) | 3.2 | 3.8 | 2.6 |
+
+**Task mix:** Debugging 21%, Feature Implementation 13%, Code Understanding 9%, Papercut Fix 6%, Refactoring 4%, Design & Planning 3%, Data Science 1%, Front-End 1%, Other 42%.
+
+Source: AI-Native Builder session analysis, read 2026-12-05.
 
 </details>
 

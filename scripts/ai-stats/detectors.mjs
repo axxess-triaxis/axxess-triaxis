@@ -47,6 +47,8 @@ export const LANGUAGES = {
   ".r": ["R", ["#"]],
 };
 const COUNTED = new Set(Object.keys(LANGUAGES));
+// Documentation: counted apart from code, as non-blank lines, so "with docs" totals never inflate the code figure.
+const DOCS = new Set([".md", ".mdx", ".rst", ".adoc"]);
 // Generated or lock files are never code, whatever their extension.
 const LOCK_FILES = new Set(["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "uv.lock", "poetry.lock", "next-env.d.ts"]);
 const GENERATED_SUFFIXES = [".min.js", ".min.css", ".d.ts", ".map"];
@@ -533,8 +535,22 @@ export function scanRepo(root) {
   let bytes = 0;
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
+  const docs = { files: 0, lines: 0, bytes: 0 };
   for (const file of files) {
     const ext = extname(file).toLowerCase();
+    if (DOCS.has(ext)) {
+      let size = 0;
+      try {
+        size = statSync(join(root, file)).size;
+      } catch {
+        continue;
+      }
+      if (size > MAX_SCAN_BYTES) continue;
+      docs.files += 1;
+      docs.bytes += size;
+      docs.lines += read(root, file).split("\n").filter((line) => line.trim()).length;
+      continue;
+    }
     if (!COUNTED.has(ext) || GENERATED.test(file)) continue;
     const [language, prefixes] = LANGUAGES[ext];
     let size = 0;
@@ -563,6 +579,7 @@ export function scanRepo(root) {
     files: files.length,
     bytes,
     languages,
+    docs,
     tests,
     notebooks,
     apis: apiUsage(root, files, deps),

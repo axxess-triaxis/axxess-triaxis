@@ -551,7 +551,13 @@ export async function collect(options) {
     apisIntegratedNotLiveTested: ok(apis.integratedNotLiveTested.length, `${repoSource}; used in source, no live test`, { items: apis.integratedNotLiveTested }),
     apisIntegrated: ok(apis.integrated.length, `${repoSource}; client or endpoint used in non-test source`, { items: apis.integrated }),
     apisEmbedded: ok(apis.embedded.length, `${repoSource}; SDK declared in a manifest or used in source`, { items: apis.embedded, declaredOnly: apis.embeddedOnly }),
-    loc: ok(loc, `${repoSource}; non-blank, non-comment lines, YAML/HTML/CSS left out`, { withMarkupAndConfig: sum(Object.values(languages).map((c) => c.code)), comments: sum(Object.values(languages).map((c) => c.comment)), topLanguages }),
+    loc: ok(loc, `${repoSource}; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines`, {
+      withMarkupAndConfig: sum(Object.values(languages).map((c) => c.code)),
+      docLines: sum(scans.map(({ scan }) => scan.docs.lines)),
+      withDocs: sum(Object.values(languages).map((c) => c.code)) + sum(scans.map(({ scan }) => scan.docs.lines)),
+      comments: sum(Object.values(languages).map((c) => c.comment)),
+      topLanguages,
+    }),
     testFiles: ok(sum(scans.map(({ scan }) => scan.tests.files)), repoSource),
     testCases: ok(sum(scans.map(({ scan }) => scan.tests.cases)), `${repoSource}; one per it()/test()/def test_ call site`),
     liveTestFiles: ok(sum(scans.map(({ scan }) => scan.tests.liveFiles)), repoSource),
@@ -562,7 +568,7 @@ export async function collect(options) {
       : ok(contrib.totals.calendar, "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)", { ...contrib.totals, activeDays: contrib.activeDays, streak: contrib.streak }),
     apiCallsLangsmith: langsmith,
     apiCallsPosthog: posthog,
-    codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files`, {
+    codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files; repoDiskMb is GitHub's reported size of the same repositories (files, media and git history)`, {
       repoDiskMb: Math.round(sum(own.map((repo) => repo.size)) / 102.4) / 10,
     }),
     appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })), partial: partial("deployments") }),

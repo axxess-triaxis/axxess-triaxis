@@ -203,3 +203,19 @@ test("founder 2026-12-05: docs lines are counted separately from code", () => {
   assert.deepEqual(scan.docs, { files: 3, lines: 7, bytes: 57 });
   assert.equal(scan.languages.TypeScript.code, 1, "docs never count as code");
 });
+
+test("founder 2026-12-06: a file already counted in another repo is not counted again", () => {
+  const files = { "src/a.ts": "const a = 1;\nconst b = 2;\n", "src/a.test.ts": "test('x', () => {});\n", "README.md": "Hello\n" };
+  const original = tree(files);
+  const copy = tree({ ...files, "src/own.ts": "export const own = 3;\n" });
+  const seen = new Set();
+  const first = scanRepo(original, { seen });
+  const second = scanRepo(copy, { seen });
+  assert.equal(first.languages.TypeScript.code, 3);
+  assert.equal(second.languages.TypeScript.code, 1, "only the new file counts");
+  assert.equal(second.tests.files, 0);
+  assert.equal(second.docs.lines, 0);
+  assert.equal(second.bytes, 22);
+  assert.equal(second.duplicateBytes, 26 + 21, "code files only, like bytes");
+  assert.equal(scanRepo(copy).languages.TypeScript.code, 4, "without a shared set every file counts");
+});

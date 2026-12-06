@@ -1,4 +1,5 @@
 // Pure detectors for the AI-builder stats. They scan a checked-out repository tree; no network. Node 20+, no dependencies.
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, extname, join, relative, sep } from "node:path";
 
@@ -527,15 +528,27 @@ export function appSignals(root, files) {
 
 export const walkthroughDocs = (files) => files.filter((file) => /walk-?through/i.test(basename(file)) && /\.(md|mdx|pdf|html)$/i.test(file));
 
-/** Full scan of one repository tree. */
-export function scanRepo(root) {
+/**
+ * Full scan of one repository tree. Pass the same `seen` set to every repository of a run so a file whose exact
+ * contents were already counted (a backup, mirror or copied folder) is not counted again; its size goes to
+ * duplicateBytes instead.
+ */
+export function scanRepo(root, { seen } = {}) {
   const files = listFiles(root);
   const deps = dependencies(root, files);
   const languages = {};
   let bytes = 0;
+  let duplicateBytes = 0;
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
   const docs = { files: 0, lines: 0, bytes: 0 };
+  const firstSeen = (text) => {
+    if (!seen) return true;
+    const hash = createHash("sha256").update(text).digest("hex");
+    if (seen.has(hash)) return false;
+    seen.add(hash);
+    return true;
+  };
   for (const file of files) {
     const ext = extname(file).toLowerCase();
     if (DOCS.has(ext)) {
@@ -546,9 +559,11 @@ export function scanRepo(root) {
         continue;
       }
       if (size > MAX_SCAN_BYTES) continue;
+      const text = read(root, file);
+      if (!firstSeen(text)) continue;
       docs.files += 1;
       docs.bytes += size;
-      docs.lines += read(root, file).split("\n").filter((line) => line.trim()).length;
+      docs.lines += text.split("\n").filter((line) => line.trim()).length;
       continue;
     }
     if (!COUNTED.has(ext) || GENERATED.test(file)) continue;
@@ -561,6 +576,10 @@ export function scanRepo(root) {
     }
     if (size > MAX_SCAN_BYTES) continue;
     const text = read(root, file);
+    if (!firstSeen(text)) {
+      duplicateBytes += size;
+      continue;
+    }
     const lines = ext === ".ipynb" ? notebookLines(text) : countLines(text, prefixes);
     if (ext === ".ipynb") notebooks += 1;
     bytes += size;
@@ -578,6 +597,7 @@ export function scanRepo(root) {
   return {
     files: files.length,
     bytes,
+    duplicateBytes,
     languages,
     docs,
     tests,

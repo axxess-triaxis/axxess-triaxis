@@ -131,6 +131,19 @@ async function graphql(query, variables) {
   return json.data;
 }
 
+/** Oldest repository first, so an original is always counted before a later backup or copy of it. */
+export const scanOrder = (repos) => [...repos].sort((a, b) => (a.created_at ?? "").localeCompare(b.created_at ?? ""));
+
+/**
+ * GitHub's reported size (KB per repository) in MB, leaving out repositories whose code is mostly files already
+ * counted in another repository (backups, mirrors), since GitHub's figure cannot be de-duplicated file by file.
+ */
+export function githubSizeMb(entries) {
+  const isCopy = ({ scan }) => Boolean(scan) && scan.duplicateBytes > scan.bytes;
+  const kept = entries.filter((entry) => !isCopy(entry));
+  return { mb: Math.round(sum(kept.map(({ repo }) => repo.size)) / 102.4) / 10, copiesLeftOut: entries.length - kept.length };
+}
+
 /**
  * Drops a token GitHub rejects (expired or revoked), so the run goes on with public data instead of failing.
  * Returns "valid", "rejected" or "none".
@@ -418,13 +431,15 @@ export async function collect(options) {
   mkdirSync(work, { recursive: true });
   const scanned = [];
   const errors = [];
-  for (const repo of own) {
+  // Shared across repositories: identical files (backups, mirrors, copied folders) are counted once.
+  const seen = new Set();
+  for (const repo of scanOrder(own)) {
     const dir = join(work, repo.name);
     try {
       rmSync(dir, { recursive: true, force: true });
       log(`clone ${repoLabel(repo)}`);
       git(["clone", "--quiet", "--filter=blob:none", "--no-tags", "--single-branch", `https://github.com/${repo.full_name}.git`, dir]);
-      const scan = repo.size === 0 ? null : scanRepo(dir);
+      const scan = repo.size === 0 ? null : scanRepo(dir, { seen });
       const commits = repo.size === 0 ? [] : commitLog(dir);
       // Side calls fail one by one inside repoApiFacts; the scan always stays in the totals.
       const facts = await repoApiFacts(repo, since30);
@@ -440,6 +455,7 @@ export async function collect(options) {
   }
   if (!options.work) rmSync(work, { recursive: true, force: true });
   const scans = scanned.filter((entry) => entry.scan);
+  const githubSize = githubSizeMb(scanned);
   const repoSource = `${scans.length} own repositories (forks and archived left out), default branch, cloned ${now.toISOString().slice(0, 10)}`;
 
   // Languages and LOC
@@ -568,8 +584,9 @@ export async function collect(options) {
       : ok(contrib.totals.calendar, "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)", { ...contrib.totals, activeDays: contrib.activeDays, streak: contrib.streak }),
     apiCallsLangsmith: langsmith,
     apiCallsPosthog: posthog,
-    codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files; repoDiskMb is GitHub's reported size of the same repositories (files, media and git history)`, {
-      repoDiskMb: Math.round(sum(own.map((repo) => repo.size)) / 102.4) / 10,
+    codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere`, {
+      repoDiskMb: githubSize.mb,
+      copiesLeftOut: githubSize.copiesLeftOut,
     }),
     appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })), partial: partial("deployments") }),
     appsAndroid: playIds.length || scans.some(({ scan }) => scan.apps.androidProject)

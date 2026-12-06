@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, git, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+import { checkToken, git, githubSizeMb, scanOrder, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -170,4 +170,23 @@ test("review round 4: CI metric with failed run calls is unavailable or partial,
   const partial = ciMetric({ success: 9, failure: 1 }, ["a"]);
   assert.equal(partial.value, 90);
   assert.deepEqual(partial.partial, ["a"]);
+});
+
+test("founder 2026-12-06: GitHub size leaves out repositories that are mostly copies", () => {
+  const entries = [
+    { repo: { size: 2048 }, scan: { bytes: 900, duplicateBytes: 100 } },
+    { repo: { size: 4096 }, scan: { bytes: 100, duplicateBytes: 900 } },
+    { repo: { size: 1024 }, scan: { bytes: 0, duplicateBytes: 0 } },
+  ];
+  assert.deepEqual(githubSizeMb(entries), { mb: 3, copiesLeftOut: 1 });
+});
+
+test("founder 2026-12-06: repositories are scanned oldest first, so the original wins over a later copy", () => {
+  const repos = [
+    { name: "backup", created_at: "2026-12-06T10:00:00Z" },
+    { name: "original", created_at: "2026-07-01T10:00:00Z" },
+    { name: "middle", created_at: "2026-11-01T10:00:00Z" },
+  ];
+  assert.deepEqual(scanOrder(repos).map((repo) => repo.name), ["original", "middle", "backup"]);
+  assert.equal(repos[0].name, "backup", "input left unchanged");
 });

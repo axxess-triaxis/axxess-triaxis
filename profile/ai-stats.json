@@ -1,34 +1,34 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-06T11:36:40.006Z",
+  "generatedAt": "2026-12-06T11:43:44.195Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
-    "axxess-triaxis",
-    "asura",
     "AXXESSTRIAXIS",
     "(private repository)",
-    "(private repository)",
-    "(private repository)",
-    "geoint-x",
+    "codespaces-react",
+    "triaxis-ventures",
+    "Picketty",
+    "callismatic",
+    "CopperNick-Vision",
+    "Omnidamus",
+    "GALL-e-LEO",
+    "RepoWatch",
     "repowatch-app",
     "port4lleo",
+    "axxess-triaxis",
+    "geoint-x",
     "STILL",
-    "callismatic",
-    "(private repository)",
-    "(private repository)",
-    "(private repository)",
-    "(private repository)",
     "Linksmarty",
-    "RepoWatch",
+    "asura",
     "pulsemesh",
-    "triaxis-ventures",
-    "codespaces-react",
     "Roadslug",
-    "Omnidamus",
-    "Picketty",
-    "GALL-e-LEO",
-    "CopperNick-Vision",
+    "(private repository)",
+    "(private repository)",
+    "(private repository)",
+    "(private repository)",
+    "(private repository)",
+    "(private repository)",
     "(private repository)"
   ],
   "errors": [],
@@ -166,47 +166,47 @@
     },
     "loc": {
       "status": "ok",
-      "value": 249885,
+      "value": 206318,
       "source": "26 own repositories (forks and archived left out), default branch, cloned 2026-12-06; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 260339,
-      "docLines": 112048,
-      "withDocs": 372387,
-      "comments": 16627,
+      "withMarkupAndConfig": 215767,
+      "docLines": 78993,
+      "withDocs": 294760,
+      "comments": 14486,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 178943,
-          "share": 68.7
+          "code": 145375,
+          "share": 67.4
         },
         {
           "language": "Python",
-          "code": 42634,
-          "share": 16.4
-        },
-        {
-          "language": "SQL",
-          "code": 11251,
-          "share": 4.3
+          "code": 38735,
+          "share": 18
         },
         {
           "language": "JavaScript",
-          "code": 8819,
+          "code": 7398,
           "share": 3.4
         },
         {
           "language": "YAML",
-          "code": 7917,
-          "share": 3
+          "code": 7080,
+          "share": 3.3
+        },
+        {
+          "language": "SQL",
+          "code": 6683,
+          "share": 3.1
         },
         {
           "language": "Shell",
-          "code": 5667,
-          "share": 2.2
+          "code": 5638,
+          "share": 2.6
         },
         {
           "language": "CSS",
-          "code": 1413,
-          "share": 0.5
+          "code": 1293,
+          "share": 0.6
         },
         {
           "language": "C#",
@@ -217,17 +217,17 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 904,
+      "value": 687,
       "source": "26 own repositories (forks and archived left out), default branch, cloned 2026-12-06"
     },
     "testCases": {
       "status": "ok",
-      "value": 5062,
+      "value": 4174,
       "source": "26 own repositories (forks and archived left out), default branch, cloned 2026-12-06; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
       "status": "ok",
-      "value": 48,
+      "value": 41,
       "source": "26 own repositories (forks and archived left out), default branch, cloned 2026-12-06"
     },
     "ciSuccessRate30d": {
@@ -237,7 +237,7 @@
       "unit": "%",
       "runs": {
         "success": 1045,
-        "failure": 324
+        "failure": 325
       },
       "partial": []
     },
@@ -275,17 +275,18 @@
     },
     "codebaseMb": {
       "status": "ok",
-      "value": 13.2,
-      "source": "26 own repositories (forks and archived left out), default branch, cloned 2026-12-06; bytes of counted source files; repoDiskMb is GitHub's reported size of the same repositories (files, media and git history)",
-      "repoDiskMb": 222.8
+      "value": 11,
+      "source": "26 own repositories (forks and archived left out), default branch, cloned 2026-12-06; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere",
+      "repoDiskMb": 128.5,
+      "copiesLeftOut": 2
     },
     "appsWeb": {
       "status": "ok",
       "value": 2,
       "source": "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time",
       "live": [
-        "https://axxess-triaxis.github.io/asura",
-        "https://axxess-triaxis.github.io/RepoWatch"
+        "https://axxess-triaxis.github.io/RepoWatch",
+        "https://axxess-triaxis.github.io/asura"
       ],
       "notLive": [
         {
@@ -309,22 +310,6 @@
           "status": 402
         },
         {
-          "url": "https://geoint-x.vercel.app",
-          "status": 402
-        },
-        {
-          "url": "https://frontend-8ry8okm2c-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
-          "status": 402
-        },
-        {
-          "url": "https://geoint-i3y6tqtis-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
-          "status": 402
-        },
-        {
-          "url": "https://frontend-fhr68ft9j-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
-          "status": 404
-        },
-        {
           "url": "https://repowatch-app-y936-nruiuhyri.vercel.app",
           "status": 402
         },
@@ -339,6 +324,22 @@
         {
           "url": "https://builderscore-pg1647qos.vercel.app",
           "status": 402
+        },
+        {
+          "url": "https://geoint-x.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://frontend-8ry8okm2c-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://geoint-i3y6tqtis-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 402
+        },
+        {
+          "url": "https://frontend-fhr68ft9j-axxess-tri-axis-powered-by-triaxis-ventures.vercel.app",
+          "status": 404
         }
       ],
       "partial": []
@@ -354,8 +355,8 @@
         "co.kitetech.dialer"
       ],
       "checked": [
-        "com.example.app",
         "com.triaxis.axxess",
+        "com.example.app",
         "trai.gov.in.dnd",
         "com.google.android.dialer",
         "co.kitetech.dialer"
@@ -566,9 +567,9 @@
       "languages": [
         "TypeScript",
         "Python",
-        "SQL",
         "JavaScript",
         "YAML",
+        "SQL",
         "Shell",
         "CSS",
         "C#"

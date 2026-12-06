@@ -85,3 +85,13 @@ test("review round 4: API calls badge shows a failed source instead of hiding it
   const spec = badgeSpecs(mixed).find(([id]) => id === "api-calls");
   assert.equal(spec[2], "1,200 LLM (partial)");
 });
+
+test("founder 2026-12-05: LOC and size badges show code next to the larger total", () => {
+  const both = { ...data, metrics: { ...data.metrics, loc: ok(164705, { withDocs: 262000 }), codebaseMb: ok(8.7, { repoDiskMb: 123.6 }) } };
+  const specs = Object.fromEntries(badgeSpecs(both).map(([id, , message]) => [id, message]));
+  assert.equal(specs.loc, "165k code · 262k with docs");
+  assert.equal(specs["codebase-size"], "8.7 MB code · 123.6 MB on GitHub");
+  const bare = Object.fromEntries(badgeSpecs({ ...data, metrics: { ...data.metrics, codebaseMb: ok(8.7) } }).map(([id, , message]) => [id, message]));
+  assert.equal(bare.loc, "123k code", "no docs total: code only, never a guess");
+  assert.equal(bare["codebase-size"], "8.7 MB code");
+});

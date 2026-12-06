@@ -190,3 +190,16 @@ test("review round 3: a claude[bot] commit author counts without a trailer", () 
 test("review round 4: test.each with nested calls counts once", () => {
   assert.equal(countTestCases("test.each(makeCases())('case %s', fn);\nit.each([[1, 2]])('x', fn);\ntest('plain', fn);\n", "a.test.ts"), 3);
 });
+
+test("founder 2026-12-05: docs lines are counted separately from code", () => {
+  const root = tree({
+    "README.md": "# Title\n\nOne line.\nTwo line.\n",
+    "docs/guide.mdx": "Intro\n\nMore\n",
+    "notes.rst": "Heading\n=======\n",
+    "src/a.ts": "const a = 1;\n",
+    "node_modules/x/README.md": "skipped\n",
+  });
+  const scan = scanRepo(root);
+  assert.deepEqual(scan.docs, { files: 3, lines: 7, bytes: 51 });
+  assert.equal(scan.languages.TypeScript.code, 1, "docs never count as code");
+});

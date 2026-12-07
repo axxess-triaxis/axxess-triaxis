@@ -554,11 +554,14 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
   const docs = { files: 0, lines: 0, bytes: 0 };
+  // Only files counted in an EARLIER repository are skipped: identical files inside one repository (template pages,
+  // generated stubs) count normally. This repository's hashes join `seen` once its scan ends.
+  const ownHashes = new Set();
   const firstSeen = (text) => {
     if (!seen) return true;
     const hash = createHash("sha256").update(text).digest("hex");
     if (seen.has(hash)) return false;
-    seen.add(hash);
+    ownHashes.add(hash);
     return true;
   };
   for (const file of files) {
@@ -609,6 +612,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     }
   }
   for (const file of codePaths) seenPaths?.add(file);
+  for (const hash of ownHashes) seen?.add(hash);
   return {
     files: files.length,
     bytes,

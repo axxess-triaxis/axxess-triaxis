@@ -235,3 +235,15 @@ test("founder 2026-12-06: an older snapshot of a repo is a copy even when every 
   assert.equal(isCopyScan(sep), false, "one shared path does not make a repository a copy");
   assert.equal(isCopyScan({ bytes: 0, duplicateBytes: 0, pathOverlapBytes: 0 }), false);
 });
+
+test("founder 2026-12-07: identical files inside one repository count normally and do not make it a copy", () => {
+  const page = "$w.onReady(function () {\n  // page code\n});\n";
+  const site = tree({ "src/pages/Home.js": page, "src/pages/About.js": page, "src/pages/Blog.js": page });
+  const seen = new Set();
+  const scan = scanRepo(site, { seen, seenPaths: new Set() });
+  assert.equal(scan.duplicateBytes, 0);
+  assert.equal(scan.languages.JavaScript.files, 3);
+  assert.equal(isCopyScan(scan), false);
+  const later = scanRepo(tree({ "x/Home.js": page }), { seen, seenPaths: new Set() });
+  assert.equal(later.duplicateBytes, Buffer.byteLength(page), "a later repository still skips it");
+});

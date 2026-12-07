@@ -8,6 +8,7 @@ import {
   countLines,
   countTestCases,
   isCopyScan,
+  rememberScan,
   isFeatureTitle,
   isLiveTestFile,
   isTestFile,
@@ -211,6 +212,7 @@ test("founder 2026-12-06: a file already counted in another repo is not counted 
   const copy = tree({ ...files, "src/own.ts": "export const own = 3;\n" });
   const seen = new Set();
   const first = scanRepo(original, { seen });
+  rememberScan(first, { seen });
   const second = scanRepo(copy, { seen });
   assert.equal(first.languages.TypeScript.code, 3);
   assert.equal(second.languages.TypeScript.code, 1, "only the new file counts");
@@ -227,7 +229,7 @@ test("founder 2026-12-06: an older snapshot of a repo is a copy even when every 
   const current = tree({ "apps/web/a.ts": "export const a = 2;\n", "src/b.ts": "export const b = 2;\n" });
   const snapshot = tree({ "apps/web/a.ts": "export const a = 1;\n", "src/b.ts": "export const b = 1;\n", "src/new.ts": "x;\n" });
   const separate = tree({ "lib/c.py": "c = 1\n", "src/b.ts": "export const b = 3;\n", "lib/d.py": "d = 1111111111111111111111\n" });
-  scanRepo(current, { seen, seenPaths });
+  rememberScan(scanRepo(current, { seen, seenPaths }), { seen, seenPaths });
   const snap = scanRepo(snapshot, { seen, seenPaths });
   const sep = scanRepo(separate, { seen, seenPaths });
   assert.equal(snap.pathOverlapBytes, 40);
@@ -244,6 +246,30 @@ test("founder 2026-12-07: identical files inside one repository count normally a
   assert.equal(scan.duplicateBytes, 0);
   assert.equal(scan.languages.JavaScript.files, 3);
   assert.equal(isCopyScan(scan), false);
+  rememberScan(scan, { seen });
   const later = scanRepo(tree({ "x/Home.js": page }), { seen, seenPaths: new Set() });
   assert.equal(later.duplicateBytes, Buffer.byteLength(page), "a later repository still skips it");
+});
+
+test("review PR 27: scanRepo only reads the shared sets; rememberScan publishes a kept repository", () => {
+  const seen = new Set();
+  const seenPaths = new Set();
+  const first = scanRepo(tree({ "src/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
+  assert.equal(seen.size, 0, "a scan alone publishes nothing");
+  assert.equal(seenPaths.size, 0);
+  const before = scanRepo(tree({ "lib/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
+  assert.equal(before.duplicateBytes, 0, "a repository that was never kept suppresses nothing");
+  rememberScan(first, { seen, seenPaths });
+  const after = scanRepo(tree({ "lib/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
+  assert.equal(after.duplicateBytes, 18);
+});
+
+test("review PR 27: a doc and a source file with the same text do not cancel each other", () => {
+  const seen = new Set();
+  const seenPaths = new Set();
+  const text = "const value = 1;\n";
+  rememberScan(scanRepo(tree({ "notes.md": text }), { seen, seenPaths }), { seen, seenPaths });
+  const code = scanRepo(tree({ "src/v.ts": text }), { seen, seenPaths });
+  assert.equal(code.languages.TypeScript.code, 1);
+  assert.equal(code.duplicateBytes, 0);
 });

@@ -537,6 +537,12 @@ export const isCopyScan = (scan) => {
   return total > 0 && (scan.duplicateBytes ?? 0) + (scan.pathOverlapBytes ?? 0) > total / 2;
 };
 
+/** Publishes a kept repository's file hashes and code paths, so later repositories skip or flag its copies. */
+export function rememberScan(scan, { seen, seenPaths }) {
+  for (const hash of scan?.hashes ?? []) seen?.add(hash);
+  for (const file of scan?.codePaths ?? []) seenPaths?.add(file);
+}
+
 /**
  * Full scan of one repository tree. Pass the same `seen` set to every repository of a run so a file whose exact
  * contents were already counted (a backup, mirror or copied folder) is not counted again; its size goes to
@@ -554,12 +560,13 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
   const docs = { files: 0, lines: 0, bytes: 0 };
-  // Only files counted in an EARLIER repository are skipped: identical files inside one repository (template pages,
-  // generated stubs) count normally. This repository's hashes join `seen` once its scan ends.
+  // Only files counted in an EARLIER, kept repository are skipped: identical files inside one repository (template
+  // pages, generated stubs) count normally. The scan only reads the shared sets; rememberScan publishes this
+  // repository's hashes and paths once the caller has kept it. Docs and code hash in separate namespaces.
   const ownHashes = new Set();
-  const firstSeen = (text) => {
+  const firstSeen = (text, namespace) => {
     if (!seen) return true;
-    const hash = createHash("sha256").update(text).digest("hex");
+    const hash = `${namespace}:${createHash("sha256").update(text).digest("hex")}`;
     if (seen.has(hash)) return false;
     ownHashes.add(hash);
     return true;
@@ -575,7 +582,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
       }
       if (size > MAX_SCAN_BYTES) continue;
       const text = read(root, file);
-      if (!firstSeen(text)) continue;
+      if (!firstSeen(text, "doc")) continue;
       docs.files += 1;
       docs.bytes += size;
       docs.lines += text.split("\n").filter((line) => line.trim()).length;
@@ -592,7 +599,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     if (size > MAX_SCAN_BYTES) continue;
     const text = read(root, file);
     codePaths.push(file);
-    if (!firstSeen(text)) {
+    if (!firstSeen(text, "code")) {
       duplicateBytes += size;
       continue;
     }
@@ -611,9 +618,9 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
       if (isLiveTestFile(file)) tests.liveFiles += 1;
     }
   }
-  for (const file of codePaths) seenPaths?.add(file);
-  for (const hash of ownHashes) seen?.add(hash);
   return {
+    hashes: ownHashes,
+    codePaths,
     files: files.length,
     bytes,
     duplicateBytes,

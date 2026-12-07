@@ -18,6 +18,7 @@ import {
   monthsBetween,
   portfolioHackathons,
   isCopyScan,
+  rememberScan,
   scanRepo,
   streaks,
 } from "./detectors.mjs";
@@ -130,6 +131,21 @@ async function graphql(query, variables) {
   const json = await response.json();
   if (!response.ok || json.errors) throw new Error(`GraphQL ${response.status}: ${JSON.stringify(json.errors ?? json).slice(0, 160)}`);
   return json.data;
+}
+
+/**
+ * App IDs to check against the stores: only those the owner's own native projects declare (Gradle applicationId,
+ * Capacitor appId, iOS bundle IDs). Store links found in docs or code can name anyone's app, so they never count.
+ */
+export function storeIdsToCheck(scans) {
+  const unique = (key) => [...new Set(scans.flatMap(({ scan }) => scan.apps[key]))];
+  return { android: unique("androidIds"), iosBundles: unique("iosBundleIds") };
+}
+
+/** Every owned repository with its scan when it has one, so a failed clone keeps its GitHub size. */
+export function sizeEntries(own, scanned) {
+  const scanOf = new Map(scanned.map(({ repo, scan }) => [repo.full_name, scan]));
+  return own.map((repo) => ({ repo, scan: scanOf.get(repo.full_name) ?? null }));
 }
 
 /** Oldest repository first, so an original is always counted before a later backup or copy of it. */
@@ -449,6 +465,8 @@ export async function collect(options) {
       if (facts.failed.length) errors.push({ repo: repo.full_name, error: `API calls failed: ${facts.failed.join(", ")}` });
       facts.webUrls = facts.webUrls.map((url) => ({ url, private: repo.private }));
       scanned.push({ repo, scan, commits, facts });
+      // Only a repository that was fully processed and kept suppresses later copies.
+      if (scan && !isCopyScan(scan)) rememberScan(scan, { seen, seenPaths });
     } catch (error) {
       errors.push({ repo: repo.full_name, error: redact(error.message).slice(0, 200) });
       log(`skip ${repoLabel(repo)}: ${redact(error.message)}`);
@@ -462,7 +480,7 @@ export async function collect(options) {
   const copies = scans.filter(({ scan }) => isCopyScan(scan));
   const counted = scans.filter(({ scan }) => !isCopyScan(scan));
   if (copies.length) log(`left out as copies of other repositories: ${copies.map(({ repo }) => repoLabel(repo)).join(", ")}`);
-  const githubSize = githubSizeMb(scanned);
+  const githubSize = githubSizeMb(sizeEntries(own, scanned));
   const repoSource = `${counted.length} own repositories (forks and archived left out${copies.length ? `, ${copies.length} more left out as copies of others` : ""}), default branch, cloned ${now.toISOString().slice(0, 10)}`;
 
   // Languages and LOC
@@ -504,10 +522,10 @@ export async function collect(options) {
   // A private repository's sites are counted but not listed: their host names often contain the repository name.
   const shown = (check) => (urlPrivacy.get(check.url) ? { ...check, url: "(private repository site)" } : check);
   const liveWeb = checks.filter((check) => check.live);
-  // Store listings: links found in repos plus the IDs the native projects declare. Only a listing that exists now counts.
-  const playIds = [...new Set(scans.flatMap(({ scan }) => [...scan.apps.playStore, ...scan.apps.androidIds]))];
-  const appStoreIds = [...new Set(scans.flatMap(({ scan }) => scan.apps.appStore))];
-  const bundleIds = [...new Set(scans.flatMap(({ scan }) => scan.apps.iosBundleIds))];
+  // Store listings: only the IDs the owner's native projects declare; a listing must exist now to count.
+  const storeIds = storeIdsToCheck(scans);
+  const playIds = storeIds.android;
+  const bundleIds = storeIds.iosBundles;
   const playLive = [];
   for (const id of playIds) {
     const check = await liveCheck(`https://play.google.com/store/apps/details?id=${encodeURIComponent(id)}&hl=en`);
@@ -522,7 +540,6 @@ export async function collect(options) {
       return false;
     }
   };
-  for (const id of appStoreIds) if (await lookup(`id=${encodeURIComponent(id)}`)) appStoreLive.push(id);
   for (const id of bundleIds) if (await lookup(`bundleId=${encodeURIComponent(id)}`)) appStoreLive.push(id);
   const githubReleased = scanned.filter(({ facts }) => facts.releases > 0).map(({ repo }) => repo.name);
 
@@ -597,10 +614,10 @@ export async function collect(options) {
     }),
     appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })), partial: partial("deployments") }),
     appsAndroid: playIds.length || scans.some(({ scan }) => scan.apps.androidProject)
-      ? ok(playLive.length, "Play Store links and Android application IDs found in repos, listing answering 200 at collection time", { ids: playLive, checked: playIds, androidProjects: scans.filter(({ scan }) => scan.apps.androidProject).map(({ repo }) => repo.name) })
+      ? ok(playLive.length, "Android application IDs declared by own native projects (Gradle applicationId, Capacitor appId), Play listing answering 200 at collection time; store links in docs or code are not counted", { ids: playLive, checked: playIds, androidProjects: scans.filter(({ scan }) => scan.apps.androidProject).map(({ repo }) => repo.name) })
       : notTracked("no Android project or Play Store link found"),
-    appsIos: appStoreIds.length || bundleIds.length || scans.some(({ scan }) => scan.apps.iosProject)
-      ? ok(appStoreLive.length, "App Store links and iOS bundle IDs found in repos, listed by the iTunes lookup API at collection time", { ids: appStoreLive, checked: [...appStoreIds, ...bundleIds], iosProjects: scans.filter(({ scan }) => scan.apps.iosProject).map(({ repo }) => repo.name) })
+    appsIos: bundleIds.length || scans.some(({ scan }) => scan.apps.iosProject)
+      ? ok(appStoreLive.length, "iOS bundle IDs declared by own native projects, listed by the iTunes lookup API at collection time; store links in docs or code are not counted", { ids: appStoreLive, checked: bundleIds, iosProjects: scans.filter(({ scan }) => scan.apps.iosProject).map(({ repo }) => repo.name) })
       : notTracked("no iOS project or App Store link found"),
     appsGithubReleases: ok(githubReleased.length, "own repositories with at least one published GitHub Release", { repos: githubReleased, releases: sum(scanned.map(({ facts }) => facts.releases)), partial: partial("releases") }),
     pluginsAnthropic: ok(pluginTotals("claudePlugins") + pluginTotals("claudeSkills"), `${repoSource}; .claude-plugin/plugin.json and SKILL.md files`, { plugins: pluginTotals("claudePlugins"), skills: pluginTotals("claudeSkills") }),

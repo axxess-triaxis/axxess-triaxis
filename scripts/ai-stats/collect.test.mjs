@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, git, githubSizeMb, scanOrder, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+import { checkToken, git, githubSizeMb, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -189,4 +189,21 @@ test("founder 2026-12-06: repositories are scanned oldest first, so the original
   ];
   assert.deepEqual(scanOrder(repos).map((repo) => repo.name), ["original", "middle", "backup"]);
   assert.equal(repos[0].name, "backup", "input left unchanged");
+});
+
+test("review PR 27: only app IDs the owner's native projects declare are checked, never store links", () => {
+  const scans = [
+    { scan: { apps: { androidIds: ["com.triaxis.axxess"], iosBundleIds: ["com.triaxis.axxess"], playStore: ["com.google.android.dialer", "com.triaxis.axxess"], appStore: ["434613896"] } } },
+    { scan: { apps: { androidIds: [], iosBundleIds: [], playStore: ["trai.gov.in.dnd"], appStore: ["1447098963"] } } },
+  ];
+  assert.deepEqual(storeIdsToCheck(scans), { android: ["com.triaxis.axxess"], iosBundles: ["com.triaxis.axxess"] });
+});
+
+test("review PR 27: a repository that failed to clone keeps its GitHub size", () => {
+  const own = [{ full_name: "o/a", size: 1024 }, { full_name: "o/b", size: 2048 }, { full_name: "o/copy", size: 4096 }];
+  const scanned = [
+    { repo: own[0], scan: { bytes: 10, duplicateBytes: 0, pathOverlapBytes: 0 } },
+    { repo: own[2], scan: { bytes: 10, duplicateBytes: 90, pathOverlapBytes: 0 } },
+  ];
+  assert.deepEqual(githubSizeMb(sizeEntries(own, scanned)), { mb: 3, copiesLeftOut: 1 });
 });

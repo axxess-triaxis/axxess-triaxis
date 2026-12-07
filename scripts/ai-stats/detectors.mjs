@@ -575,9 +575,16 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
   // pages, generated stubs) count normally. The scan only reads the shared sets; rememberScan publishes this
   // repository's hashes and paths once the caller has kept it. Docs and code hash in separate namespaces.
   const ownHashes = new Set();
-  const firstSeen = (text, namespace) => {
+  // Fingerprints raw bytes: decoding can turn different byte sequences into the same replacement text.
+  const firstSeen = (file, namespace) => {
     if (!seen) return true;
-    const hash = `${namespace}:${createHash("sha256").update(text).digest("hex")}`;
+    let raw;
+    try {
+      raw = readFileSync(join(root, file));
+    } catch {
+      return true; // unreadable: never claimed as a duplicate
+    }
+    const hash = `${namespace}:${createHash("sha256").update(raw).digest("hex")}`;
     if (seen.has(hash)) return false;
     ownHashes.add(hash);
     return true;
@@ -593,7 +600,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
       }
       if (size > MAX_SCAN_BYTES) continue;
       const text = read(root, file);
-      if (!firstSeen(text, "doc")) continue;
+      if (!firstSeen(file, "doc")) continue;
       docs.files += 1;
       docs.bytes += size;
       docs.lines += text.split("\n").filter((line) => line.trim()).length;
@@ -610,7 +617,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     if (size > MAX_SCAN_BYTES) continue;
     const text = read(root, file);
     codePaths.push(file);
-    const fresh = firstSeen(text, "code");
+    const fresh = firstSeen(file, "code");
     // Every shared path counts toward the minimum, identical ones included; only changed files add overlap bytes,
     // since identical ones already count as duplicateBytes.
     for (const owner of seenPaths?.get(file) ?? []) {

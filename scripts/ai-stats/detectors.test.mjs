@@ -318,3 +318,14 @@ test("review PR 27: identical files count toward the shared-path minimum", () =>
   assert.equal(isCopyScan(snapshot), true);
   assert.equal(snapshot.pathOverlapBytes, snapshot.bytes, "only changed files weigh in, no double count");
 });
+
+test("review PR 27: files are fingerprinted by bytes, not decoded text", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  const a = tree({});
+  writeFileSync(join(a, "a.ts"), Buffer.from([0xff, 0x41, 0x0a]));
+  const b = tree({});
+  writeFileSync(join(b, "b.ts"), Buffer.from([0xfe, 0x41, 0x0a]));
+  rememberScan(scanRepo(a, { seen, seenPaths }), { seen, seenPaths, key: "a" });
+  assert.equal(scanRepo(b, { seen, seenPaths }).duplicateBytes, 0, "different bytes, same decoded text");
+});

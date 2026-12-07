@@ -142,6 +142,27 @@ export function storeIdsToCheck(scans) {
   return { android: unique("androidIds"), iosBundles: unique("iosBundleIds") };
 }
 
+/**
+ * Log line for repositories left out as copies: a count only. Naming even a public repository would reveal that
+ * private repository contents influenced the result.
+ */
+export const copySummary = (copies) => (copies.length ? `left out as copies of other repositories: ${copies.length}` : null);
+
+/**
+ * Security coverage and open alerts over one population: every scanned repository, copies included, since CodeQL,
+ * Dependabot settings and alerts belong to each repository, not to its code.
+ */
+export function securityScope(scans) {
+  const alertCounts = scans.map(({ facts }) => facts?.openAlerts).filter((value) => value !== null && value !== undefined);
+  return {
+    codeql: scans.filter(({ scan }) => scan.codeql).length,
+    dependabot: scans.filter(({ scan }) => scan.dependabot).length,
+    repos: scans.length,
+    openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null,
+    alertReposReadable: alertCounts.length,
+  };
+}
+
 /** Every owned repository with its scan when it has one, so a failed clone keeps its GitHub size. */
 export function sizeEntries(own, scanned) {
   const scanOf = new Map(scanned.map(({ repo, scan }) => [repo.full_name, scan]));
@@ -478,7 +499,8 @@ export async function collect(options) {
   // Backups, mirrors and older snapshots add no lines, size, tests, docs or file counts (see isCopyScan).
   const copies = scans.filter(({ scan }) => isCopyScan(scan));
   const counted = scans.filter(({ scan }) => !isCopyScan(scan));
-  if (copies.length) log(`left out as copies of other repositories: ${copies.map(({ repo }) => repoLabel(repo)).join(", ")}`);
+  const copyLine = copySummary(copies);
+  if (copyLine) log(copyLine);
   const githubSize = githubSizeMb(sizeEntries(own, scanned));
   const repoSource = `${counted.length} own repositories (forks and archived left out${copies.length ? `, ${copies.length} more left out as copies of others` : ""}), default branch, cloned ${now.toISOString().slice(0, 10)}`;
 
@@ -578,7 +600,6 @@ export async function collect(options) {
   const topicHackathons = own.filter((repo) => (repo.topics ?? []).some((topic) => /hackathon/i.test(topic))).map((repo) => repo.name);
 
   const runs = scans.reduce((acc, { facts }) => ({ success: acc.success + facts.runs.success, failure: acc.failure + facts.runs.failure }), { success: 0, failure: 0 });
-  const alertCounts = scans.map(({ facts }) => facts.openAlerts).filter((value) => value !== null);
   // Repositories whose call for this metric failed: the metric is then marked partial, never a clean number.
   const partial = (call) => scanned.filter(({ facts }) => facts.failed.includes(call)).map(({ repo }) => repo.name);
   const union =(key) => [...new Set(scans.flatMap(({ scan }) => scan[key]))].sort(byText);
@@ -643,11 +664,10 @@ export async function collect(options) {
     models: ok(union("models"), `${repoSource}; model IDs named in source and config`),
     notebooks: ok(sum(counted.map(({ scan }) => scan.notebooks)), repoSource),
     agentInstructionFiles: ok(sum(counted.map(({ scan }) => scan.agentsInstructions)), `${repoSource}; CLAUDE.md, AGENTS.md, GEMINI.md`),
-    security: ok(
-      { codeql: counted.filter(({ scan }) => scan.codeql).length, dependabot: counted.filter(({ scan }) => scan.dependabot).length, repos: counted.length },
-      `${repoSource}; CodeQL workflow and dependabot.yml present`,
-      { openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null, alertReposReadable: alertCounts.length, partial: partial("alerts") },
-    ),
+    security: (() => {
+      const { openDependabotAlerts, alertReposReadable, ...coverage } = securityScope(scans);
+      return ok(coverage, `${scans.length} own repositories, copies included (settings and alerts belong to each repository); CodeQL workflow and dependabot.yml present`, { openDependabotAlerts, alertReposReadable, partial: partial("alerts") });
+    })(),
     hackathons: ok(new Set([...portfolio, ...topicHackathons]).size, "portfolio.yml hackathons plus repositories with a hackathon topic", { portfolio, topicRepos: topicHackathons }),
     repositories: ok(repos.length, viewer ? "GitHub /user/repos (owner)" : "GitHub /users/:owner/repos (public)", { own: own.length, forks: forks.length, private: repos.filter((repo) => repo.private).length }),
     stars: ok(sum(own.map((repo) => repo.stargazers_count)), "own repositories"),

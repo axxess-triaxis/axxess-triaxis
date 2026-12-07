@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, git, githubSizeMb, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+import { checkToken, copySummary, git, githubSizeMb, securityScope, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -206,4 +206,19 @@ test("review PR 27: a repository that failed to clone keeps its GitHub size", ()
     { repo: own[2], scan: { bytes: 10, duplicateBytes: 90, pathOverlapBytes: 0 } },
   ];
   assert.deepEqual(githubSizeMb(sizeEntries(own, scanned)), { mb: 3, copiesLeftOut: 1 });
+});
+
+test("review PR 27: the copy summary gives a count, never a repository name", () => {
+  const copies = [{ repo: { name: "public-site", full_name: "o/public-site", private: false } }, { repo: { name: "secret", full_name: "o/secret", private: true } }];
+  const line = copySummary(copies);
+  assert.equal(line, "left out as copies of other repositories: 2");
+  assert.equal(copySummary([]), null);
+});
+
+test("review PR 27: security coverage and alerts share one scope, copies included", () => {
+  const scans = [
+    { scan: { codeql: true, dependabot: true }, facts: { openAlerts: 3 } },
+    { scan: { codeql: false, dependabot: true }, facts: { openAlerts: 2 } },
+  ];
+  assert.deepEqual(securityScope(scans), { codeql: 1, dependabot: 2, repos: 2, openDependabotAlerts: 5, alertReposReadable: 2 });
 });

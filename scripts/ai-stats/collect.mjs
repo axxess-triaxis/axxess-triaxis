@@ -259,7 +259,6 @@ async function repoApiFacts(repo, since30) {
   await attempt("deployments", async () => {
     const deployments = (await gh(`/repos/${name}/deployments?per_page=50`, { allow: [404, 409] })) ?? [];
     const seen = new Set();
-  const seenPaths = new Map();
     for (const deployment of deployments) {
       if (!/prod/i.test(deployment.environment) || seen.has(deployment.environment)) continue;
       seen.add(deployment.environment);

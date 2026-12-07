@@ -7,6 +7,7 @@ import {
   agentsIn,
   countLines,
   countTestCases,
+  isCopyScan,
   isFeatureTitle,
   isLiveTestFile,
   isTestFile,
@@ -218,4 +219,19 @@ test("founder 2026-12-06: a file already counted in another repo is not counted 
   assert.equal(second.bytes, 22);
   assert.equal(second.duplicateBytes, 26 + 21, "code files only, like bytes");
   assert.equal(scanRepo(copy).languages.TypeScript.code, 4, "without a shared set every file counts");
+});
+
+test("founder 2026-12-06: an older snapshot of a repo is a copy even when every file differs", () => {
+  const seen = new Set();
+  const seenPaths = new Set();
+  const current = tree({ "apps/web/a.ts": "export const a = 2;\n", "src/b.ts": "export const b = 2;\n" });
+  const snapshot = tree({ "apps/web/a.ts": "export const a = 1;\n", "src/b.ts": "export const b = 1;\n", "src/new.ts": "x;\n" });
+  const separate = tree({ "lib/c.py": "c = 1\n", "src/b.ts": "export const b = 3;\n", "lib/d.py": "d = 1111111111111111111111\n" });
+  scanRepo(current, { seen, seenPaths });
+  const snap = scanRepo(snapshot, { seen, seenPaths });
+  const sep = scanRepo(separate, { seen, seenPaths });
+  assert.equal(snap.pathOverlapBytes, 40);
+  assert.equal(isCopyScan(snap), true);
+  assert.equal(isCopyScan(sep), false, "one shared path does not make a repository a copy");
+  assert.equal(isCopyScan({ bytes: 0, duplicateBytes: 0, pathOverlapBytes: 0 }), false);
 });

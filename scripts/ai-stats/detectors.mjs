@@ -529,16 +529,28 @@ export function appSignals(root, files) {
 export const walkthroughDocs = (files) => files.filter((file) => /walk-?through/i.test(basename(file)) && /\.(md|mdx|pdf|html)$/i.test(file));
 
 /**
+ * A repository is a copy (backup, mirror, older snapshot) when more than half of its code bytes are files already
+ * counted elsewhere or files at paths an earlier repository already had.
+ */
+export const isCopyScan = (scan) => {
+  const total = (scan?.bytes ?? 0) + (scan?.duplicateBytes ?? 0);
+  return total > 0 && (scan.duplicateBytes ?? 0) + (scan.pathOverlapBytes ?? 0) > total / 2;
+};
+
+/**
  * Full scan of one repository tree. Pass the same `seen` set to every repository of a run so a file whose exact
  * contents were already counted (a backup, mirror or copied folder) is not counted again; its size goes to
- * duplicateBytes instead.
+ * duplicateBytes instead. `seenPaths` (also shared) records code file paths, so pathOverlapBytes measures how much of
+ * this repository's new code sits at paths an earlier repository already had: an older snapshot of a project.
  */
-export function scanRepo(root, { seen } = {}) {
+export function scanRepo(root, { seen, seenPaths } = {}) {
   const files = listFiles(root);
   const deps = dependencies(root, files);
   const languages = {};
   let bytes = 0;
   let duplicateBytes = 0;
+  let pathOverlapBytes = 0;
+  const codePaths = [];
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
   const docs = { files: 0, lines: 0, bytes: 0 };
@@ -576,10 +588,12 @@ export function scanRepo(root, { seen } = {}) {
     }
     if (size > MAX_SCAN_BYTES) continue;
     const text = read(root, file);
+    codePaths.push(file);
     if (!firstSeen(text)) {
       duplicateBytes += size;
       continue;
     }
+    if (seenPaths?.has(file)) pathOverlapBytes += size;
     const lines = ext === ".ipynb" ? notebookLines(text) : countLines(text, prefixes);
     if (ext === ".ipynb") notebooks += 1;
     bytes += size;
@@ -594,10 +608,12 @@ export function scanRepo(root, { seen } = {}) {
       if (isLiveTestFile(file)) tests.liveFiles += 1;
     }
   }
+  for (const file of codePaths) seenPaths?.add(file);
   return {
     files: files.length,
     bytes,
     duplicateBytes,
+    pathOverlapBytes,
     languages,
     docs,
     tests,

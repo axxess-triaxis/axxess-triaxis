@@ -17,6 +17,7 @@ import {
   maxPerPeriod,
   monthsBetween,
   portfolioHackathons,
+  isCopyScan,
   scanRepo,
   streaks,
 } from "./detectors.mjs";
@@ -139,7 +140,7 @@ export const scanOrder = (repos) => [...repos].sort((a, b) => (a.created_at ?? "
  * counted in another repository (backups, mirrors), since GitHub's figure cannot be de-duplicated file by file.
  */
 export function githubSizeMb(entries) {
-  const isCopy = ({ scan }) => Boolean(scan) && scan.duplicateBytes > scan.bytes;
+  const isCopy = ({ scan }) => isCopyScan(scan);
   const kept = entries.filter((entry) => !isCopy(entry));
   return { mb: Math.round(sum(kept.map(({ repo }) => repo.size)) / 102.4) / 10, copiesLeftOut: entries.length - kept.length };
 }
@@ -242,6 +243,7 @@ async function repoApiFacts(repo, since30) {
   await attempt("deployments", async () => {
     const deployments = (await gh(`/repos/${name}/deployments?per_page=50`, { allow: [404, 409] })) ?? [];
     const seen = new Set();
+  const seenPaths = new Set();
     for (const deployment of deployments) {
       if (!/prod/i.test(deployment.environment) || seen.has(deployment.environment)) continue;
       seen.add(deployment.environment);
@@ -433,13 +435,14 @@ export async function collect(options) {
   const errors = [];
   // Shared across repositories: identical files (backups, mirrors, copied folders) are counted once.
   const seen = new Set();
+  const seenPaths = new Set();
   for (const repo of scanOrder(own)) {
     const dir = join(work, repo.name);
     try {
       rmSync(dir, { recursive: true, force: true });
       log(`clone ${repoLabel(repo)}`);
       git(["clone", "--quiet", "--filter=blob:none", "--no-tags", "--single-branch", `https://github.com/${repo.full_name}.git`, dir]);
-      const scan = repo.size === 0 ? null : scanRepo(dir, { seen });
+      const scan = repo.size === 0 ? null : scanRepo(dir, { seen, seenPaths });
       const commits = repo.size === 0 ? [] : commitLog(dir);
       // Side calls fail one by one inside repoApiFacts; the scan always stays in the totals.
       const facts = await repoApiFacts(repo, since30);
@@ -455,12 +458,16 @@ export async function collect(options) {
   }
   if (!options.work) rmSync(work, { recursive: true, force: true });
   const scans = scanned.filter((entry) => entry.scan);
+  // Backups, mirrors and older snapshots add no lines, size, tests, docs or file counts (see isCopyScan).
+  const copies = scans.filter(({ scan }) => isCopyScan(scan));
+  const counted = scans.filter(({ scan }) => !isCopyScan(scan));
+  if (copies.length) log(`left out as copies of other repositories: ${copies.map(({ repo }) => repoLabel(repo)).join(", ")}`);
   const githubSize = githubSizeMb(scanned);
-  const repoSource = `${scans.length} own repositories (forks and archived left out), default branch, cloned ${now.toISOString().slice(0, 10)}`;
+  const repoSource = `${counted.length} own repositories (forks and archived left out${copies.length ? `, ${copies.length} more left out as copies of others` : ""}), default branch, cloned ${now.toISOString().slice(0, 10)}`;
 
   // Languages and LOC
   const languages = {};
-  for (const { scan } of scans)
+  for (const { scan } of counted)
     for (const [language, counts] of Object.entries(scan.languages)) {
       const entry = (languages[language] ??= { files: 0, code: 0, comment: 0, blank: 0 });
       for (const key of Object.keys(entry)) entry[key] += counts[key];
@@ -520,7 +527,7 @@ export async function collect(options) {
   const githubReleased = scanned.filter(({ facts }) => facts.releases > 0).map(({ repo }) => repo.name);
 
   // Plugins
-  const pluginTotals = (key) => sum(scans.map(({ scan }) => scan.plugins[key].length));
+  const pluginTotals = (key) => sum(counted.map(({ scan }) => scan.plugins[key].length));
 
   // Pull requests, features, agent PRs
   let prs = [];
@@ -569,22 +576,22 @@ export async function collect(options) {
     apisEmbedded: ok(apis.embedded.length, `${repoSource}; SDK declared in a manifest or used in source`, { items: apis.embedded, declaredOnly: apis.embeddedOnly }),
     loc: ok(loc, `${repoSource}; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines`, {
       withMarkupAndConfig: sum(Object.values(languages).map((c) => c.code)),
-      docLines: sum(scans.map(({ scan }) => scan.docs.lines)),
-      withDocs: sum(Object.values(languages).map((c) => c.code)) + sum(scans.map(({ scan }) => scan.docs.lines)),
+      docLines: sum(counted.map(({ scan }) => scan.docs.lines)),
+      withDocs: sum(Object.values(languages).map((c) => c.code)) + sum(counted.map(({ scan }) => scan.docs.lines)),
       comments: sum(Object.values(languages).map((c) => c.comment)),
       topLanguages,
     }),
-    testFiles: ok(sum(scans.map(({ scan }) => scan.tests.files)), repoSource),
-    testCases: ok(sum(scans.map(({ scan }) => scan.tests.cases)), `${repoSource}; one per it()/test()/def test_ call site`),
-    liveTestFiles: ok(sum(scans.map(({ scan }) => scan.tests.liveFiles)), repoSource),
+    testFiles: ok(sum(counted.map(({ scan }) => scan.tests.files)), repoSource),
+    testCases: ok(sum(counted.map(({ scan }) => scan.tests.cases)), `${repoSource}; one per it()/test()/def test_ call site`),
+    liveTestFiles: ok(sum(counted.map(({ scan }) => scan.tests.liveFiles)), repoSource),
     ciSuccessRate30d: ciMetric(runs, partial("runs")),
-    workflows: ok(sum(scans.map(({ scan }) => scan.workflows.length)), repoSource),
+    workflows: ok(sum(counted.map(({ scan }) => scan.workflows.length)), repoSource),
     contributions: contrib.error
       ? unavailable(contrib.error, "GitHub GraphQL contributionsCollection")
       : ok(contrib.totals.calendar, "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)", { ...contrib.totals, activeDays: contrib.activeDays, streak: contrib.streak }),
     apiCallsLangsmith: langsmith,
     apiCallsPosthog: posthog,
-    codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere`, {
+    codebaseMb: ok(Math.round((sum(counted.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere`, {
       repoDiskMb: githubSize.mb,
       copiesLeftOut: githubSize.copiesLeftOut,
     }),
@@ -598,12 +605,12 @@ export async function collect(options) {
     appsGithubReleases: ok(githubReleased.length, "own repositories with at least one published GitHub Release", { repos: githubReleased, releases: sum(scanned.map(({ facts }) => facts.releases)), partial: partial("releases") }),
     pluginsAnthropic: ok(pluginTotals("claudePlugins") + pluginTotals("claudeSkills"), `${repoSource}; .claude-plugin/plugin.json and SKILL.md files`, { plugins: pluginTotals("claudePlugins"), skills: pluginTotals("claudeSkills") }),
     pluginsOpenai: ok(pluginTotals("codexPlugins") + pluginTotals("openaiManifests"), `${repoSource}; .codex-plugin manifests and ai-plugin.json`, { codexPlugins: pluginTotals("codexPlugins"), manifests: pluginTotals("openaiManifests") }),
-    mcpServers: ok(pluginTotals("mcpServers"), `${repoSource}; files that start an MCP server`, { tools: sum(scans.map(({ scan }) => scan.plugins.mcpTools)) }),
+    mcpServers: ok(pluginTotals("mcpServers"), `${repoSource}; files that start an MCP server`, { tools: sum(counted.map(({ scan }) => scan.plugins.mcpTools)) }),
     featuresReleased: prError
       ? unavailable(prError, "GitHub search")
       : ok(features.length, "merged pull requests by the owner titled feat: (Conventional Commits)", { last30Days: recent(features).length, releases: sum(scanned.map(({ facts }) => facts.releases)) }),
     mergedPullRequests: prError ? unavailable(prError, "GitHub search") : ok(prs.length, "GitHub search is:pr is:merged author:owner", { last30Days: recent(prs).length }),
-    walkthroughs: ok(sum(scans.map(({ scan }) => scan.walkthroughs.length)), `${repoSource}; docs named *walkthrough*`, { files: scans.flatMap(({ repo, scan }) => scan.walkthroughs.map((file) => `${repo.name}/${file}`)) }),
+    walkthroughs: ok(sum(counted.map(({ scan }) => scan.walkthroughs.length)), `${repoSource}; docs named *walkthrough*`, { files: counted.flatMap(({ repo, scan }) => scan.walkthroughs.map((file) => `${repo.name}/${file}`)) }),
     agentsGithub: ok(
       { commits: maxPerPeriod(agentCommits.map((c) => ({ at: c.at, key: c.sha }))), pullRequests: maxPerPeriod(agentPrs.map((pr) => ({ at: pr.created_at, key: String(pr.id) }))), distinctAgents: maxPerPeriod(distinctAgentEvents) },
       "commit trailers and PR bodies naming an AI agent (Co-Authored-By, Generated with, agent bot authors); periods in IST",
@@ -618,10 +625,10 @@ export async function collect(options) {
     mlTooling: ok(union("mlTooling"), `${repoSource}; dependencies`),
     observability: ok(union("observability"), `${repoSource}; dependencies and guardrail calls`),
     models: ok(union("models"), `${repoSource}; model IDs named in source and config`),
-    notebooks: ok(sum(scans.map(({ scan }) => scan.notebooks)), repoSource),
-    agentInstructionFiles: ok(sum(scans.map(({ scan }) => scan.agentsInstructions)), `${repoSource}; CLAUDE.md, AGENTS.md, GEMINI.md`),
+    notebooks: ok(sum(counted.map(({ scan }) => scan.notebooks)), repoSource),
+    agentInstructionFiles: ok(sum(counted.map(({ scan }) => scan.agentsInstructions)), `${repoSource}; CLAUDE.md, AGENTS.md, GEMINI.md`),
     security: ok(
-      { codeql: scans.filter(({ scan }) => scan.codeql).length, dependabot: scans.filter(({ scan }) => scan.dependabot).length, repos: scans.length },
+      { codeql: counted.filter(({ scan }) => scan.codeql).length, dependabot: counted.filter(({ scan }) => scan.dependabot).length, repos: counted.length },
       `${repoSource}; CodeQL workflow and dependabot.yml present`,
       { openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null, alertReposReadable: alertCounts.length, partial: partial("alerts") },
     ),

@@ -7,6 +7,8 @@ import {
   agentsIn,
   countLines,
   countTestCases,
+  isCopyScan,
+  rememberScan,
   isFeatureTitle,
   isLiveTestFile,
   isTestFile,
@@ -189,4 +191,141 @@ test("review round 3: a claude[bot] commit author counts without a trailer", () 
 
 test("review round 4: test.each with nested calls counts once", () => {
   assert.equal(countTestCases("test.each(makeCases())('case %s', fn);\nit.each([[1, 2]])('x', fn);\ntest('plain', fn);\n", "a.test.ts"), 3);
+});
+
+test("founder 2026-12-05: docs lines are counted separately from code", () => {
+  const root = tree({
+    "README.md": "# Title\n\nOne line.\nTwo line.\n",
+    "docs/guide.mdx": "Intro\n\nMore\n",
+    "notes.rst": "Heading\n=======\n",
+    "src/a.ts": "const a = 1;\n",
+    "node_modules/x/README.md": "skipped\n",
+  });
+  const scan = scanRepo(root);
+  assert.deepEqual(scan.docs, { files: 3, lines: 7, bytes: 57 });
+  assert.equal(scan.languages.TypeScript.code, 1, "docs never count as code");
+});
+
+test("founder 2026-12-06: a file already counted in another repo is not counted again", () => {
+  const files = { "src/a.ts": "const a = 1;\nconst b = 2;\n", "src/a.test.ts": "test('x', () => {});\n", "README.md": "Hello\n" };
+  const original = tree(files);
+  const copy = tree({ ...files, "src/own.ts": "export const own = 3;\n" });
+  const seen = new Set();
+  const first = scanRepo(original, { seen });
+  rememberScan(first, { seen });
+  const second = scanRepo(copy, { seen });
+  assert.equal(first.languages.TypeScript.code, 3);
+  assert.equal(second.languages.TypeScript.code, 1, "only the new file counts");
+  assert.equal(second.tests.files, 0);
+  assert.equal(second.docs.lines, 0);
+  assert.equal(second.bytes, 22);
+  assert.equal(second.duplicateBytes, 26 + 21, "code files only, like bytes");
+  assert.equal(scanRepo(copy).languages.TypeScript.code, 4, "without a shared set every file counts");
+});
+
+test("founder 2026-12-06: an older snapshot of a repo is a copy even when every file differs", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  const current = tree({ "apps/web/a.ts": "export const a = 2;\n", "src/b.ts": "export const b = 2;\n" });
+  const snapshot = tree({ "apps/web/a.ts": "export const a = 1;\n", "src/b.ts": "export const b = 1;\n", "src/new.ts": "x;\n" });
+  const separate = tree({ "lib/c.py": "c = 1\n", "src/b.ts": "export const b = 3;\n", "lib/d.py": "d = 1111111111111111111111\n" });
+  rememberScan(scanRepo(current, { seen, seenPaths }), { seen, seenPaths });
+  const snap = scanRepo(snapshot, { seen, seenPaths });
+  const sep = scanRepo(separate, { seen, seenPaths });
+  assert.equal(snap.pathOverlapBytes, 0, "2 shared paths are below the 10-file minimum (review PR 27)");
+  assert.equal(isCopyScan(snap), false);
+  assert.equal(isCopyScan(sep), false, "one shared path does not make a repository a copy");
+  assert.equal(isCopyScan({ bytes: 0, duplicateBytes: 0, pathOverlapBytes: 0 }), false);
+});
+
+test("founder 2026-12-07: identical files inside one repository count normally and do not make it a copy", () => {
+  const page = "$w.onReady(function () {\n  // page code\n});\n";
+  const site = tree({ "src/pages/Home.js": page, "src/pages/About.js": page, "src/pages/Blog.js": page });
+  const seen = new Set();
+  const scan = scanRepo(site, { seen, seenPaths: new Map() });
+  assert.equal(scan.duplicateBytes, 0);
+  assert.equal(scan.languages.JavaScript.files, 3);
+  assert.equal(isCopyScan(scan), false);
+  rememberScan(scan, { seen });
+  const later = scanRepo(tree({ "x/Home.js": page }), { seen, seenPaths: new Map() });
+  assert.equal(later.duplicateBytes, Buffer.byteLength(page), "a later repository still skips it");
+});
+
+test("review PR 27: scanRepo only reads the shared sets; rememberScan publishes a kept repository", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  const first = scanRepo(tree({ "src/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
+  assert.equal(seen.size, 0, "a scan alone publishes nothing");
+  assert.equal(seenPaths.size, 0);
+  const before = scanRepo(tree({ "lib/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
+  assert.equal(before.duplicateBytes, 0, "a repository that was never kept suppresses nothing");
+  rememberScan(first, { seen, seenPaths });
+  const after = scanRepo(tree({ "lib/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
+  assert.equal(after.duplicateBytes, 18);
+});
+
+test("review PR 27: a doc and a source file with the same text do not cancel each other", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  const text = "const value = 1;\n";
+  rememberScan(scanRepo(tree({ "notes.md": text }), { seen, seenPaths }), { seen, seenPaths });
+  const code = scanRepo(tree({ "src/v.ts": text }), { seen, seenPaths });
+  assert.equal(code.languages.TypeScript.code, 1);
+  assert.equal(code.duplicateBytes, 0);
+});
+
+test("review PR 27: unrelated small projects sharing a template path are not copies", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree({ "src/index.ts": "export const one = 1;\n" }), { seen, seenPaths }), { seen, seenPaths, key: "a" });
+  const other = scanRepo(tree({ "src/index.ts": "export const two = 2;\n" }), { seen, seenPaths });
+  assert.equal(other.pathOverlapBytes, 0, "one shared path is not a relationship");
+  assert.equal(isCopyScan(other), false);
+});
+
+test("review PR 27: a snapshot counts as a copy only by overlap with one earlier repository", () => {
+  const files = (version) => Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`apps/web/f${i}.ts`, `export const v${i} = ${version};\n`]));
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree(files(2)), { seen, seenPaths }), { seen, seenPaths, key: "original" });
+  const snapshot = scanRepo(tree(files(1)), { seen, seenPaths });
+  assert.equal(isCopyScan(snapshot), true);
+  // Six paths from each of two unrelated repositories: no single repository shares 10 files.
+  const seenB = new Set();
+  const pathsB = new Map();
+  const half = (from, version) => Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`apps/web/f${from + i}.ts`, `export const w${from + i} = ${version};\n`]));
+  rememberScan(scanRepo(tree(half(0, 5)), { seen: seenB, seenPaths: pathsB }), { seen: seenB, seenPaths: pathsB, key: "x" });
+  rememberScan(scanRepo(tree(half(6, 6)), { seen: seenB, seenPaths: pathsB }), { seen: seenB, seenPaths: pathsB, key: "y" });
+  assert.equal(isCopyScan(scanRepo(tree(files(7)), { seen: seenB, seenPaths: pathsB })), false);
+});
+
+test("review PR 27: a path shared by two kept repositories credits both", () => {
+  const files = (from, to, version) => Object.fromEntries(Array.from({ length: to - from }, (_, i) => [`src/f${from + i}.ts`, `export const x${from + i} = ${version};\n`]));
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree(files(0, 6, 1)), { seen, seenPaths }), { seen, seenPaths, key: "A" });
+  rememberScan(scanRepo(tree(files(0, 12, 2)), { seen, seenPaths }), { seen, seenPaths, key: "B" });
+  assert.equal(isCopyScan(scanRepo(tree(files(0, 12, 3)), { seen, seenPaths })), true, "12 shared paths with B");
+});
+
+test("review PR 27: identical files count toward the shared-path minimum", () => {
+  const files = (version, same) => Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`src/f${i}.ts`, `export const y${i} = ${i < same ? 0 : version};\n`]));
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree(files(1, 3)), { seen, seenPaths }), { seen, seenPaths, key: "original" });
+  const snapshot = scanRepo(tree(files(2, 3)), { seen, seenPaths });
+  assert.ok(snapshot.duplicateBytes > 0, "three identical files");
+  assert.equal(isCopyScan(snapshot), true);
+  assert.equal(snapshot.pathOverlapBytes, snapshot.bytes, "only changed files weigh in, no double count");
+});
+
+test("review PR 27: files are fingerprinted by bytes, not decoded text", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  const a = tree({});
+  writeFileSync(join(a, "a.ts"), Buffer.from([0xff, 0x41, 0x0a]));
+  const b = tree({});
+  writeFileSync(join(b, "b.ts"), Buffer.from([0xfe, 0x41, 0x0a]));
+  rememberScan(scanRepo(a, { seen, seenPaths }), { seen, seenPaths, key: "a" });
+  assert.equal(scanRepo(b, { seen, seenPaths }).duplicateBytes, 0, "different bytes, same decoded text");
 });

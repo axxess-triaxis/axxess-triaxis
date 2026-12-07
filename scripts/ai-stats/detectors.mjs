@@ -1,4 +1,5 @@
 // Pure detectors for the AI-builder stats. They scan a checked-out repository tree; no network. Node 20+, no dependencies.
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, extname, join, relative, sep } from "node:path";
 
@@ -47,6 +48,8 @@ export const LANGUAGES = {
   ".r": ["R", ["#"]],
 };
 const COUNTED = new Set(Object.keys(LANGUAGES));
+// Documentation: counted apart from code, as non-blank lines, so "with docs" totals never inflate the code figure.
+const DOCS = new Set([".md", ".mdx", ".rst", ".adoc"]);
 // Generated or lock files are never code, whatever their extension.
 const LOCK_FILES = new Set(["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "uv.lock", "poetry.lock", "next-env.d.ts"]);
 const GENERATED_SUFFIXES = [".min.js", ".min.css", ".d.ts", ".map"];
@@ -525,16 +528,84 @@ export function appSignals(root, files) {
 
 export const walkthroughDocs = (files) => files.filter((file) => /walk-?through/i.test(basename(file)) && /\.(md|mdx|pdf|html)$/i.test(file));
 
-/** Full scan of one repository tree. */
-export function scanRepo(root) {
+/**
+ * A repository is a copy (backup, mirror, older snapshot) when more than half of its code bytes are files already
+ * counted elsewhere or files at paths an earlier repository already had.
+ */
+export const isCopyScan = (scan) => {
+  const total = (scan?.bytes ?? 0) + (scan?.duplicateBytes ?? 0);
+  return total > 0 && (scan.duplicateBytes ?? 0) + (scan.pathOverlapBytes ?? 0) > total / 2;
+};
+
+/**
+ * Publishes a kept repository's file hashes and code paths, so later repositories skip or flag its copies.
+ * `seenPaths` maps each path to every kept repository (`key`) that had it.
+ */
+export function rememberScan(scan, { seen, seenPaths, key = "earlier" }) {
+  for (const hash of scan?.hashes ?? []) seen?.add(hash);
+  if (!seenPaths) return;
+  for (const file of scan?.codePaths ?? []) {
+    if (!seenPaths.has(file)) seenPaths.set(file, new Set());
+    seenPaths.get(file).add(key);
+  }
+}
+
+// Path overlap only shows a relationship when one earlier repository shares at least this many code files: a
+// snapshot shares hundreds, unrelated projects share a few template paths such as src/index.ts.
+const MIN_SHARED_PATHS = 10;
+
+/**
+ * Full scan of one repository tree. Pass the same `seen` set to every repository of a run so a file whose exact
+ * contents were already counted (a backup, mirror or copied folder) is not counted again; its size goes to
+ * duplicateBytes instead. `seenPaths` (also shared) maps code file paths to the repository that had them, so pathOverlapBytes measures how much of
+ * this repository's new code sits at paths an earlier repository already had: an older snapshot of a project.
+ */
+export function scanRepo(root, { seen, seenPaths } = {}) {
   const files = listFiles(root);
   const deps = dependencies(root, files);
   const languages = {};
   let bytes = 0;
+  let duplicateBytes = 0;
+  const overlapBy = new Map(); // earlier repository key -> { files, bytes }
+  const codePaths = [];
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
+  const docs = { files: 0, lines: 0, bytes: 0 };
+  // Only files counted in an EARLIER, kept repository are skipped: identical files inside one repository (template
+  // pages, generated stubs) count normally. The scan only reads the shared sets; rememberScan publishes this
+  // repository's hashes and paths once the caller has kept it. Docs and code hash in separate namespaces.
+  const ownHashes = new Set();
+  // Fingerprints raw bytes: decoding can turn different byte sequences into the same replacement text.
+  const firstSeen = (file, namespace) => {
+    if (!seen) return true;
+    let raw;
+    try {
+      raw = readFileSync(join(root, file));
+    } catch {
+      return true; // unreadable: never claimed as a duplicate
+    }
+    const hash = `${namespace}:${createHash("sha256").update(raw).digest("hex")}`;
+    if (seen.has(hash)) return false;
+    ownHashes.add(hash);
+    return true;
+  };
   for (const file of files) {
     const ext = extname(file).toLowerCase();
+    if (DOCS.has(ext)) {
+      let size = 0;
+      try {
+        size = statSync(join(root, file)).size;
+      } catch {
+        continue;
+      }
+      if (size > MAX_SCAN_BYTES) continue;
+      const text = read(root, file);
+      if (!firstSeen(file, "doc")) continue;
+      docs.files += 1;
+      docs.bytes += size;
+      docs.lines += text.split("\n").filter((line) => line.trim()).length;
+      continue;
+    }
     if (!COUNTED.has(ext) || GENERATED.test(file)) continue;
     const [language, prefixes] = LANGUAGES[ext];
     let size = 0;
@@ -545,6 +616,20 @@ export function scanRepo(root) {
     }
     if (size > MAX_SCAN_BYTES) continue;
     const text = read(root, file);
+    codePaths.push(file);
+    const fresh = firstSeen(file, "code");
+    // Every shared path counts toward the minimum, identical ones included; only changed files add overlap bytes,
+    // since identical ones already count as duplicateBytes.
+    for (const owner of seenPaths?.get(file) ?? []) {
+      const entry = overlapBy.get(owner) ?? { files: 0, bytes: 0 };
+      entry.files += 1;
+      if (fresh) entry.bytes += size;
+      overlapBy.set(owner, entry);
+    }
+    if (!fresh) {
+      duplicateBytes += size;
+      continue;
+    }
     const lines = ext === ".ipynb" ? notebookLines(text) : countLines(text, prefixes);
     if (ext === ".ipynb") notebooks += 1;
     bytes += size;
@@ -560,9 +645,14 @@ export function scanRepo(root) {
     }
   }
   return {
+    hashes: ownHashes,
+    codePaths,
     files: files.length,
     bytes,
+    duplicateBytes,
+    pathOverlapBytes: Math.max(0, ...[...overlapBy.values()].filter((o) => o.files >= MIN_SHARED_PATHS).map((o) => o.bytes)),
     languages,
+    docs,
     tests,
     notebooks,
     apis: apiUsage(root, files, deps),

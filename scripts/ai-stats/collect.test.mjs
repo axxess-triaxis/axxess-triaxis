@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, git, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+import { checkToken, copySummary, git, githubSizeMb, securityScope, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -170,4 +170,55 @@ test("review round 4: CI metric with failed run calls is unavailable or partial,
   const partial = ciMetric({ success: 9, failure: 1 }, ["a"]);
   assert.equal(partial.value, 90);
   assert.deepEqual(partial.partial, ["a"]);
+});
+
+test("founder 2026-12-06: GitHub size leaves out repositories that are mostly copies", () => {
+  const entries = [
+    { repo: { size: 2048 }, scan: { bytes: 900, duplicateBytes: 100 } },
+    { repo: { size: 4096 }, scan: { bytes: 100, duplicateBytes: 900 } },
+    { repo: { size: 1024 }, scan: { bytes: 0, duplicateBytes: 0 } },
+  ];
+  assert.deepEqual(githubSizeMb(entries), { mb: 3, copiesLeftOut: 1 });
+});
+
+test("founder 2026-12-06: repositories are scanned oldest first, so the original wins over a later copy", () => {
+  const repos = [
+    { name: "backup", created_at: "2026-12-06T10:00:00Z" },
+    { name: "original", created_at: "2026-07-01T10:00:00Z" },
+    { name: "middle", created_at: "2026-11-01T10:00:00Z" },
+  ];
+  assert.deepEqual(scanOrder(repos).map((repo) => repo.name), ["original", "middle", "backup"]);
+  assert.equal(repos[0].name, "backup", "input left unchanged");
+});
+
+test("review PR 27: only app IDs the owner's native projects declare are checked, never store links", () => {
+  const scans = [
+    { scan: { apps: { androidIds: ["com.triaxis.axxess"], iosBundleIds: ["com.triaxis.axxess"], playStore: ["com.google.android.dialer", "com.triaxis.axxess"], appStore: ["434613896"] } } },
+    { scan: { apps: { androidIds: [], iosBundleIds: [], playStore: ["trai.gov.in.dnd"], appStore: ["1447098963"] } } },
+  ];
+  assert.deepEqual(storeIdsToCheck(scans), { android: ["com.triaxis.axxess"], iosBundles: ["com.triaxis.axxess"] });
+});
+
+test("review PR 27: a repository that failed to clone keeps its GitHub size", () => {
+  const own = [{ full_name: "o/a", size: 1024 }, { full_name: "o/b", size: 2048 }, { full_name: "o/copy", size: 4096 }];
+  const scanned = [
+    { repo: own[0], scan: { bytes: 10, duplicateBytes: 0, pathOverlapBytes: 0 } },
+    { repo: own[2], scan: { bytes: 10, duplicateBytes: 90, pathOverlapBytes: 0 } },
+  ];
+  assert.deepEqual(githubSizeMb(sizeEntries(own, scanned)), { mb: 3, copiesLeftOut: 1 });
+});
+
+test("review PR 27: the copy summary gives a count, never a repository name", () => {
+  const copies = [{ repo: { name: "public-site", full_name: "o/public-site", private: false } }, { repo: { name: "secret", full_name: "o/secret", private: true } }];
+  const line = copySummary(copies);
+  assert.equal(line, "left out as copies of other repositories: 2");
+  assert.equal(copySummary([]), null);
+});
+
+test("review PR 27: security coverage and alerts share one scope, copies included", () => {
+  const scans = [
+    { scan: { codeql: true, dependabot: true }, facts: { openAlerts: 3 } },
+    { scan: { codeql: false, dependabot: true }, facts: { openAlerts: 2 } },
+  ];
+  assert.deepEqual(securityScope(scans), { codeql: 1, dependabot: 2, repos: 2, openDependabotAlerts: 5, alertReposReadable: 2 });
 });

@@ -17,6 +17,8 @@ import {
   maxPerPeriod,
   monthsBetween,
   portfolioHackathons,
+  isCopyScan,
+  rememberScan,
   scanRepo,
   streaks,
 } from "./detectors.mjs";
@@ -129,6 +131,55 @@ async function graphql(query, variables) {
   const json = await response.json();
   if (!response.ok || json.errors) throw new Error(`GraphQL ${response.status}: ${JSON.stringify(json.errors ?? json).slice(0, 160)}`);
   return json.data;
+}
+
+/**
+ * App IDs to check against the stores: only those the owner's own native projects declare (Gradle applicationId,
+ * Capacitor appId, iOS bundle IDs). Store links found in docs or code can name anyone's app, so they never count.
+ */
+export function storeIdsToCheck(scans) {
+  const unique = (key) => [...new Set(scans.flatMap(({ scan }) => scan.apps[key]))];
+  return { android: unique("androidIds"), iosBundles: unique("iosBundleIds") };
+}
+
+/**
+ * Log line for repositories left out as copies: a count only. Naming even a public repository would reveal that
+ * private repository contents influenced the result.
+ */
+export const copySummary = (copies) => (copies.length ? `left out as copies of other repositories: ${copies.length}` : null);
+
+/**
+ * Security coverage and open alerts over one population: every scanned repository, copies included, since CodeQL,
+ * Dependabot settings and alerts belong to each repository, not to its code.
+ */
+export function securityScope(scans) {
+  const alertCounts = scans.map(({ facts }) => facts?.openAlerts).filter((value) => value !== null && value !== undefined);
+  return {
+    codeql: scans.filter(({ scan }) => scan.codeql).length,
+    dependabot: scans.filter(({ scan }) => scan.dependabot).length,
+    repos: scans.length,
+    openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null,
+    alertReposReadable: alertCounts.length,
+  };
+}
+
+/** Every owned repository with its scan when it has one, so a failed clone keeps its GitHub size. */
+export function sizeEntries(own, scanned) {
+  const scanOf = new Map(scanned.map(({ repo, scan }) => [repo.full_name, scan]));
+  return own.map((repo) => ({ repo, scan: scanOf.get(repo.full_name) ?? null }));
+}
+
+/** Oldest repository first, so an original is always counted before a later backup or copy of it. */
+export const scanOrder = (repos) => [...repos].sort((a, b) => (a.created_at ?? "").localeCompare(b.created_at ?? ""));
+
+/**
+ * GitHub's reported size (KB per repository) in MB, leaving out repositories whose code is mostly files already
+ * counted in another repository (backups, mirrors), since GitHub's figure cannot be de-duplicated file by file.
+ */
+export function githubSizeMb(entries) {
+  const isCopy = ({ scan }) => isCopyScan(scan);
+  const kept = entries.filter((entry) => !isCopy(entry));
+  return { mb: Math.round(sum(kept.map(({ repo }) => repo.size)) / 102.4) / 10, copiesLeftOut: entries.length - kept.length };
 }
 
 /**
@@ -418,19 +469,24 @@ export async function collect(options) {
   mkdirSync(work, { recursive: true });
   const scanned = [];
   const errors = [];
-  for (const repo of own) {
+  // Shared across repositories: identical files (backups, mirrors, copied folders) are counted once.
+  const seen = new Set();
+  const seenPaths = new Map();
+  for (const repo of scanOrder(own)) {
     const dir = join(work, repo.name);
     try {
       rmSync(dir, { recursive: true, force: true });
       log(`clone ${repoLabel(repo)}`);
       git(["clone", "--quiet", "--filter=blob:none", "--no-tags", "--single-branch", `https://github.com/${repo.full_name}.git`, dir]);
-      const scan = repo.size === 0 ? null : scanRepo(dir);
+      const scan = repo.size === 0 ? null : scanRepo(dir, { seen, seenPaths });
       const commits = repo.size === 0 ? [] : commitLog(dir);
       // Side calls fail one by one inside repoApiFacts; the scan always stays in the totals.
       const facts = await repoApiFacts(repo, since30);
       if (facts.failed.length) errors.push({ repo: repo.full_name, error: `API calls failed: ${facts.failed.join(", ")}` });
       facts.webUrls = facts.webUrls.map((url) => ({ url, private: repo.private }));
       scanned.push({ repo, scan, commits, facts });
+      // Only a repository that was fully processed and kept suppresses later copies.
+      if (scan && !isCopyScan(scan)) rememberScan(scan, { seen, seenPaths, key: repo.full_name });
     } catch (error) {
       errors.push({ repo: repo.full_name, error: redact(error.message).slice(0, 200) });
       log(`skip ${repoLabel(repo)}: ${redact(error.message)}`);
@@ -440,11 +496,17 @@ export async function collect(options) {
   }
   if (!options.work) rmSync(work, { recursive: true, force: true });
   const scans = scanned.filter((entry) => entry.scan);
-  const repoSource = `${scans.length} own repositories (forks and archived left out), default branch, cloned ${now.toISOString().slice(0, 10)}`;
+  // Backups, mirrors and older snapshots add no lines, size, tests, docs or file counts (see isCopyScan).
+  const copies = scans.filter(({ scan }) => isCopyScan(scan));
+  const counted = scans.filter(({ scan }) => !isCopyScan(scan));
+  const copyLine = copySummary(copies);
+  if (copyLine) log(copyLine);
+  const githubSize = githubSizeMb(sizeEntries(own, scanned));
+  const repoSource = `${counted.length} own repositories (forks and archived left out${copies.length ? `, ${copies.length} more left out as copies of others` : ""}), default branch, cloned ${now.toISOString().slice(0, 10)}`;
 
   // Languages and LOC
   const languages = {};
-  for (const { scan } of scans)
+  for (const { scan } of counted)
     for (const [language, counts] of Object.entries(scan.languages)) {
       const entry = (languages[language] ??= { files: 0, code: 0, comment: 0, blank: 0 });
       for (const key of Object.keys(entry)) entry[key] += counts[key];
@@ -481,10 +543,10 @@ export async function collect(options) {
   // A private repository's sites are counted but not listed: their host names often contain the repository name.
   const shown = (check) => (urlPrivacy.get(check.url) ? { ...check, url: "(private repository site)" } : check);
   const liveWeb = checks.filter((check) => check.live);
-  // Store listings: links found in repos plus the IDs the native projects declare. Only a listing that exists now counts.
-  const playIds = [...new Set(scans.flatMap(({ scan }) => [...scan.apps.playStore, ...scan.apps.androidIds]))];
-  const appStoreIds = [...new Set(scans.flatMap(({ scan }) => scan.apps.appStore))];
-  const bundleIds = [...new Set(scans.flatMap(({ scan }) => scan.apps.iosBundleIds))];
+  // Store listings: only the IDs the owner's native projects declare; a listing must exist now to count.
+  const storeIds = storeIdsToCheck(scans);
+  const playIds = storeIds.android;
+  const bundleIds = storeIds.iosBundles;
   const playLive = [];
   for (const id of playIds) {
     const check = await liveCheck(`https://play.google.com/store/apps/details?id=${encodeURIComponent(id)}&hl=en`);
@@ -499,12 +561,11 @@ export async function collect(options) {
       return false;
     }
   };
-  for (const id of appStoreIds) if (await lookup(`id=${encodeURIComponent(id)}`)) appStoreLive.push(id);
   for (const id of bundleIds) if (await lookup(`bundleId=${encodeURIComponent(id)}`)) appStoreLive.push(id);
   const githubReleased = scanned.filter(({ facts }) => facts.releases > 0).map(({ repo }) => repo.name);
 
   // Plugins
-  const pluginTotals = (key) => sum(scans.map(({ scan }) => scan.plugins[key].length));
+  const pluginTotals = (key) => sum(counted.map(({ scan }) => scan.plugins[key].length));
 
   // Pull requests, features, agent PRs
   let prs = [];
@@ -539,7 +600,6 @@ export async function collect(options) {
   const topicHackathons = own.filter((repo) => (repo.topics ?? []).some((topic) => /hackathon/i.test(topic))).map((repo) => repo.name);
 
   const runs = scans.reduce((acc, { facts }) => ({ success: acc.success + facts.runs.success, failure: acc.failure + facts.runs.failure }), { success: 0, failure: 0 });
-  const alertCounts = scans.map(({ facts }) => facts.openAlerts).filter((value) => value !== null);
   // Repositories whose call for this metric failed: the metric is then marked partial, never a clean number.
   const partial = (call) => scanned.filter(({ facts }) => facts.failed.includes(call)).map(({ repo }) => repo.name);
   const union =(key) => [...new Set(scans.flatMap(({ scan }) => scan[key]))].sort(byText);
@@ -551,36 +611,43 @@ export async function collect(options) {
     apisIntegratedNotLiveTested: ok(apis.integratedNotLiveTested.length, `${repoSource}; used in source, no live test`, { items: apis.integratedNotLiveTested }),
     apisIntegrated: ok(apis.integrated.length, `${repoSource}; client or endpoint used in non-test source`, { items: apis.integrated }),
     apisEmbedded: ok(apis.embedded.length, `${repoSource}; SDK declared in a manifest or used in source`, { items: apis.embedded, declaredOnly: apis.embeddedOnly }),
-    loc: ok(loc, `${repoSource}; non-blank, non-comment lines, YAML/HTML/CSS left out`, { withMarkupAndConfig: sum(Object.values(languages).map((c) => c.code)), comments: sum(Object.values(languages).map((c) => c.comment)), topLanguages }),
-    testFiles: ok(sum(scans.map(({ scan }) => scan.tests.files)), repoSource),
-    testCases: ok(sum(scans.map(({ scan }) => scan.tests.cases)), `${repoSource}; one per it()/test()/def test_ call site`),
-    liveTestFiles: ok(sum(scans.map(({ scan }) => scan.tests.liveFiles)), repoSource),
+    loc: ok(loc, `${repoSource}; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines`, {
+      withMarkupAndConfig: sum(Object.values(languages).map((c) => c.code)),
+      docLines: sum(counted.map(({ scan }) => scan.docs.lines)),
+      withDocs: sum(Object.values(languages).map((c) => c.code)) + sum(counted.map(({ scan }) => scan.docs.lines)),
+      comments: sum(Object.values(languages).map((c) => c.comment)),
+      topLanguages,
+    }),
+    testFiles: ok(sum(counted.map(({ scan }) => scan.tests.files)), repoSource),
+    testCases: ok(sum(counted.map(({ scan }) => scan.tests.cases)), `${repoSource}; one per it()/test()/def test_ call site`),
+    liveTestFiles: ok(sum(counted.map(({ scan }) => scan.tests.liveFiles)), repoSource),
     ciSuccessRate30d: ciMetric(runs, partial("runs")),
-    workflows: ok(sum(scans.map(({ scan }) => scan.workflows.length)), repoSource),
+    workflows: ok(sum(counted.map(({ scan }) => scan.workflows.length)), repoSource),
     contributions: contrib.error
       ? unavailable(contrib.error, "GitHub GraphQL contributionsCollection")
       : ok(contrib.totals.calendar, "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)", { ...contrib.totals, activeDays: contrib.activeDays, streak: contrib.streak }),
     apiCallsLangsmith: langsmith,
     apiCallsPosthog: posthog,
-    codebaseMb: ok(Math.round((sum(scans.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files`, {
-      repoDiskMb: Math.round(sum(own.map((repo) => repo.size)) / 102.4) / 10,
+    codebaseMb: ok(Math.round((sum(counted.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere`, {
+      repoDiskMb: githubSize.mb,
+      copiesLeftOut: githubSize.copiesLeftOut,
     }),
     appsWeb: ok(liveWeb.length, "repo homepages, GitHub Pages and successful production deployments, answering 2xx/3xx at collection time", { live: liveWeb.map((c) => shown(c).url), notLive: checks.filter((c) => !c.live).map((c) => ({ url: shown(c).url, status: c.status })), partial: partial("deployments") }),
     appsAndroid: playIds.length || scans.some(({ scan }) => scan.apps.androidProject)
-      ? ok(playLive.length, "Play Store links and Android application IDs found in repos, listing answering 200 at collection time", { ids: playLive, checked: playIds, androidProjects: scans.filter(({ scan }) => scan.apps.androidProject).map(({ repo }) => repo.name) })
+      ? ok(playLive.length, "Android application IDs declared by own native projects (Gradle applicationId, Capacitor appId), Play listing answering 200 at collection time; store links in docs or code are not counted", { ids: playLive, checked: playIds, androidProjects: scans.filter(({ scan }) => scan.apps.androidProject).map(({ repo }) => repo.name) })
       : notTracked("no Android project or Play Store link found"),
-    appsIos: appStoreIds.length || bundleIds.length || scans.some(({ scan }) => scan.apps.iosProject)
-      ? ok(appStoreLive.length, "App Store links and iOS bundle IDs found in repos, listed by the iTunes lookup API at collection time", { ids: appStoreLive, checked: [...appStoreIds, ...bundleIds], iosProjects: scans.filter(({ scan }) => scan.apps.iosProject).map(({ repo }) => repo.name) })
+    appsIos: bundleIds.length || scans.some(({ scan }) => scan.apps.iosProject)
+      ? ok(appStoreLive.length, "iOS bundle IDs declared by own native projects, listed by the iTunes lookup API at collection time; store links in docs or code are not counted", { ids: appStoreLive, checked: bundleIds, iosProjects: scans.filter(({ scan }) => scan.apps.iosProject).map(({ repo }) => repo.name) })
       : notTracked("no iOS project or App Store link found"),
     appsGithubReleases: ok(githubReleased.length, "own repositories with at least one published GitHub Release", { repos: githubReleased, releases: sum(scanned.map(({ facts }) => facts.releases)), partial: partial("releases") }),
     pluginsAnthropic: ok(pluginTotals("claudePlugins") + pluginTotals("claudeSkills"), `${repoSource}; .claude-plugin/plugin.json and SKILL.md files`, { plugins: pluginTotals("claudePlugins"), skills: pluginTotals("claudeSkills") }),
     pluginsOpenai: ok(pluginTotals("codexPlugins") + pluginTotals("openaiManifests"), `${repoSource}; .codex-plugin manifests and ai-plugin.json`, { codexPlugins: pluginTotals("codexPlugins"), manifests: pluginTotals("openaiManifests") }),
-    mcpServers: ok(pluginTotals("mcpServers"), `${repoSource}; files that start an MCP server`, { tools: sum(scans.map(({ scan }) => scan.plugins.mcpTools)) }),
+    mcpServers: ok(pluginTotals("mcpServers"), `${repoSource}; files that start an MCP server`, { tools: sum(counted.map(({ scan }) => scan.plugins.mcpTools)) }),
     featuresReleased: prError
       ? unavailable(prError, "GitHub search")
       : ok(features.length, "merged pull requests by the owner titled feat: (Conventional Commits)", { last30Days: recent(features).length, releases: sum(scanned.map(({ facts }) => facts.releases)) }),
     mergedPullRequests: prError ? unavailable(prError, "GitHub search") : ok(prs.length, "GitHub search is:pr is:merged author:owner", { last30Days: recent(prs).length }),
-    walkthroughs: ok(sum(scans.map(({ scan }) => scan.walkthroughs.length)), `${repoSource}; docs named *walkthrough*`, { files: scans.flatMap(({ repo, scan }) => scan.walkthroughs.map((file) => `${repo.name}/${file}`)) }),
+    walkthroughs: ok(sum(counted.map(({ scan }) => scan.walkthroughs.length)), `${repoSource}; docs named *walkthrough*`, { files: counted.flatMap(({ repo, scan }) => scan.walkthroughs.map((file) => `${repo.name}/${file}`)) }),
     agentsGithub: ok(
       { commits: maxPerPeriod(agentCommits.map((c) => ({ at: c.at, key: c.sha }))), pullRequests: maxPerPeriod(agentPrs.map((pr) => ({ at: pr.created_at, key: String(pr.id) }))), distinctAgents: maxPerPeriod(distinctAgentEvents) },
       "commit trailers and PR bodies naming an AI agent (Co-Authored-By, Generated with, agent bot authors); periods in IST",
@@ -595,13 +662,12 @@ export async function collect(options) {
     mlTooling: ok(union("mlTooling"), `${repoSource}; dependencies`),
     observability: ok(union("observability"), `${repoSource}; dependencies and guardrail calls`),
     models: ok(union("models"), `${repoSource}; model IDs named in source and config`),
-    notebooks: ok(sum(scans.map(({ scan }) => scan.notebooks)), repoSource),
-    agentInstructionFiles: ok(sum(scans.map(({ scan }) => scan.agentsInstructions)), `${repoSource}; CLAUDE.md, AGENTS.md, GEMINI.md`),
-    security: ok(
-      { codeql: scans.filter(({ scan }) => scan.codeql).length, dependabot: scans.filter(({ scan }) => scan.dependabot).length, repos: scans.length },
-      `${repoSource}; CodeQL workflow and dependabot.yml present`,
-      { openDependabotAlerts: alertCounts.length ? sum(alertCounts) : null, alertReposReadable: alertCounts.length, partial: partial("alerts") },
-    ),
+    notebooks: ok(sum(counted.map(({ scan }) => scan.notebooks)), repoSource),
+    agentInstructionFiles: ok(sum(counted.map(({ scan }) => scan.agentsInstructions)), `${repoSource}; CLAUDE.md, AGENTS.md, GEMINI.md`),
+    security: (() => {
+      const { openDependabotAlerts, alertReposReadable, ...coverage } = securityScope(scans);
+      return ok(coverage, `${scans.length} own repositories, copies included (settings and alerts belong to each repository); CodeQL workflow and dependabot.yml present`, { openDependabotAlerts, alertReposReadable, partial: partial("alerts") });
+    })(),
     hackathons: ok(new Set([...portfolio, ...topicHackathons]).size, "portfolio.yml hackathons plus repositories with a hackathon topic", { portfolio, topicRepos: topicHackathons }),
     repositories: ok(repos.length, viewer ? "GitHub /user/repos (owner)" : "GitHub /users/:owner/repos (public)", { own: own.length, forks: forks.length, private: repos.filter((repo) => repo.private).length }),
     stars: ok(sum(own.map((repo) => repo.stargazers_count)), "own repositories"),

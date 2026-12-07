@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="680" viewBox="0 0 860 680" role="img" aria-label="AI engineering stats for axxess-triaxis">
-<title>AI engineering stats for axxess-triaxis, generated 2026-12-07 04:45 UTC</title>
+<title>AI engineering stats for axxess-triaxis, generated 2026-12-07 04:53 UTC</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .t{font-size:18px;font-weight:600;fill:#1f2328}
@@ -12,7 +12,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect x="0.5" y="0.5" width="859" height="679" rx="8" fill="#ffffff" stroke="#e4e2dd"/>
 <text x="24" y="34" class="t">AI engineering stats</text>
-<text x="836" y="34" class="s" text-anchor="end">axxess-triaxis · generated 2026-12-07 04:45 UTC · 27 repos scanned</text>
+<text x="836" y="34" class="s" text-anchor="end">axxess-triaxis · generated 2026-12-07 04:53 UTC · 27 repos scanned</text>
 <text x="24" y="64" class="h">APIs and integrations</text>
 <text x="24" y="84" class="l">APIs live-tested</text><text x="414" y="84" class="v" text-anchor="end">2</text>
 <text x="24" y="106" class="l">APIs integrated, not live-tested</text><text x="414" y="106" class="v" text-anchor="end">32</text>
@@ -39,11 +39,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="24" y="592" class="l">streak (current / longest)</text><text x="414" y="592" class="v" text-anchor="end">8 / 31 days</text>
 <text x="24" y="614" class="l">months on GitHub</text><text x="414" y="614" class="v" text-anchor="end">5</text>
 <text x="430" y="64" class="h">Code and quality</text>
-<text x="430" y="84" class="l">lines of code</text><text x="820" y="84" class="v" text-anchor="end">176k code · 255k with docs</text>
-<text x="430" y="106" class="l">codebase size</text><text x="820" y="106" class="v" text-anchor="end">9.5 MB code · 130.3 MB on GitHub</text>
+<text x="430" y="84" class="l">lines of code</text><text x="820" y="84" class="v" text-anchor="end">180k code · 260k with docs</text>
+<text x="430" y="106" class="l">codebase size</text><text x="820" y="106" class="v" text-anchor="end">9.7 MB code · 130.4 MB on GitHub</text>
 <text x="430" y="128" class="l">tests</text><text x="820" y="128" class="v" text-anchor="end">3,781 cases / 632 files</text>
-<text x="430" y="150" class="l">CI pass rate (30d)</text><text x="820" y="150" class="v" text-anchor="end">88.5%</text>
-<text x="430" y="172" class="l">CodeQL / Dependabot repos</text><text x="820" y="172" class="v" text-anchor="end">2 / 1 of 25</text>
+<text x="430" y="150" class="l">CI pass rate (30d)</text><text x="820" y="150" class="v" text-anchor="end">88.7%</text>
+<text x="430" y="172" class="l">CodeQL / Dependabot repos</text><text x="820" y="172" class="v" text-anchor="end">2 / 1 of 26</text>
 <text x="430" y="194" class="l">repositories</text><text x="820" y="194" class="v" text-anchor="end">32 (5 forks)</text>
 <text x="430" y="230" class="h">AI engineering</text>
 <text x="430" y="250" class="l">agent frameworks</text><text x="820" y="250" class="v" text-anchor="end">LangChain, LangGraph, Model Context Protoco…</text>

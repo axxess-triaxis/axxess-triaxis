@@ -537,16 +537,23 @@ export const isCopyScan = (scan) => {
   return total > 0 && (scan.duplicateBytes ?? 0) + (scan.pathOverlapBytes ?? 0) > total / 2;
 };
 
-/** Publishes a kept repository's file hashes and code paths, so later repositories skip or flag its copies. */
-export function rememberScan(scan, { seen, seenPaths }) {
+/**
+ * Publishes a kept repository's file hashes and code paths, so later repositories skip or flag its copies.
+ * `seenPaths` maps each path to the first repository (`key`) that had it.
+ */
+export function rememberScan(scan, { seen, seenPaths, key = "earlier" }) {
   for (const hash of scan?.hashes ?? []) seen?.add(hash);
-  for (const file of scan?.codePaths ?? []) seenPaths?.add(file);
+  for (const file of scan?.codePaths ?? []) if (seenPaths && !seenPaths.has(file)) seenPaths.set(file, key);
 }
+
+// Path overlap only shows a relationship when one earlier repository shares at least this many code files: a
+// snapshot shares hundreds, unrelated projects share a few template paths such as src/index.ts.
+const MIN_SHARED_PATHS = 10;
 
 /**
  * Full scan of one repository tree. Pass the same `seen` set to every repository of a run so a file whose exact
  * contents were already counted (a backup, mirror or copied folder) is not counted again; its size goes to
- * duplicateBytes instead. `seenPaths` (also shared) records code file paths, so pathOverlapBytes measures how much of
+ * duplicateBytes instead. `seenPaths` (also shared) maps code file paths to the repository that had them, so pathOverlapBytes measures how much of
  * this repository's new code sits at paths an earlier repository already had: an older snapshot of a project.
  */
 export function scanRepo(root, { seen, seenPaths } = {}) {
@@ -555,7 +562,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
   const languages = {};
   let bytes = 0;
   let duplicateBytes = 0;
-  let pathOverlapBytes = 0;
+  const overlapBy = new Map(); // earlier repository key -> { files, bytes }
   const codePaths = [];
   const tests = { files: 0, cases: 0, liveFiles: 0 };
   let notebooks = 0;
@@ -603,7 +610,12 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
       duplicateBytes += size;
       continue;
     }
-    if (seenPaths?.has(file)) pathOverlapBytes += size;
+    if (seenPaths?.has(file)) {
+      const owner = overlapBy.get(seenPaths.get(file)) ?? { files: 0, bytes: 0 };
+      owner.files += 1;
+      owner.bytes += size;
+      overlapBy.set(seenPaths.get(file), owner);
+    }
     const lines = ext === ".ipynb" ? notebookLines(text) : countLines(text, prefixes);
     if (ext === ".ipynb") notebooks += 1;
     bytes += size;
@@ -624,7 +636,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     files: files.length,
     bytes,
     duplicateBytes,
-    pathOverlapBytes,
+    pathOverlapBytes: Math.max(0, ...[...overlapBy.values()].filter((o) => o.files >= MIN_SHARED_PATHS).map((o) => o.bytes)),
     languages,
     docs,
     tests,

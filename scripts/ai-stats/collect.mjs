@@ -259,7 +259,7 @@ async function repoApiFacts(repo, since30) {
   await attempt("deployments", async () => {
     const deployments = (await gh(`/repos/${name}/deployments?per_page=50`, { allow: [404, 409] })) ?? [];
     const seen = new Set();
-  const seenPaths = new Set();
+  const seenPaths = new Map();
     for (const deployment of deployments) {
       if (!/prod/i.test(deployment.environment) || seen.has(deployment.environment)) continue;
       seen.add(deployment.environment);
@@ -451,7 +451,7 @@ export async function collect(options) {
   const errors = [];
   // Shared across repositories: identical files (backups, mirrors, copied folders) are counted once.
   const seen = new Set();
-  const seenPaths = new Set();
+  const seenPaths = new Map();
   for (const repo of scanOrder(own)) {
     const dir = join(work, repo.name);
     try {
@@ -466,7 +466,7 @@ export async function collect(options) {
       facts.webUrls = facts.webUrls.map((url) => ({ url, private: repo.private }));
       scanned.push({ repo, scan, commits, facts });
       // Only a repository that was fully processed and kept suppresses later copies.
-      if (scan && !isCopyScan(scan)) rememberScan(scan, { seen, seenPaths });
+      if (scan && !isCopyScan(scan)) rememberScan(scan, { seen, seenPaths, key: repo.full_name });
     } catch (error) {
       errors.push({ repo: repo.full_name, error: redact(error.message).slice(0, 200) });
       log(`skip ${repoLabel(repo)}: ${redact(error.message)}`);

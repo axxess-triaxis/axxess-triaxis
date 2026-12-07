@@ -225,15 +225,15 @@ test("founder 2026-12-06: a file already counted in another repo is not counted 
 
 test("founder 2026-12-06: an older snapshot of a repo is a copy even when every file differs", () => {
   const seen = new Set();
-  const seenPaths = new Set();
+  const seenPaths = new Map();
   const current = tree({ "apps/web/a.ts": "export const a = 2;\n", "src/b.ts": "export const b = 2;\n" });
   const snapshot = tree({ "apps/web/a.ts": "export const a = 1;\n", "src/b.ts": "export const b = 1;\n", "src/new.ts": "x;\n" });
   const separate = tree({ "lib/c.py": "c = 1\n", "src/b.ts": "export const b = 3;\n", "lib/d.py": "d = 1111111111111111111111\n" });
   rememberScan(scanRepo(current, { seen, seenPaths }), { seen, seenPaths });
   const snap = scanRepo(snapshot, { seen, seenPaths });
   const sep = scanRepo(separate, { seen, seenPaths });
-  assert.equal(snap.pathOverlapBytes, 40);
-  assert.equal(isCopyScan(snap), true);
+  assert.equal(snap.pathOverlapBytes, 0, "2 shared paths are below the 10-file minimum (review PR 27)");
+  assert.equal(isCopyScan(snap), false);
   assert.equal(isCopyScan(sep), false, "one shared path does not make a repository a copy");
   assert.equal(isCopyScan({ bytes: 0, duplicateBytes: 0, pathOverlapBytes: 0 }), false);
 });
@@ -253,7 +253,7 @@ test("founder 2026-12-07: identical files inside one repository count normally a
 
 test("review PR 27: scanRepo only reads the shared sets; rememberScan publishes a kept repository", () => {
   const seen = new Set();
-  const seenPaths = new Set();
+  const seenPaths = new Map();
   const first = scanRepo(tree({ "src/a.ts": "const shared = 1;\n" }), { seen, seenPaths });
   assert.equal(seen.size, 0, "a scan alone publishes nothing");
   assert.equal(seenPaths.size, 0);
@@ -266,10 +266,35 @@ test("review PR 27: scanRepo only reads the shared sets; rememberScan publishes 
 
 test("review PR 27: a doc and a source file with the same text do not cancel each other", () => {
   const seen = new Set();
-  const seenPaths = new Set();
+  const seenPaths = new Map();
   const text = "const value = 1;\n";
   rememberScan(scanRepo(tree({ "notes.md": text }), { seen, seenPaths }), { seen, seenPaths });
   const code = scanRepo(tree({ "src/v.ts": text }), { seen, seenPaths });
   assert.equal(code.languages.TypeScript.code, 1);
   assert.equal(code.duplicateBytes, 0);
+});
+
+test("review PR 27: unrelated small projects sharing a template path are not copies", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree({ "src/index.ts": "export const one = 1;\n" }), { seen, seenPaths }), { seen, seenPaths, key: "a" });
+  const other = scanRepo(tree({ "src/index.ts": "export const two = 2;\n" }), { seen, seenPaths });
+  assert.equal(other.pathOverlapBytes, 0, "one shared path is not a relationship");
+  assert.equal(isCopyScan(other), false);
+});
+
+test("review PR 27: a snapshot counts as a copy only by overlap with one earlier repository", () => {
+  const files = (version) => Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`apps/web/f${i}.ts`, `export const v${i} = ${version};\n`]));
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree(files(2)), { seen, seenPaths }), { seen, seenPaths, key: "original" });
+  const snapshot = scanRepo(tree(files(1)), { seen, seenPaths });
+  assert.equal(isCopyScan(snapshot), true);
+  // Six paths from each of two unrelated repositories: no single repository shares 10 files.
+  const seenB = new Set();
+  const pathsB = new Map();
+  const half = (from, version) => Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`apps/web/f${from + i}.ts`, `export const w${from + i} = ${version};\n`]));
+  rememberScan(scanRepo(tree(half(0, 5)), { seen: seenB, seenPaths: pathsB }), { seen: seenB, seenPaths: pathsB, key: "x" });
+  rememberScan(scanRepo(tree(half(6, 6)), { seen: seenB, seenPaths: pathsB }), { seen: seenB, seenPaths: pathsB, key: "y" });
+  assert.equal(isCopyScan(scanRepo(tree(files(7)), { seen: seenB, seenPaths: pathsB })), false);
 });

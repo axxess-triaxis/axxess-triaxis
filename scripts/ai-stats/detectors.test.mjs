@@ -242,12 +242,12 @@ test("founder 2026-12-07: identical files inside one repository count normally a
   const page = "$w.onReady(function () {\n  // page code\n});\n";
   const site = tree({ "src/pages/Home.js": page, "src/pages/About.js": page, "src/pages/Blog.js": page });
   const seen = new Set();
-  const scan = scanRepo(site, { seen, seenPaths: new Set() });
+  const scan = scanRepo(site, { seen, seenPaths: new Map() });
   assert.equal(scan.duplicateBytes, 0);
   assert.equal(scan.languages.JavaScript.files, 3);
   assert.equal(isCopyScan(scan), false);
   rememberScan(scan, { seen });
-  const later = scanRepo(tree({ "x/Home.js": page }), { seen, seenPaths: new Set() });
+  const later = scanRepo(tree({ "x/Home.js": page }), { seen, seenPaths: new Map() });
   assert.equal(later.duplicateBytes, Buffer.byteLength(page), "a later repository still skips it");
 });
 
@@ -297,4 +297,24 @@ test("review PR 27: a snapshot counts as a copy only by overlap with one earlier
   rememberScan(scanRepo(tree(half(0, 5)), { seen: seenB, seenPaths: pathsB }), { seen: seenB, seenPaths: pathsB, key: "x" });
   rememberScan(scanRepo(tree(half(6, 6)), { seen: seenB, seenPaths: pathsB }), { seen: seenB, seenPaths: pathsB, key: "y" });
   assert.equal(isCopyScan(scanRepo(tree(files(7)), { seen: seenB, seenPaths: pathsB })), false);
+});
+
+test("review PR 27: a path shared by two kept repositories credits both", () => {
+  const files = (from, to, version) => Object.fromEntries(Array.from({ length: to - from }, (_, i) => [`src/f${from + i}.ts`, `export const x${from + i} = ${version};\n`]));
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree(files(0, 6, 1)), { seen, seenPaths }), { seen, seenPaths, key: "A" });
+  rememberScan(scanRepo(tree(files(0, 12, 2)), { seen, seenPaths }), { seen, seenPaths, key: "B" });
+  assert.equal(isCopyScan(scanRepo(tree(files(0, 12, 3)), { seen, seenPaths })), true, "12 shared paths with B");
+});
+
+test("review PR 27: identical files count toward the shared-path minimum", () => {
+  const files = (version, same) => Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`src/f${i}.ts`, `export const y${i} = ${i < same ? 0 : version};\n`]));
+  const seen = new Set();
+  const seenPaths = new Map();
+  rememberScan(scanRepo(tree(files(1, 3)), { seen, seenPaths }), { seen, seenPaths, key: "original" });
+  const snapshot = scanRepo(tree(files(2, 3)), { seen, seenPaths });
+  assert.ok(snapshot.duplicateBytes > 0, "three identical files");
+  assert.equal(isCopyScan(snapshot), true);
+  assert.equal(snapshot.pathOverlapBytes, snapshot.bytes, "only changed files weigh in, no double count");
 });

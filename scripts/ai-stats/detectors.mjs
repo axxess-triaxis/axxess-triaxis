@@ -539,11 +539,15 @@ export const isCopyScan = (scan) => {
 
 /**
  * Publishes a kept repository's file hashes and code paths, so later repositories skip or flag its copies.
- * `seenPaths` maps each path to the first repository (`key`) that had it.
+ * `seenPaths` maps each path to every kept repository (`key`) that had it.
  */
 export function rememberScan(scan, { seen, seenPaths, key = "earlier" }) {
   for (const hash of scan?.hashes ?? []) seen?.add(hash);
-  for (const file of scan?.codePaths ?? []) if (seenPaths && !seenPaths.has(file)) seenPaths.set(file, key);
+  if (!seenPaths) return;
+  for (const file of scan?.codePaths ?? []) {
+    if (!seenPaths.has(file)) seenPaths.set(file, new Set());
+    seenPaths.get(file).add(key);
+  }
 }
 
 // Path overlap only shows a relationship when one earlier repository shares at least this many code files: a
@@ -606,15 +610,18 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     if (size > MAX_SCAN_BYTES) continue;
     const text = read(root, file);
     codePaths.push(file);
-    if (!firstSeen(text, "code")) {
+    const fresh = firstSeen(text, "code");
+    // Every shared path counts toward the minimum, identical ones included; only changed files add overlap bytes,
+    // since identical ones already count as duplicateBytes.
+    for (const owner of seenPaths?.get(file) ?? []) {
+      const entry = overlapBy.get(owner) ?? { files: 0, bytes: 0 };
+      entry.files += 1;
+      if (fresh) entry.bytes += size;
+      overlapBy.set(owner, entry);
+    }
+    if (!fresh) {
       duplicateBytes += size;
       continue;
-    }
-    if (seenPaths?.has(file)) {
-      const owner = overlapBy.get(seenPaths.get(file)) ?? { files: 0, bytes: 0 };
-      owner.files += 1;
-      owner.bytes += size;
-      overlapBy.set(seenPaths.get(file), owner);
     }
     const lines = ext === ".ipynb" ? notebookLines(text) : countLines(text, prefixes);
     if (ext === ".ipynb") notebooks += 1;

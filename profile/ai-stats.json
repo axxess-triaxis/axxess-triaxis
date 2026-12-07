@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-07T12:55:22.872Z",
+  "generatedAt": "2026-12-07T17:50:30.196Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -170,42 +170,42 @@
     },
     "loc": {
       "status": "ok",
-      "value": 180623,
+      "value": 184538,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 189674,
-      "docLines": 71115,
-      "withDocs": 260789,
-      "comments": 13356,
+      "withMarkupAndConfig": 193991,
+      "docLines": 71870,
+      "withDocs": 265861,
+      "comments": 13580,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 115084,
-          "share": 60.7
+          "code": 115583,
+          "share": 59.6
         },
         {
           "language": "Python",
-          "code": 43231,
-          "share": 22.8
+          "code": 45610,
+          "share": 23.5
         },
         {
           "language": "JavaScript",
-          "code": 7461,
-          "share": 3.9
+          "code": 8449,
+          "share": 4.4
         },
         {
           "language": "YAML",
-          "code": 6872,
-          "share": 3.6
+          "code": 7274,
+          "share": 3.7
         },
         {
           "language": "SQL",
           "code": 6683,
-          "share": 3.5
+          "share": 3.4
         },
         {
           "language": "Shell",
           "code": 5638,
-          "share": 3
+          "share": 2.9
         },
         {
           "language": "C#",
@@ -221,12 +221,12 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 636,
+      "value": 650,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07"
     },
     "testCases": {
       "status": "ok",
-      "value": 3852,
+      "value": 3980,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -236,31 +236,31 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 88.2,
+      "value": 86.7,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1371,
-        "failure": 184
+        "success": 1427,
+        "failure": 219
       },
       "partial": []
     },
     "workflows": {
       "status": "ok",
-      "value": 54,
+      "value": 68,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07"
     },
     "contributions": {
       "status": "ok",
-      "value": 3996,
+      "value": 4126,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3333,
+      "commits": 3431,
       "pullRequests": 554,
-      "reviews": 40,
+      "reviews": 72,
       "issues": 35,
       "repositories": 32,
       "private": 0,
-      "calendar": 3996,
+      "calendar": 4126,
       "activeDays": 116,
       "streak": {
         "current": 8,
@@ -279,9 +279,9 @@
     },
     "codebaseMb": {
       "status": "ok",
-      "value": 9.7,
+      "value": 10,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere",
-      "repoDiskMb": 130.2,
+      "repoDiskMb": 132,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -410,17 +410,16 @@
       "tools": 7
     },
     "featuresReleased": {
-      "status": "ok",
-      "value": 88,
-      "source": "merged pull requests by the owner titled feat: (Conventional Commits)",
-      "last30Days": 52,
-      "releases": 4
+      "status": "unavailable",
+      "value": null,
+      "source": "GitHub search",
+      "error": "GitHub 403 for /search/issues"
     },
     "mergedPullRequests": {
-      "status": "ok",
-      "value": 500,
-      "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 211
+      "status": "unavailable",
+      "value": null,
+      "source": "GitHub search",
+      "error": "GitHub 403 for /search/issues"
     },
     "walkthroughs": {
       "status": "ok",
@@ -452,22 +451,22 @@
         },
         "pullRequests": {
           "day": {
-            "count": 22,
-            "period": "2026-11-25"
+            "count": 0,
+            "period": null
           },
           "week": {
-            "count": 47,
-            "period": "2026-W47"
+            "count": 0,
+            "period": null
           },
           "month": {
-            "count": 144,
-            "period": "2026-11"
+            "count": 0,
+            "period": null
           }
         },
         "distinctAgents": {
           "day": {
             "count": 2,
-            "period": "2026-08-22"
+            "period": "2026-11-27"
           },
           "week": {
             "count": 2,
@@ -484,8 +483,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1595,
-      "agentPullRequests": 400
+      "agentCommits": 1639,
+      "agentPullRequests": 0
     },
     "agentsLocal": {
       "status": "ok",
@@ -643,7 +642,7 @@
     "security": {
       "status": "ok",
       "value": {
-        "codeql": 2,
+        "codeql": 12,
         "dependabot": 2,
         "repos": 27
       },
@@ -663,10 +662,10 @@
       "topicRepos": [
         "port4lleo",
         "Omnidamus",
-        "RepoWatch",
         "Picketty",
-        "GALL-e-LEO",
-        "CopperNick-Vision"
+        "CopperNick-Vision",
+        "RepoWatch",
+        "GALL-e-LEO"
       ]
     },
     "repositories": {

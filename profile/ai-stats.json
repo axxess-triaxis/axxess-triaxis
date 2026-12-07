@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-07T04:53:21.442Z",
+  "generatedAt": "2026-12-07T07:25:55.842Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -170,17 +170,17 @@
     },
     "loc": {
       "status": "ok",
-      "value": 179598,
+      "value": 180255,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 188649,
-      "docLines": 70899,
-      "withDocs": 259548,
-      "comments": 13206,
+      "withMarkupAndConfig": 189306,
+      "docLines": 71106,
+      "withDocs": 260412,
+      "comments": 13350,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 114811,
-          "share": 60.9
+          "code": 115084,
+          "share": 60.8
         },
         {
           "language": "Python",
@@ -189,8 +189,8 @@
         },
         {
           "language": "JavaScript",
-          "code": 7077,
-          "share": 3.8
+          "code": 7461,
+          "share": 3.9
         },
         {
           "language": "YAML",
@@ -221,12 +221,12 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 632,
+      "value": 635,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07"
     },
     "testCases": {
       "status": "ok",
-      "value": 3781,
+      "value": 3831,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -236,11 +236,11 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 88.7,
+      "value": 88.8,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1267,
+        "success": 1279,
         "failure": 162
       },
       "partial": []
@@ -252,15 +252,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 3974,
+      "value": 3990,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3317,
-      "pullRequests": 549,
+      "commits": 3331,
+      "pullRequests": 550,
       "reviews": 40,
       "issues": 35,
       "repositories": 32,
       "private": 0,
-      "calendar": 3974,
+      "calendar": 3990,
       "activeDays": 116,
       "streak": {
         "current": 8,
@@ -281,7 +281,7 @@
       "status": "ok",
       "value": 9.7,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-07; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere",
-      "repoDiskMb": 130.4,
+      "repoDiskMb": 129.9,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -350,20 +350,13 @@
     },
     "appsAndroid": {
       "status": "ok",
-      "value": 4,
-      "source": "Play Store links and Android application IDs found in repos, listing answering 200 at collection time",
+      "value": 1,
+      "source": "Android application IDs declared by own native projects (Gradle applicationId, Capacitor appId), Play listing answering 200 at collection time; store links in docs or code are not counted",
       "ids": [
-        "com.triaxis.axxess",
-        "trai.gov.in.dnd",
-        "com.google.android.dialer",
-        "co.kitetech.dialer"
+        "com.triaxis.axxess"
       ],
       "checked": [
-        "com.triaxis.axxess",
-        "com.example.app",
-        "trai.gov.in.dnd",
-        "com.google.android.dialer",
-        "co.kitetech.dialer"
+        "com.triaxis.axxess"
       ],
       "androidProjects": [
         "AXXESSTRIAXIS",
@@ -372,16 +365,10 @@
     },
     "appsIos": {
       "status": "ok",
-      "value": 2,
-      "source": "App Store links and iOS bundle IDs found in repos, listed by the iTunes lookup API at collection time",
-      "ids": [
-        "434613896",
-        "1447098963"
-      ],
+      "value": 0,
+      "source": "iOS bundle IDs declared by own native projects, listed by the iTunes lookup API at collection time; store links in docs or code are not counted",
+      "ids": [],
       "checked": [
-        "434613896",
-        "1513864623",
-        "1447098963",
         "com.triaxis.axxess"
       ],
       "iosProjects": [
@@ -431,9 +418,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 497,
+      "value": 498,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 208
+      "last30Days": 209
     },
     "walkthroughs": {
       "status": "ok",
@@ -497,8 +484,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1584,
-      "agentPullRequests": 399
+      "agentCommits": 1593,
+      "agentPullRequests": 400
     },
     "agentsLocal": {
       "status": "ok",

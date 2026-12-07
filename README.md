@@ -266,27 +266,46 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-05 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-07 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
-| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-05 | [Linksmarty v1: lead import, exclusion list, ICP score, approval queue](https://github.com/axxess-triaxis/Linksmarty/pull/1) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-11-27 | [feat(rag): Apache OpenNLP 3.0 enrichment for RAG ingestion (flag off)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/591) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-11-26 | [fix(lead-sourcing): give gpt-oss room to reason before it answers (run ad073faf)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/596) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-11-26 | [MCP: idempotent tools/call, get\_pending\_tool\_call, 202 for notifications](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/579) |
+| [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/port4lleo/pull/21) |
+| [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-07 | [Weekly README refresh](https://github.com/axxess-triaxis/port4lleo/pull/20) |
+| [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-06 | [feat(render): staging Blueprint, cron workflow (off), env var names (Suite R11)](https://github.com/axxess-triaxis/port4lleo/pull/22) |
+| [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/STILL/pull/15) |
+| [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-06 | [feat(render): refuse Render staging AXXESS hosts in the production stack (Suite R10)](https://github.com/axxess-triaxis/STILL/pull/18) |
+| [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-06 | [Publish the STILL contract as the still-client package (AXXESS Suite step 6)](https://github.com/axxess-triaxis/STILL/pull/17) |
+| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/Omnidamus/pull/18) |
+| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-07 | [feat: read the customer's AXXESS lead history before replying (automation Phase 3)](https://github.com/axxess-triaxis/Omnidamus/pull/6) |
+| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-11-25 | [fix: one receipt per set of details, and no customer data in error logs](https://github.com/axxess-triaxis/Omnidamus/pull/15) |
+| [geoint-x](https://github.com/axxess-triaxis/geoint-x) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/geoint-x/pull/2) |
+| [geoint-x](https://github.com/axxess-triaxis/geoint-x) | 2026-12-06 | [feat(render): one Docker web service Blueprint (Suite R13)](https://github.com/axxess-triaxis/geoint-x/pull/3) |
+| [Picketty](https://github.com/axxess-triaxis/Picketty) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/Picketty/pull/2) |
+| [CopperNick-Vision](https://github.com/axxess-triaxis/CopperNick-Vision) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/CopperNick-Vision/pull/2) |
+| [RepoWatch](https://github.com/axxess-triaxis/RepoWatch) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/RepoWatch/pull/4) |
 | [RepoWatch](https://github.com/axxess-triaxis/RepoWatch) | 2026-12-05 | [feat: --fail-on CI gate, pytest counts as a test run, and CI](https://github.com/axxess-triaxis/RepoWatch/pull/5) |
-| [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/callismatic/pull/22) |
-| [STILL](https://github.com/axxess-triaxis/STILL) | 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/STILL/pull/14) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-03 | [Add opt-in Weights &amp; Biases tracking](https://github.com/axxess-triaxis/asura/pull/10) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-02 | [Add Render Blueprint for the docs site](https://github.com/axxess-triaxis/asura/pull/9) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-11-28 | [Add test CI and CodeQL analysis](https://github.com/axxess-triaxis/asura/pull/7) |
+| [GALL-e-LEO](https://github.com/axxess-triaxis/GALL-e-LEO) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/GALL-e-LEO/pull/2) |
+| [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-07 | [Stage and secrets from the suite kit; staging never publishes to the prod bus (step 16)](https://github.com/axxess-triaxis/callismatic/pull/29) |
+| [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-07 | [Add Codespaces dev container](https://github.com/axxess-triaxis/callismatic/pull/26) |
+| [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/callismatic/pull/24) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-07 | [feat(auth): time each sign-in phase (Server-Timing and one log line)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/545) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-07 | [feat(readme): refresh the README every 2 days through a checked pull request](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/581) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-07 | [feat(ops-agent): durable LangGraph worker for overdue-work review (B2)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/631) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-07 | [Record Clean Data Paradox sweep results](https://github.com/axxess-triaxis/asura/pull/8) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-07 | [Add opt-in LangSmith traces, evaluation experiments and automations](https://github.com/axxess-triaxis/asura/pull/12) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-07 | [Clone the repo in the GPU notebook and add optional W&amp;B setup](https://github.com/axxess-triaxis/asura/pull/13) |
+| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-07 | [feat(ci): reusable repowatch.yml and a weekly suite audit (step 12)](https://github.com/axxess-triaxis/axxess-suite/pull/8) |
+| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-07 | [feat(ci): reusable next-ci.yml for the pnpm + Next.js apps (step 11)](https://github.com/axxess-triaxis/axxess-suite/pull/7) |
+| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-06 | [Land steps 9 and 10 (#3, #4) onto main](https://github.com/axxess-triaxis/axxess-suite/pull/6) |
+| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-05 | [Linksmarty v1: lead import, exclusion list, ICP score, approval queue](https://github.com/axxess-triaxis/Linksmarty/pull/1) |
+| [axxess-workflows](https://github.com/axxess-triaxis/axxess-workflows) | 2026-12-07 | [feat: the suite's reusable workflows, public (step 13 prerequisite)](https://github.com/axxess-triaxis/axxess-workflows/pull/1) |
+| [repowatch-app](https://github.com/axxess-triaxis/repowatch-app) | 2026-12-06 | [feat(site): wrangler.toml for Cloudflare Workers static assets](https://github.com/axxess-triaxis/repowatch-app/pull/4) |
+| [repowatch-app](https://github.com/axxess-triaxis/repowatch-app) | 2026-12-06 | [feat(render): static-site Blueprint for the listing pages (Suite R12)](https://github.com/axxess-triaxis/repowatch-app/pull/3) |
 | [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-03 | [feat: persist and serve incident assignments](https://github.com/axxess-triaxis/pulsemesh/pull/6) |
 | [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-02 | [feat: define assignment and field-report domain model contracts](https://github.com/axxess-triaxis/pulsemesh/pull/5) |
 | [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-01 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/pulsemesh/pull/3) |
 | [Roadslug](https://github.com/axxess-triaxis/Roadslug) | 2026-12-01 | [Roadslug v1: evidence-based skills gap analysis CLI](https://github.com/axxess-triaxis/Roadslug/pull/1) |
-| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-11-25 | [fix: one receipt per set of details, and no customer data in error logs](https://github.com/axxess-triaxis/Omnidamus/pull/15) |
-| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-11-25 | [fix: live defects and customer identifiers in logs](https://github.com/axxess-triaxis/Omnidamus/pull/12) |
-| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/Omnidamus/pull/11) |
 <!-- readme-activity:end -->
 
 ## GitHub activity

@@ -24,7 +24,7 @@ export function isShown(title, exclude) {
   const text = title.trim();
   if (!text || /^merge (pull request|branch|remote-tracking)/i.test(text)) return false;
   if (/^(docs?|chore|ci|test|tests|style|build|copy|deps|gtm)\b[^:]*:/i.test(text)) return false;
-  if (/^update (metrics\.svg|readme stats card|readme activity)/i.test(text)) return false;
+  if (/^update (metrics\.svg|readme stats card|readme activity|git ranker row)/i.test(text)) return false;
   return !(exclude && exclude.test(text));
 }
 

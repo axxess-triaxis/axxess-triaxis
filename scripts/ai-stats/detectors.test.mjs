@@ -329,3 +329,11 @@ test("review PR 27: files are fingerprinted by bytes, not decoded text", () => {
   rememberScan(scanRepo(a, { seen, seenPaths }), { seen, seenPaths, key: "a" });
   assert.equal(scanRepo(b, { seen, seenPaths }).duplicateBytes, 0, "different bytes, same decoded text");
 });
+
+test("follow-up PR 27: scans count identical files from earlier repositories", () => {
+  const seen = new Set();
+  const seenPaths = new Map();
+  const files = { "a.ts": "const a = 1;\n", "b.ts": "const b = 2;\n" };
+  rememberScan(scanRepo(tree(files), { seen, seenPaths }), { seen, seenPaths, key: "x" });
+  assert.equal(scanRepo(tree(files), { seen, seenPaths }).duplicateFiles, 2);
+});

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, copySummary, git, githubSizeMb, securityScope, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+import { checkToken, copySummary, walkthroughEntries, git, githubSizeMb, securityScope, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -213,7 +213,7 @@ test("review round 4: CI metric with failed run calls is unavailable or partial,
 test("founder 2026-12-06: GitHub size leaves out repositories that are mostly copies", () => {
   const entries = [
     { repo: { size: 2048 }, scan: { bytes: 900, duplicateBytes: 100 } },
-    { repo: { size: 4096 }, scan: { bytes: 100, duplicateBytes: 900 } },
+    { repo: { size: 4096 }, scan: { bytes: 100, duplicateBytes: 900, duplicateFiles: 30 } },
     { repo: { size: 1024 }, scan: { bytes: 0, duplicateBytes: 0 } },
   ];
   assert.deepEqual(githubSizeMb(entries), { mb: 3, copiesLeftOut: 1 });
@@ -241,7 +241,7 @@ test("review PR 27: a repository that failed to clone keeps its GitHub size", ()
   const own = [{ full_name: "o/a", size: 1024 }, { full_name: "o/b", size: 2048 }, { full_name: "o/copy", size: 4096 }];
   const scanned = [
     { repo: own[0], scan: { bytes: 10, duplicateBytes: 0, pathOverlapBytes: 0 } },
-    { repo: own[2], scan: { bytes: 10, duplicateBytes: 90, pathOverlapBytes: 0 } },
+    { repo: own[2], scan: { bytes: 10, duplicateBytes: 90, duplicateFiles: 12, pathOverlapBytes: 0 } },
   ];
   assert.deepEqual(githubSizeMb(sizeEntries(own, scanned)), { mb: 3, copiesLeftOut: 1 });
 });
@@ -259,4 +259,28 @@ test("review PR 27: security coverage and alerts share one scope, copies include
     { scan: { codeql: false, dependabot: true }, facts: { openAlerts: 2 } },
   ];
   assert.deepEqual(securityScope(scans), { codeql: 1, dependabot: 2, repos: 2, openDependabotAlerts: 5, alertReposReadable: 2 });
+});
+
+test("follow-up PR 27: walkthroughs are decided by public inputs, never by copy classification", () => {
+  const entry = (name, isPrivate, files) => ({ repo: { name, private: isPrivate }, scan: { walkthroughs: files, bytes: 1, duplicateBytes: 99 } });
+  const scans = [
+    entry("secret", true, ["docs/WALKTHROUGH.md", "docs/only-private-walkthrough.md"]),
+    entry("public-site", false, ["docs/WALKTHROUGH.md"]),
+    entry("public-copy", false, ["docs/WALKTHROUGH.md"]),
+  ];
+  const result = walkthroughEntries(scans);
+  assert.deepEqual(result.files, ["public-site/docs/WALKTHROUGH.md", "public-copy/docs/WALKTHROUGH.md"]);
+  assert.equal(result.privateCount, 1, "a private walkthrough at a path no public repository has is counted");
+  assert.equal(result.count, 3);
+  assert.ok(!JSON.stringify(result).includes("only-private"), "private document paths are never published");
+});
+
+test("follow-up PR 27: GitHub size is left out only with identical-file evidence", () => {
+  const own = [{ full_name: "o/a", size: 1024 }, { full_name: "o/template", size: 2048 }, { full_name: "o/backup", size: 4096 }];
+  const scanned = [
+    { repo: own[0], scan: { bytes: 100, duplicateBytes: 0, duplicateFiles: 0, pathOverlapBytes: 0 } },
+    { repo: own[1], scan: { bytes: 100, duplicateBytes: 0, duplicateFiles: 0, pathOverlapBytes: 90 } },
+    { repo: own[2], scan: { bytes: 100, duplicateBytes: 300, duplicateFiles: 40, pathOverlapBytes: 90 } },
+  ];
+  assert.deepEqual(githubSizeMb(sizeEntries(own, scanned)), { mb: 3, copiesLeftOut: 1 }, "path overlap alone keeps the size");
 });

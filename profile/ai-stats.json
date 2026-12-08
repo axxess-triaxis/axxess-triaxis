@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-08T08:30:38.413Z",
+  "generatedAt": "2026-12-08T13:41:03.161Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -170,36 +170,36 @@
     },
     "loc": {
       "status": "ok",
-      "value": 189856,
+      "value": 191802,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 199484,
-      "docLines": 72994,
-      "withDocs": 272478,
-      "comments": 13730,
+      "withMarkupAndConfig": 201437,
+      "docLines": 73184,
+      "withDocs": 274621,
+      "comments": 13914,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 116097,
-          "share": 58.2
+          "code": 117434,
+          "share": 58.3
         },
         {
           "language": "Python",
-          "code": 50028,
-          "share": 25.1
+          "code": 50358,
+          "share": 25
         },
         {
           "language": "JavaScript",
-          "code": 8835,
+          "code": 8877,
           "share": 4.4
         },
         {
           "language": "YAML",
-          "code": 7449,
+          "code": 7456,
           "share": 3.7
         },
         {
           "language": "SQL",
-          "code": 6683,
+          "code": 6920,
           "share": 3.4
         },
         {
@@ -221,12 +221,12 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 668,
+      "value": 674,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08"
     },
     "testCases": {
       "status": "ok",
-      "value": 4082,
+      "value": 4153,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -236,12 +236,12 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 84.4,
+      "value": 82.1,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1565,
-        "failure": 289
+        "success": 1537,
+        "failure": 336
       },
       "partial": []
     },
@@ -252,15 +252,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4257,
+      "value": 4275,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3518,
-      "pullRequests": 597,
+      "commits": 3529,
+      "pullRequests": 603,
       "reviews": 72,
       "issues": 36,
-      "repositories": 32,
+      "repositories": 33,
       "private": 0,
-      "calendar": 4257,
+      "calendar": 4275,
       "activeDays": 117,
       "streak": {
         "current": 9,
@@ -279,9 +279,9 @@
     },
     "codebaseMb": {
       "status": "ok",
-      "value": 10.3,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere",
-      "repoDiskMb": 129.2,
+      "value": 10.4,
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
+      "repoDiskMb": 129.7,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -411,27 +411,28 @@
     },
     "featuresReleased": {
       "status": "ok",
-      "value": 99,
+      "value": 101,
       "source": "merged pull requests by the owner titled feat: (Conventional Commits)",
-      "last30Days": 63,
+      "last30Days": 65,
       "releases": 4
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 588,
+      "value": 593,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 299
+      "last30Days": 304
     },
     "walkthroughs": {
       "status": "ok",
       "value": 4,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; docs named *walkthrough*",
+      "source": "27 own repositories (forks and archived left out, copies of other repositories included), default branch, cloned 2026-12-08; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)",
       "files": [
         "AXXESSTRIAXIS/docs/PRODUCT_WALKTHROUGH.md",
         "AXXESSTRIAXIS/docs/qa-artifacts/QA3_READINESS_2026_07_24/QA3_MANUAL_WALKTHROUGH_SCRIPT.md",
         "AXXESSTRIAXIS/docs/readiness/ANDROID_BETA_0_9_V3_WALKTHROUGH_TRIAGE_2026_08_24.md",
         "AXXESSTRIAXIS/docs/readiness/TENANT_PARTITIONING_LIVE_TWO_TENANT_WALKTHROUGH_2026_07_28.md"
-      ]
+      ],
+      "privateCount": 0
     },
     "agentsGithub": {
       "status": "ok",
@@ -456,11 +457,11 @@
             "period": "2026-11-25"
           },
           "week": {
-            "count": 55,
+            "count": 56,
             "period": "2026-W47"
           },
           "month": {
-            "count": 160,
+            "count": 162,
             "period": "2026-11"
           }
         },
@@ -484,8 +485,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1719,
-      "agentPullRequests": 428
+      "agentCommits": 1740,
+      "agentPullRequests": 431
     },
     "agentsLocal": {
       "status": "ok",
@@ -650,7 +651,7 @@
         "repos": 27
       },
       "source": "27 own repositories, copies included (settings and alerts belong to each repository); CodeQL workflow and dependabot.yml present",
-      "openDependabotAlerts": 32,
+      "openDependabotAlerts": 31,
       "alertReposReadable": 2,
       "partial": []
     },
@@ -673,10 +674,10 @@
     },
     "repositories": {
       "status": "ok",
-      "value": 32,
+      "value": 33,
       "source": "GitHub /user/repos (owner)",
       "own": 27,
-      "forks": 5,
+      "forks": 6,
       "private": 7
     },
     "stars": {

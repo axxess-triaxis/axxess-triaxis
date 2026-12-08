@@ -18,6 +18,7 @@ import {
   monthsBetween,
   portfolioHackathons,
   isCopyScan,
+  MIN_SHARED_PATHS,
   rememberScan,
   scanRepo,
   streaks,
@@ -186,9 +187,27 @@ export const scanOrder = (repos) => [...repos].sort((a, b) => (a.created_at ?? "
  * counted in another repository (backups, mirrors), since GitHub's figure cannot be de-duplicated file by file.
  */
 export function githubSizeMb(entries) {
-  const isCopy = ({ scan }) => isCopyScan(scan);
+  // Path overlap alone (same layout, different content: a template) is not enough here: a repository's whole
+  // GitHub size is dropped only when it also holds at least MIN_SHARED_PATHS byte-identical files.
+  const isCopy = ({ scan }) => isCopyScan(scan) && (scan?.duplicateFiles ?? 0) >= MIN_SHARED_PATHS;
   const kept = entries.filter((entry) => !isCopy(entry));
   return { mb: Math.round(sum(kept.map(({ repo }) => repo.size)) / 102.4) / 10, copiesLeftOut: entries.length - kept.length };
+}
+
+/**
+ * Walkthrough docs across all scanned repositories, decided without copy classification (which private scans can
+ * influence), so a public repository's entries depend only on its own files. Public docs are listed by path; a
+ * private doc is only counted (its path could name a client or project), and only when no public repository has a
+ * doc at the same path.
+ */
+export function walkthroughEntries(scans) {
+  const publicScans = scans.filter(({ repo }) => !repo.private);
+  const publicPaths = new Set(publicScans.flatMap(({ scan }) => scan?.walkthroughs ?? []));
+  const files = publicScans.flatMap(({ repo, scan }) => (scan?.walkthroughs ?? []).map((file) => `${repo.name}/${file}`));
+  const privateCount = sum(
+    scans.filter(({ repo }) => repo.private).map(({ scan }) => (scan?.walkthroughs ?? []).filter((file) => !publicPaths.has(file)).length),
+  );
+  return { count: files.length + privateCount, files, privateCount };
 }
 
 /**
@@ -637,7 +656,7 @@ export async function collect(options) {
       : ok(contrib.totals.calendar, "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)", { ...contrib.totals, activeDays: contrib.activeDays, streak: contrib.streak }),
     apiCallsLangsmith: langsmith,
     apiCallsPosthog: posthog,
-    codebaseMb: ok(Math.round((sum(counted.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere`, {
+    codebaseMb: ok(Math.round((sum(counted.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least ${MIN_SHARED_PATHS} files byte-identical to an earlier repository (path overlap alone keeps its size)`, {
       repoDiskMb: githubSize.mb,
       copiesLeftOut: githubSize.copiesLeftOut,
     }),
@@ -656,7 +675,7 @@ export async function collect(options) {
       ? unavailable(prError, "GitHub search")
       : ok(features.length, "merged pull requests by the owner titled feat: (Conventional Commits)", { last30Days: recent(features).length, releases: sum(scanned.map(({ facts }) => facts.releases)) }),
     mergedPullRequests: prError ? unavailable(prError, "GitHub search") : ok(prs.length, "GitHub search is:pr is:merged author:owner", { last30Days: recent(prs).length }),
-    walkthroughs: ok(sum(counted.map(({ scan }) => scan.walkthroughs.length)), `${repoSource}; docs named *walkthrough*`, { files: counted.flatMap(({ repo, scan }) => scan.walkthroughs.map((file) => `${repo.name}/${file}`)) }),
+    walkthroughs: (({ count, files, privateCount }) => ok(count, `${scans.length} own repositories (forks and archived left out, copies of other repositories included), default branch, cloned ${now.toISOString().slice(0, 10)}; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)`, { files, privateCount }))(walkthroughEntries(scans)),
     agentsGithub: ok(
       { commits: maxPerPeriod(agentCommits.map((c) => ({ at: c.at, key: c.sha }))), pullRequests: maxPerPeriod(agentPrs.map((pr) => ({ at: pr.created_at, key: String(pr.id) }))), distinctAgents: maxPerPeriod(distinctAgentEvents) },
       "commit trailers and PR bodies naming an AI agent (Co-Authored-By, Generated with, agent bot authors); periods in IST",

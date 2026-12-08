@@ -187,19 +187,18 @@ export function githubSizeMb(entries) {
 
 /**
  * Walkthrough docs across all scanned repositories, decided without copy classification (which private scans can
- * influence), so a public repository's entries depend only on its own files. Every public entry is listed; a
- * private entry is listed only when no public repository has a doc at the same path.
+ * influence), so a public repository's entries depend only on its own files. Public docs are listed by path; a
+ * private doc is only counted (its path could name a client or project), and only when no public repository has a
+ * doc at the same path.
  */
 export function walkthroughEntries(scans) {
   const publicScans = scans.filter(({ repo }) => !repo.private);
   const publicPaths = new Set(publicScans.flatMap(({ scan }) => scan?.walkthroughs ?? []));
-  const files = [
-    ...publicScans.flatMap(({ repo, scan }) => (scan?.walkthroughs ?? []).map((file) => `${repo.name}/${file}`)),
-    ...scans
-      .filter(({ repo }) => repo.private)
-      .flatMap(({ repo, scan }) => (scan?.walkthroughs ?? []).filter((file) => !publicPaths.has(file)).map((file) => `${repo.name}/${file}`)),
-  ];
-  return { count: files.length, files };
+  const files = publicScans.flatMap(({ repo, scan }) => (scan?.walkthroughs ?? []).map((file) => `${repo.name}/${file}`));
+  const privateCount = sum(
+    scans.filter(({ repo }) => repo.private).map(({ scan }) => (scan?.walkthroughs ?? []).filter((file) => !publicPaths.has(file)).length),
+  );
+  return { count: files.length + privateCount, files, privateCount };
 }
 
 /**
@@ -667,7 +666,7 @@ export async function collect(options) {
       ? unavailable(prError, "GitHub search")
       : ok(features.length, "merged pull requests by the owner titled feat: (Conventional Commits)", { last30Days: recent(features).length, releases: sum(scanned.map(({ facts }) => facts.releases)) }),
     mergedPullRequests: prError ? unavailable(prError, "GitHub search") : ok(prs.length, "GitHub search is:pr is:merged author:owner", { last30Days: recent(prs).length }),
-    walkthroughs: (({ count, files }) => ok(count, `${repoSource}; docs named *walkthrough*, public repositories first, private ones only for paths no public repository has`, { files }))(walkthroughEntries(scans)),
+    walkthroughs: (({ count, files, privateCount }) => ok(count, `${repoSource}; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)`, { files, privateCount }))(walkthroughEntries(scans)),
     agentsGithub: ok(
       { commits: maxPerPeriod(agentCommits.map((c) => ({ at: c.at, key: c.sha }))), pullRequests: maxPerPeriod(agentPrs.map((pr) => ({ at: pr.created_at, key: String(pr.id) }))), distinctAgents: maxPerPeriod(distinctAgentEvents) },
       "commit trailers and PR bodies naming an AI agent (Co-Authored-By, Generated with, agent bot authors); periods in IST",

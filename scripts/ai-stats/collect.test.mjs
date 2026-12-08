@@ -231,8 +231,10 @@ test("follow-up PR 27: walkthroughs are decided by public inputs, never by copy 
     entry("public-copy", false, ["docs/WALKTHROUGH.md"]),
   ];
   const result = walkthroughEntries(scans);
-  assert.deepEqual(result.files, ["public-site/docs/WALKTHROUGH.md", "public-copy/docs/WALKTHROUGH.md", "secret/docs/only-private-walkthrough.md"]);
+  assert.deepEqual(result.files, ["public-site/docs/WALKTHROUGH.md", "public-copy/docs/WALKTHROUGH.md"]);
+  assert.equal(result.privateCount, 1, "a private walkthrough at a path no public repository has is counted");
   assert.equal(result.count, 3);
+  assert.ok(!JSON.stringify(result).includes("only-private"), "private document paths are never published");
 });
 
 test("follow-up PR 27: GitHub size is left out only with identical-file evidence", () => {

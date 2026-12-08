@@ -552,7 +552,7 @@ export function rememberScan(scan, { seen, seenPaths, key = "earlier" }) {
 
 // Path overlap only shows a relationship when one earlier repository shares at least this many code files: a
 // snapshot shares hundreds, unrelated projects share a few template paths such as src/index.ts.
-const MIN_SHARED_PATHS = 10;
+export const MIN_SHARED_PATHS = 10;
 
 /**
  * Full scan of one repository tree. Pass the same `seen` set to every repository of a run so a file whose exact
@@ -566,6 +566,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
   const languages = {};
   let bytes = 0;
   let duplicateBytes = 0;
+  let duplicateFiles = 0; // files byte-identical to one in an earlier repository
   const overlapBy = new Map(); // earlier repository key -> { files, bytes }
   const codePaths = [];
   const tests = { files: 0, cases: 0, liveFiles: 0 };
@@ -628,6 +629,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     }
     if (!fresh) {
       duplicateBytes += size;
+      duplicateFiles += 1;
       continue;
     }
     const lines = ext === ".ipynb" ? notebookLines(text) : countLines(text, prefixes);
@@ -650,6 +652,7 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     files: files.length,
     bytes,
     duplicateBytes,
+    duplicateFiles,
     pathOverlapBytes: Math.max(0, ...[...overlapBy.values()].filter((o) => o.files >= MIN_SHARED_PATHS).map((o) => o.bytes)),
     languages,
     docs,

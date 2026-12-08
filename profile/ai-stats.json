@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-08T13:26:41.416Z",
+  "generatedAt": "2026-12-08T13:30:53.040Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -32,7 +32,12 @@
     "(private repository)",
     "axxess-workflows"
   ],
-  "errors": [],
+  "errors": [
+    {
+      "repo": "axxess-triaxis/(private repository)",
+      "error": "API calls failed: releases"
+    }
+  ],
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
@@ -170,12 +175,12 @@
     },
     "loc": {
       "status": "ok",
-      "value": 191760,
+      "value": 191802,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 201395,
+      "withMarkupAndConfig": 201437,
       "docLines": 73184,
-      "withDocs": 274579,
-      "comments": 13912,
+      "withDocs": 274621,
+      "comments": 13914,
       "topLanguages": [
         {
           "language": "TypeScript",
@@ -189,7 +194,7 @@
         },
         {
           "language": "JavaScript",
-          "code": 8835,
+          "code": 8877,
           "share": 4.4
         },
         {
@@ -226,7 +231,7 @@
     },
     "testCases": {
       "status": "ok",
-      "value": 4151,
+      "value": 4153,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -240,8 +245,8 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1530,
-        "failure": 333
+        "success": 1534,
+        "failure": 335
       },
       "partial": []
     },
@@ -252,15 +257,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4273,
+      "value": 4275,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3528,
-      "pullRequests": 602,
+      "commits": 3529,
+      "pullRequests": 603,
       "reviews": 72,
       "issues": 36,
       "repositories": 33,
       "private": 0,
-      "calendar": 4273,
+      "calendar": 4275,
       "activeDays": 117,
       "streak": {
         "current": 9,
@@ -387,7 +392,9 @@
         "axxess-suite"
       ],
       "releases": 4,
-      "partial": []
+      "partial": [
+        "(private repository)"
+      ]
     },
     "pluginsAnthropic": {
       "status": "ok",
@@ -418,20 +425,21 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 592,
+      "value": 593,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 303
+      "last30Days": 304
     },
     "walkthroughs": {
       "status": "ok",
       "value": 4,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; docs named *walkthrough*, public repositories first, private ones only for paths no public repository has",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)",
       "files": [
         "AXXESSTRIAXIS/docs/PRODUCT_WALKTHROUGH.md",
         "AXXESSTRIAXIS/docs/qa-artifacts/QA3_READINESS_2026_07_24/QA3_MANUAL_WALKTHROUGH_SCRIPT.md",
         "AXXESSTRIAXIS/docs/readiness/ANDROID_BETA_0_9_V3_WALKTHROUGH_TRIAGE_2026_08_24.md",
         "AXXESSTRIAXIS/docs/readiness/TENANT_PARTITIONING_LIVE_TWO_TENANT_WALKTHROUGH_2026_07_28.md"
-      ]
+      ],
+      "privateCount": 0
     },
     "agentsGithub": {
       "status": "ok",
@@ -484,8 +492,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1739,
-      "agentPullRequests": 430
+      "agentCommits": 1740,
+      "agentPullRequests": 431
     },
     "agentsLocal": {
       "status": "ok",

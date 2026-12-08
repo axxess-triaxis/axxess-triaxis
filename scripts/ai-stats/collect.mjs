@@ -59,8 +59,9 @@ export async function gh(path, { allow = [], raw = false } = {}) {
     const statusMayLimit = response.status === 403 || response.status === 429;
     const headerLimited = statusMayLimit &&
       Boolean(response.headers.get("retry-after") || response.headers.get("x-ratelimit-remaining") === "0");
+    // Without those headers: a 429 is always a rate limit; a 403 is one only when its body says so.
     const bodyLimited = statusMayLimit && !headerLimited &&
-      /rate limit/i.test(await response.clone().text().catch(() => ""));
+      (response.status === 429 || /rate limit/i.test(await response.clone().text().catch(() => "")));
     const limited = headerLimited || bodyLimited;
     if (!limited && allow.includes(response.status)) return null;
     // Secondary rate limits and transient 5xx: wait and try again, at most three times.

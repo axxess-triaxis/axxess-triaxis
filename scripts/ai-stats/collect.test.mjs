@@ -145,6 +145,44 @@ test("review round 4: a rate-limited 403 is retried, not treated as 'not readabl
   assert.equal(calls, 2);
 });
 
+test("a secondary rate limit 403 with only a body message is retried, not thrown (run 47883522482)", async () => {
+  const { retryTiming } = await import("./collect.mjs");
+  const previousWait = retryTiming.secondaryWaitMs;
+  retryTiming.secondaryWaitMs = 10;
+  let calls = 0;
+  try {
+    const result = await withFetch(
+      async () => {
+        calls += 1;
+        return calls === 1
+          ? new Response(JSON.stringify({ message: "You have exceeded a secondary rate limit." }), {
+              status: 403,
+              headers: { "x-ratelimit-remaining": "25" },
+            })
+          : new Response('{"items":[]}', { status: 200 });
+      },
+      () => gh("/search/issues?q=x"),
+    );
+    assert.deepEqual(result, { items: [] });
+    assert.equal(calls, 2);
+  } finally {
+    retryTiming.secondaryWaitMs = previousWait;
+  }
+});
+
+test("a plain 403 without a rate limit message is still 'not readable'", async () => {
+  let calls = 0;
+  const result = await withFetch(
+    async () => {
+      calls += 1;
+      return new Response(JSON.stringify({ message: "Resource not accessible by integration" }), { status: 403 });
+    },
+    () => gh("/repos/o/r/releases", { allow: [403, 404] }),
+  );
+  assert.equal(result, null);
+  assert.equal(calls, 1);
+});
+
 test("review round 4: paging that hits the cap with more pages left fails instead of truncating", async () => {
   const page = () => new Response("[1]", { status: 200, headers: { link: '<https://api.github.com/x?page=9>; rel="next"' } });
   await assert.rejects(() => withFetch(async () => page(), () => linkPages("/x", 2)), /page cap/);

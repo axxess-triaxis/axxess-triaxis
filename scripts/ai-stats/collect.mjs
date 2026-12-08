@@ -47,19 +47,28 @@ const trimSlashes = (url) => {
 // ---- GitHub ----
 const token = () => process.env.GITHUB_TOKEN || "";
 
+// A secondary rate limit can come as a 403 with neither retry-after nor x-ratelimit-remaining: 0, only a message in
+// the body (likely what failed /search/issues in run 47883522482). GitHub's advice then is to wait at least a minute.
+export const retryTiming = { secondaryWaitMs: 60_000 };
+
 export async function gh(path, { allow = [], raw = false } = {}) {
   const headers = { accept: "application/vnd.github+json", "user-agent": "ai-stats", "x-github-api-version": "2022-11-28" };
   if (token()) headers.authorization = `Bearer ${token()}`;
   for (let attempt = 1; ; attempt += 1) {
     const response = await fetch(path.startsWith("http") ? path : `https://api.github.com${path}`, { headers, signal: AbortSignal.timeout(60_000) });
     // Rate limits come first: a rate-limited 403 is a wait, never "not readable".
-    const limited = (response.status === 403 || response.status === 429) &&
-      (response.headers.get("retry-after") || response.headers.get("x-ratelimit-remaining") === "0");
+    const statusMayLimit = response.status === 403 || response.status === 429;
+    const headerLimited = statusMayLimit &&
+      Boolean(response.headers.get("retry-after") || response.headers.get("x-ratelimit-remaining") === "0");
+    const bodyLimited = statusMayLimit && !headerLimited &&
+      /rate limit/i.test(await response.clone().text().catch(() => ""));
+    const limited = headerLimited || bodyLimited;
     if (!limited && allow.includes(response.status)) return null;
     // Secondary rate limits and transient 5xx: wait and try again, at most three times.
     if ((limited || response.status >= 500) && attempt < 4) {
       const reset = Number(response.headers.get("x-ratelimit-reset")) * 1000 - Date.now();
-      const wait = Number(response.headers.get("retry-after")) * 1000 || (reset > 0 ? reset + 1000 : 5000);
+      const wait = Number(response.headers.get("retry-after")) * 1000 ||
+        (bodyLimited ? retryTiming.secondaryWaitMs : reset > 0 ? reset + 1000 : 5000);
       log(`GitHub ${response.status} for ${path.split("?")[0]}, waiting ${Math.round(Math.min(wait, 65_000) / 1000)}s`);
       await new Promise((resolve) => setTimeout(resolve, Math.min(wait, 65_000)));
       continue;

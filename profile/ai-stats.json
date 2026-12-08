@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-08T13:30:53.040Z",
+  "generatedAt": "2026-12-08T13:41:03.161Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -32,12 +32,7 @@
     "(private repository)",
     "axxess-workflows"
   ],
-  "errors": [
-    {
-      "repo": "axxess-triaxis/(private repository)",
-      "error": "API calls failed: releases"
-    }
-  ],
+  "errors": [],
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
@@ -245,8 +240,8 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1534,
-        "failure": 335
+        "success": 1537,
+        "failure": 336
       },
       "partial": []
     },
@@ -285,7 +280,7 @@
     "codebaseMb": {
       "status": "ok",
       "value": 10.4,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
       "repoDiskMb": 129.7,
       "copiesLeftOut": 1
     },
@@ -392,9 +387,7 @@
         "axxess-suite"
       ],
       "releases": 4,
-      "partial": [
-        "(private repository)"
-      ]
+      "partial": []
     },
     "pluginsAnthropic": {
       "status": "ok",
@@ -432,7 +425,7 @@
     "walkthroughs": {
       "status": "ok",
       "value": 4,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)",
+      "source": "27 own repositories (forks and archived left out, copies of other repositories included), default branch, cloned 2026-12-08; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)",
       "files": [
         "AXXESSTRIAXIS/docs/PRODUCT_WALKTHROUGH.md",
         "AXXESSTRIAXIS/docs/qa-artifacts/QA3_READINESS_2026_07_24/QA3_MANUAL_WALKTHROUGH_SCRIPT.md",

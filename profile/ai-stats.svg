@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="680" viewBox="0 0 860 680" role="img" aria-label="AI engineering stats for axxess-triaxis">
-<title>AI engineering stats for axxess-triaxis, generated 2026-12-08 13:30 UTC</title>
+<title>AI engineering stats for axxess-triaxis, generated 2026-12-08 13:41 UTC</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .t{font-size:18px;font-weight:600;fill:#1f2328}
@@ -12,7 +12,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect x="0.5" y="0.5" width="859" height="679" rx="8" fill="#ffffff" stroke="#e4e2dd"/>
 <text x="24" y="34" class="t">AI engineering stats</text>
-<text x="836" y="34" class="s" text-anchor="end">axxess-triaxis · generated 2026-12-08 13:30 UTC · 27 repos scanned</text>
+<text x="836" y="34" class="s" text-anchor="end">axxess-triaxis · generated 2026-12-08 13:41 UTC · 27 repos scanned</text>
 <text x="24" y="64" class="h">APIs and integrations</text>
 <text x="24" y="84" class="l">APIs live-tested</text><text x="414" y="84" class="v" text-anchor="end">2</text>
 <text x="24" y="106" class="l">APIs integrated, not live-tested</text><text x="414" y="106" class="v" text-anchor="end">32</text>
@@ -26,7 +26,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="24" y="294" class="l">web apps live</text><text x="414" y="294" class="v" text-anchor="end">2</text>
 <text x="24" y="316" class="l">Android (Google Play)</text><text x="414" y="316" class="v" text-anchor="end">1</text>
 <text x="24" y="338" class="l">iOS (App Store)</text><text x="414" y="338" class="v" text-anchor="end">0</text>
-<text x="24" y="360" class="l">GitHub releases</text><text x="414" y="360" class="v" text-anchor="end">4 repos / 4 releases (partial)</text>
+<text x="24" y="360" class="l">GitHub releases</text><text x="414" y="360" class="v" text-anchor="end">4 repos / 4 releases</text>
 <text x="24" y="382" class="l">live walkthroughs</text><text x="414" y="382" class="v" text-anchor="end">4</text>
 <text x="24" y="404" class="l">hackathons</text><text x="414" y="404" class="v" text-anchor="end">8</text>
 <text x="24" y="440" class="h">Agents and activity</text>

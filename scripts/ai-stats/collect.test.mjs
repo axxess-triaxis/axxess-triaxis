@@ -183,6 +183,67 @@ test("a plain 403 without a rate limit message is still 'not readable'", async (
   assert.equal(calls, 1);
 });
 
+const withShortSecondaryWait = async (fn) => {
+  const { retryTiming } = await import("./collect.mjs");
+  const previousWait = retryTiming.secondaryWaitMs;
+  retryTiming.secondaryWaitMs = 10;
+  try {
+    return await fn();
+  } finally {
+    retryTiming.secondaryWaitMs = previousWait;
+  }
+};
+
+test("a 429 with no rate limit headers and an empty body is retried, even when 429 is allowed", async () => {
+  let calls = 0;
+  const result = await withShortSecondaryWait(() =>
+    withFetch(
+      async () => {
+        calls += 1;
+        return calls === 1 ? new Response("", { status: 429 }) : new Response("[1]", { status: 200 });
+      },
+      () => gh("/repos/o/r/releases", { allow: [403, 404, 429] }),
+    ),
+  );
+  assert.deepEqual(result, [1]);
+  assert.equal(calls, 2);
+});
+
+test("a 429 with only a body message is retried", async () => {
+  let calls = 0;
+  const result = await withShortSecondaryWait(() =>
+    withFetch(
+      async () => {
+        calls += 1;
+        return calls === 1
+          ? new Response(JSON.stringify({ message: "API rate limit exceeded" }), { status: 429 })
+          : new Response('{"items":[]}', { status: 200 });
+      },
+      () => gh("/search/issues?q=x"),
+    ),
+  );
+  assert.deepEqual(result, { items: [] });
+  assert.equal(calls, 2);
+});
+
+test("a secondary rate limit that never clears throws after four attempts instead of returning null", async () => {
+  let calls = 0;
+  await withShortSecondaryWait(() =>
+    assert.rejects(
+      () =>
+        withFetch(
+          async () => {
+            calls += 1;
+            return new Response(JSON.stringify({ message: "You have exceeded a secondary rate limit." }), { status: 403 });
+          },
+          () => gh("/search/issues?q=x", { allow: [403] }),
+        ),
+      /GitHub 403 for \/search\/issues/,
+    ),
+  );
+  assert.equal(calls, 4);
+});
+
 test("review round 4: paging that hits the cap with more pages left fails instead of truncating", async () => {
   const page = () => new Response("[1]", { status: 200, headers: { link: '<https://api.github.com/x?page=9>; rel="next"' } });
   await assert.rejects(() => withFetch(async () => page(), () => linkPages("/x", 2)), /page cap/);

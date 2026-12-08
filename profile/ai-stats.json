@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-08T17:50:35.373Z",
+  "generatedAt": "2026-12-08T20:08:25.659Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -236,12 +236,12 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 81.7,
+      "value": 81.6,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1547,
-        "failure": 346
+        "success": 1552,
+        "failure": 349
       },
       "partial": []
     },
@@ -268,9 +268,11 @@
       }
     },
     "apiCallsLangsmith": {
-      "status": "not_tracked",
-      "value": null,
-      "reason": "LANGSMITH_API_KEY not set"
+      "status": "ok",
+      "value": 1,
+      "source": "LangSmith https://api.smith.langchain.com /api/v1/runs/stats (run_type llm, last 30 days)",
+      "projects": 5,
+      "totalTokens": 0
     },
     "apiCallsPosthog": {
       "status": "not_tracked",
@@ -518,9 +520,13 @@
       "sessions": 106
     },
     "codingHours": {
-      "status": "not_tracked",
-      "value": null,
-      "reason": "WAKATIME_API_KEY not set"
+      "status": "ok",
+      "value": 0,
+      "source": "WakaTime API /users/current",
+      "unit": "hours",
+      "since": "2026-12-02T18:30:00Z",
+      "last30Hours": 0,
+      "topLanguages": []
     },
     "monthsOnGithub": {
       "status": "ok",

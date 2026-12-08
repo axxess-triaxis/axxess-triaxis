@@ -656,7 +656,7 @@ export async function collect(options) {
       : ok(contrib.totals.calendar, "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)", { ...contrib.totals, activeDays: contrib.activeDays, streak: contrib.streak }),
     apiCallsLangsmith: langsmith,
     apiCallsPosthog: posthog,
-    codebaseMb: ok(Math.round((sum(counted.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history) of the repositories that are not mostly copies of files counted elsewhere`, {
+    codebaseMb: ok(Math.round((sum(counted.map(({ scan }) => scan.bytes)) / 1_048_576) * 10) / 10, `${repoSource}; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least ${MIN_SHARED_PATHS} files byte-identical to an earlier repository (path overlap alone keeps its size)`, {
       repoDiskMb: githubSize.mb,
       copiesLeftOut: githubSize.copiesLeftOut,
     }),
@@ -675,7 +675,7 @@ export async function collect(options) {
       ? unavailable(prError, "GitHub search")
       : ok(features.length, "merged pull requests by the owner titled feat: (Conventional Commits)", { last30Days: recent(features).length, releases: sum(scanned.map(({ facts }) => facts.releases)) }),
     mergedPullRequests: prError ? unavailable(prError, "GitHub search") : ok(prs.length, "GitHub search is:pr is:merged author:owner", { last30Days: recent(prs).length }),
-    walkthroughs: (({ count, files, privateCount }) => ok(count, `${repoSource}; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)`, { files, privateCount }))(walkthroughEntries(scans)),
+    walkthroughs: (({ count, files, privateCount }) => ok(count, `${scans.length} own repositories (forks and archived left out, copies of other repositories included), default branch, cloned ${now.toISOString().slice(0, 10)}; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)`, { files, privateCount }))(walkthroughEntries(scans)),
     agentsGithub: ok(
       { commits: maxPerPeriod(agentCommits.map((c) => ({ at: c.at, key: c.sha }))), pullRequests: maxPerPeriod(agentPrs.map((pr) => ({ at: pr.created_at, key: String(pr.id) }))), distinctAgents: maxPerPeriod(distinctAgentEvents) },
       "commit trailers and PR bodies naming an AI agent (Co-Authored-By, Generated with, agent bot authors); periods in IST",

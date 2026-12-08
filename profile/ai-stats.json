@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-08T13:41:03.161Z",
+  "generatedAt": "2026-12-08T17:50:35.373Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -170,12 +170,12 @@
     },
     "loc": {
       "status": "ok",
-      "value": 191802,
+      "value": 191844,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 201437,
+      "withMarkupAndConfig": 201479,
       "docLines": 73184,
-      "withDocs": 274621,
-      "comments": 13914,
+      "withDocs": 274663,
+      "comments": 13923,
       "topLanguages": [
         {
           "language": "TypeScript",
@@ -189,7 +189,7 @@
         },
         {
           "language": "JavaScript",
-          "code": 8877,
+          "code": 8919,
           "share": 4.4
         },
         {
@@ -226,7 +226,7 @@
     },
     "testCases": {
       "status": "ok",
-      "value": 4153,
+      "value": 4156,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -236,12 +236,12 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 82.1,
+      "value": 81.7,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1537,
-        "failure": 336
+        "success": 1547,
+        "failure": 346
       },
       "partial": []
     },
@@ -252,15 +252,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4275,
+      "value": 4284,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3529,
-      "pullRequests": 603,
+      "commits": 3535,
+      "pullRequests": 605,
       "reviews": 72,
       "issues": 36,
-      "repositories": 33,
+      "repositories": 34,
       "private": 0,
-      "calendar": 4275,
+      "calendar": 4284,
       "activeDays": 117,
       "streak": {
         "current": 9,
@@ -281,7 +281,7 @@
       "status": "ok",
       "value": 10.4,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
-      "repoDiskMb": 129.7,
+      "repoDiskMb": 130,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -418,9 +418,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 593,
+      "value": 595,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 304
+      "last30Days": 306
     },
     "walkthroughs": {
       "status": "ok",
@@ -485,8 +485,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1740,
-      "agentPullRequests": 431
+      "agentCommits": 1745,
+      "agentPullRequests": 432
     },
     "agentsLocal": {
       "status": "ok",
@@ -674,10 +674,10 @@
     },
     "repositories": {
       "status": "ok",
-      "value": 33,
+      "value": 34,
       "source": "GitHub /user/repos (owner)",
       "own": 27,
-      "forks": 6,
+      "forks": 7,
       "private": 7
     },
     "stars": {

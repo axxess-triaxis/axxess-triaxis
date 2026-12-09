@@ -178,7 +178,7 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 | Languages | 19; original code about 70% TypeScript, 23% Python, plus JavaScript, PLpgSQL, C#, Rust, Go | *CV* (GitHub profile analysis), 2026-12-02 |
 | Core code | about 280K lines across the suite | *CV*, founder-stated, 2026-12-02 |
 | CodersRank | **811.6, top 1%** overall; T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 4% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/) profile, read 2026-12-08 |
-| Git Ranker | Diamond tier, score 10,950, top 10.93% (rank #41) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-08 (live badge at the top) |
+| Git Ranker | Diamond tier, score 11,196, top 10.11% (rank #38) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-09 (live badge at the top) |
 | GitScore | top 3% of GitHub accounts | *CV*, 2026-12-02 (live card at the top) |
 | Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis) report, read 2026-12-03 |
 

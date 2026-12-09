@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-09T12:40:28.659Z",
+  "generatedAt": "2026-12-09T12:45:45.405Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -36,46 +36,46 @@
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
-      "value": 7,
+      "value": 14,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; provider used in a live, e2e or smoke test or script",
       "items": [
+        "AWS (other services)",
         "GitHub",
+        "Google Cloud (other)",
         "Google Gemini / Vertex",
         "Groq",
+        "Hugging Face",
         "LangSmith",
         "Ollama",
+        "OpenAI",
         "PostHog",
+        "Resend",
+        "Supabase",
+        "Vercel API",
         "WakaTime"
       ]
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 23,
+      "value": 16,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; used in source, no live test",
       "items": [
         "Amazon Bedrock",
         "Anthropic",
-        "AWS (other services)",
         "Firebase",
-        "Google Cloud (other)",
         "Google Workspace (Gmail, Drive)",
-        "Hugging Face",
         "Kaggle",
         "Linear",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
         "MLflow",
-        "OpenAI",
         "Render API",
-        "Resend",
         "SendGrid",
         "Sentry",
         "SerpApi",
         "Slack",
         "Speechmatics",
-        "Supabase",
-        "Twilio",
-        "Vercel API"
+        "Twilio"
       ]
     },
     "apisIntegrated": {
@@ -117,7 +117,7 @@
     },
     "apiKeys": {
       "status": "ok",
-      "value": 45,
+      "value": 48,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; credential names (API key, token, secret, password, DSN, service account) read in source, live tests, workflows or .env examples, matched to a listed API; unit tests left out",
       "keys": [
         {
@@ -205,12 +205,6 @@
           "since": "2026-07-21T23:46:54+05:30"
         },
         {
-          "key": "LINEAR_TEAM_KEY",
-          "provider": "Linear",
-          "repos": 1,
-          "since": "2026-07-21T23:46:54+05:30"
-        },
-        {
           "key": "META_APP_SECRET",
           "provider": "Meta WhatsApp / Graph",
           "repos": 1,
@@ -277,6 +271,12 @@
           "since": "2026-12-09T15:01:46+05:30"
         },
         {
+          "key": "EXPO_PUBLIC_POSTHOG_KEY",
+          "provider": "PostHog",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
           "key": "NEXT_PUBLIC_POSTHOG_KEY",
           "provider": "PostHog",
           "repos": 1,
@@ -299,6 +299,12 @@
           "provider": "Resend",
           "repos": 1,
           "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
+          "key": "NEXT_PUBLIC_SENTRY_DSN",
+          "provider": "Sentry",
+          "repos": 1,
+          "since": "2026-07-27T07:59:08Z"
         },
         {
           "key": "SENTRY_AUTH_TOKEN",
@@ -331,10 +337,22 @@
           "since": "2026-09-11T18:51:32+05:30"
         },
         {
+          "key": "EXPO_PUBLIC_SUPABASE_ANON_KEY",
+          "provider": "Supabase",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
           "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
           "provider": "Supabase",
           "repos": 3,
           "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
+          "key": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+          "provider": "Supabase",
+          "repos": 1,
+          "since": "2026-09-27T19:17:18+05:30"
         },
         {
           "key": "SUPABASE_ANON_KEY",
@@ -391,7 +409,7 @@
           "since": "2026-12-03T17:25:21+05:30"
         }
       ],
-      "otherCredentials": 89
+      "otherCredentials": 84
     },
     "actionsSecrets": {
       "status": "ok",
@@ -453,6 +471,7 @@
           "integratedSince": "2026-07-02T21:04:39+05:30",
           "liveTestedSince": "2026-12-09T15:03:45+05:30",
           "keys": [
+            "EXPO_PUBLIC_POSTHOG_KEY",
             "NEXT_PUBLIC_POSTHOG_KEY",
             "POSTHOG_PERSONAL_API_KEY"
           ]
@@ -467,13 +486,14 @@
           "integratedSince": "2026-07-02T21:04:39+05:30",
           "liveTestedSince": null,
           "keys": [
+            "NEXT_PUBLIC_SENTRY_DSN",
             "SENTRY_AUTH_TOKEN",
             "SENTRY_DSN"
           ]
         },
         {
           "name": "Supabase",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 4,
           "publicRepos": [
             "AXXESSTRIAXIS",
@@ -481,9 +501,11 @@
             "port4lleo"
           ],
           "integratedSince": "2026-07-02T21:04:39+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
+            "EXPO_PUBLIC_SUPABASE_ANON_KEY",
             "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
             "SUPABASE_ANON_KEY",
             "SUPABASE_JWT_SECRET",
             "SUPABASE_SECRET_KEY",
@@ -492,13 +514,13 @@
         },
         {
           "name": "Resend",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 1,
           "publicRepos": [
             "AXXESSTRIAXIS"
           ],
           "integratedSince": "2026-07-12T07:28:30+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "RESEND_API_KEY",
             "RESEND_WEBHOOK_SECRET"
@@ -506,14 +528,14 @@
         },
         {
           "name": "Google Cloud (other)",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 2,
           "publicRepos": [
             "AXXESSTRIAXIS",
             "callismatic"
           ],
           "integratedSince": "2026-07-14T11:43:17+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ]
@@ -528,17 +550,15 @@
           "integratedSince": "2026-07-14T11:43:17+05:30",
           "liveTestedSince": null,
           "keys": [
-            "LINEAR_API_KEY",
-            "LINEAR_TEAM_KEY"
+            "LINEAR_API_KEY"
           ]
         },
         {
           "name": "Slack",
           "tier": "integrated",
-          "repos": 2,
+          "repos": 1,
           "publicRepos": [
-            "AXXESSTRIAXIS",
-            "callismatic"
+            "AXXESSTRIAXIS"
           ],
           "integratedSince": "2026-07-14T11:43:17+05:30",
           "liveTestedSince": null,
@@ -598,20 +618,13 @@
         },
         {
           "name": "OpenAI",
-          "tier": "integrated",
-          "repos": 8,
+          "tier": "live-tested",
+          "repos": 1,
           "publicRepos": [
-            "asura",
-            "axxess-suite",
-            "AXXESSTRIAXIS",
-            "callismatic",
-            "GALL-e-LEO",
-            "Omnidamus",
-            "Picketty",
-            "port4lleo"
+            "AXXESSTRIAXIS"
           ],
           "integratedSince": "2026-07-14T19:29:05+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "OPENAI_API_KEY",
             "OPENAI_KEY"
@@ -697,7 +710,7 @@
         },
         {
           "name": "AWS (other services)",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 6,
           "publicRepos": [
             "axxess-suite",
@@ -708,7 +721,7 @@
             "STILL"
           ],
           "integratedSince": "2026-09-16T19:23:01+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
@@ -725,14 +738,14 @@
         },
         {
           "name": "Vercel API",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 2,
           "publicRepos": [
             "AXXESSTRIAXIS",
             "port4lleo"
           ],
           "integratedSince": "2026-09-27T19:17:18+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "VERCEL_AUTOMATION_BYPASS_SECRET",
             "VERCEL_OIDC_TOKEN",
@@ -826,13 +839,13 @@
         },
         {
           "name": "Hugging Face",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 1,
           "publicRepos": [
             "AXXESSTRIAXIS"
           ],
           "integratedSince": "2026-12-07T13:15:01+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
@@ -900,16 +913,16 @@
     },
     "loc": {
       "status": "ok",
-      "value": 192329,
+      "value": 192423,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 202410,
+      "withMarkupAndConfig": 202504,
       "docLines": 73239,
-      "withDocs": 275649,
-      "comments": 13965,
+      "withDocs": 275743,
+      "comments": 13996,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 117446,
+          "code": 117485,
           "share": 58
         },
         {
@@ -919,7 +932,7 @@
         },
         {
           "language": "JavaScript",
-          "code": 9139,
+          "code": 9194,
           "share": 4.5
         },
         {
@@ -970,7 +983,7 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1611,
+        "success": 1616,
         "failure": 344
       },
       "partial": []
@@ -982,15 +995,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4333,
+      "value": 4335,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3567,
+      "commits": 3569,
       "pullRequests": 621,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4333,
+      "calendar": 4335,
       "activeDays": 118,
       "streak": {
         "current": 10,
@@ -1150,9 +1163,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 606,
+      "value": 607,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 316
+      "last30Days": 317
     },
     "walkthroughs": {
       "status": "ok",
@@ -1217,8 +1230,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1765,
-      "agentPullRequests": 441
+      "agentCommits": 1767,
+      "agentPullRequests": 442
     },
     "agentsLocal": {
       "status": "ok",

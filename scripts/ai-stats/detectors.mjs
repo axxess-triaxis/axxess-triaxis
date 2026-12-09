@@ -623,7 +623,7 @@ export function credentialKeys(root, files) {
     const text = read(root, file);
     if (!text) continue;
     if (example) {
-      for (const match of text.matchAll(/^\s*(?:export\s+)?([A-Z][A-Z0-9_]{2,})\s*=/gm)) add(match[1], file);
+      for (const match of text.matchAll(/^[ \t]*(?:export[ \t]+)?([A-Z][A-Z0-9_]{2,})[ \t]*=/gm)) add(match[1], file);
       continue;
     }
     for (const pattern of SETTING_READS) for (const match of text.matchAll(pattern)) add(match[1], file);

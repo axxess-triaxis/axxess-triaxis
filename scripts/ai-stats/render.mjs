@@ -222,7 +222,7 @@ export function inventoryMarkdown(data) {
   lines.push("", "## Keys", "", "| Key | API | Repositories | First added |", "|---|---|---|---|");
   for (const k of m.apiKeys?.keys ?? []) lines.push(`| ${code(k.key)} | ${cell(k.provider)} | ${k.repos} | ${day(k.since)} |`);
   lines.push("", "## New APIs by month", "", "| Month | APIs first integrated |", "|---|---|");
-  for (const [month, count] of Object.entries(m.integrations.byMonth).sort()) lines.push(`| ${month} | ${count} |`);
+  for (const [month, count] of Object.entries(m.integrations.byMonth).sort(([a], [b]) => a.localeCompare(b))) lines.push(`| ${month} | ${count} |`);
   lines.push(
     "",
     "## How this is measured",

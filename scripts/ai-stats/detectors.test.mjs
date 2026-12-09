@@ -33,6 +33,17 @@ function tree(files) {
   return root;
 }
 
+test("hosted Ollama: ollama.com through an OpenAI-compatible client, live-tested by its key", () => {
+  const root = tree({
+    "asura/integrations/ollama.py": 'OLLAMA_BASE_URL = "https://ollama.com/v1"\nfrom openai import OpenAI',
+    "tests/test_live_ollama.py": 'os.environ.get("OLLAMA_API_KEY")\nfrom asura.integrations.ollama import chat_completion',
+    "docs/links.py": 'HOME = "https://ollama.com/library"',
+  });
+  const { apis } = scanRepo(root);
+  assert.deepEqual(apis.ollama, { embedded: false, integrated: true, liveTested: true });
+  assert.equal(apis.openai.liveTested, false, "the live test reads the Ollama key, not an OpenAI one");
+});
+
 test("countLines splits code, comment and blank lines", () => {
   assert.deepEqual(countLines("// a\nconst x = 1;\n\n/*\n  * doc */\nx();\n", ["//", "/*", "*", "*/"]), { code: 2, comment: 3, blank: 1 });
   assert.deepEqual(countLines("", ["#"]), { code: 0, comment: 0, blank: 0 });

@@ -181,7 +181,7 @@ export const PROVIDERS = [
   ["mistral", "Mistral", [/^@mistralai\//, /^mistralai$/], /api\.mistral\.ai|from mistralai/],
   ["cohere", "Cohere", [/^cohere(-ai)?$/], /api\.cohere\.(ai|com)|import cohere/],
   ["huggingface", "Hugging Face", [/^@huggingface\//, /^huggingface[-_]hub$/, /^transformers$/], /huggingface\.co|from huggingface_hub|from transformers import/],
-  ["ollama", "Ollama", [/^ollama$/], /localhost:11434|from ollama|import ollama/],
+  ["ollama", "Ollama", [/^ollama$/], /localhost:11434|ollama\.com\/(v1|api)|from ollama|import ollama/],
   ["langsmith", "LangSmith", [/^langsmith$/], /api\.smith\.langchain\.com|from langsmith|["']langsmith["']|LANGSMITH_/],
   ["supabase", "Supabase", [/^@supabase\//, /^supabase$/], /supabase\.co\b|@supabase\/supabase-js|@supabase\/ssr|from supabase import/],
   ["firebase", "Firebase", [/^firebase(-admin)?$/, /^@firebase\//], /firebaseio\.com|["']firebase\/app["']|firebase-admin|firebase_admin/],
@@ -252,6 +252,7 @@ export const LIVE_ENV = {
   vercel: /\bVERCEL_TOKEN\b/,
   apollo: /\bAPOLLO_API_KEY\b/,
   lusha: /\bLUSHA_API_KEY\b/,
+  ollama: /\bOLLAMA_API_KEY\b/,
 };
 
 /** Dependencies declared in the usual manifests. */

@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-09T09:51:49.959Z",
+  "generatedAt": "2026-12-09T10:44:44.453Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -36,15 +36,18 @@
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
-      "value": 10,
+      "value": 13,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; provider used in a live, e2e or smoke test or script",
       "items": [
         "AWS (other services)",
         "GitHub",
         "Google Cloud (other)",
+        "Google Gemini / Vertex",
+        "Groq",
         "Hugging Face",
         "LangSmith",
         "Ollama",
+        "OpenAI",
         "PostHog",
         "Supabase",
         "Vercel API",
@@ -53,23 +56,20 @@
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 24,
+      "value": 21,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; used in source, no live test",
       "items": [
         "Amazon Bedrock",
         "Anthropic",
         "Cohere",
         "Firebase",
-        "Google Gemini / Vertex",
         "Google Workspace (Gmail, Drive)",
-        "Groq",
         "Kaggle",
         "Linear",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
         "Mistral",
         "MLflow",
-        "OpenAI",
         "Razorpay",
         "Render API",
         "Resend",
@@ -170,21 +170,21 @@
     },
     "loc": {
       "status": "ok",
-      "value": 192178,
+      "value": 192295,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 202197,
-      "docLines": 73236,
-      "withDocs": 275433,
-      "comments": 13950,
+      "withMarkupAndConfig": 202374,
+      "docLines": 73239,
+      "withDocs": 275613,
+      "comments": 13958,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 117434,
-          "share": 58.1
+          "code": 117446,
+          "share": 58
         },
         {
           "language": "Python",
-          "code": 50492,
+          "code": 50597,
           "share": 25
         },
         {
@@ -194,7 +194,7 @@
         },
         {
           "language": "YAML",
-          "code": 7840,
+          "code": 7900,
           "share": 3.9
         },
         {
@@ -221,17 +221,17 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 677,
+      "value": 681,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "testCases": {
       "status": "ok",
-      "value": 4167,
+      "value": 4181,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
       "status": "ok",
-      "value": 35,
+      "value": 37,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "ciSuccessRate30d": {
@@ -240,27 +240,27 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1589,
-        "failure": 340
+        "success": 1600,
+        "failure": 342
       },
       "partial": []
     },
     "workflows": {
       "status": "ok",
-      "value": 79,
+      "value": 81,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "contributions": {
       "status": "ok",
-      "value": 4308,
+      "value": 4321,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3550,
-      "pullRequests": 613,
+      "commits": 3560,
+      "pullRequests": 616,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4308,
+      "calendar": 4321,
       "activeDays": 118,
       "streak": {
         "current": 10,
@@ -283,7 +283,7 @@
       "status": "ok",
       "value": 10.4,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
-      "repoDiskMb": 130.2,
+      "repoDiskMb": 130.3,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -420,9 +420,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 601,
+      "value": 604,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 311
+      "last30Days": 314
     },
     "walkthroughs": {
       "status": "ok",
@@ -487,8 +487,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1754,
-      "agentPullRequests": 436
+      "agentCommits": 1761,
+      "agentPullRequests": 439
     },
     "agentsLocal": {
       "status": "ok",
@@ -670,12 +670,12 @@
         "Call-E Hackathon"
       ],
       "topicRepos": [
+        "CopperNick-Vision",
+        "port4lleo",
         "Omnidamus",
         "RepoWatch",
         "Picketty",
-        "GALL-e-LEO",
-        "CopperNick-Vision",
-        "port4lleo"
+        "GALL-e-LEO"
       ]
     },
     "repositories": {

@@ -180,7 +180,7 @@ ${parts.join("\n")}
 `;
 }
 
-const cell = (text) => String(text).replace(/\|/g, "\\|");
+const cell = (text) => String(text).replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 const code = (text) => `\`${text}\``;
 
 /** profile/integrations.md: every API with its tier, repositories, history and keys, from profile/ai-stats.json. */

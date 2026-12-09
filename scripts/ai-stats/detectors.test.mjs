@@ -33,6 +33,24 @@ function tree(files) {
   return root;
 }
 
+test("the OpenAI SDK pointed at Groq or Ollama does not count as OpenAI; OpenAI's own endpoint does", () => {
+  const root = tree({
+    "src/agentDeps.ts": 'import OpenAI from "openai";\nexport const GROQ_BASE_URL = "https://api.groq.com/openai/v1";\nnew OpenAI({ apiKey, baseURL: GROQ_BASE_URL });',
+    "tests/live/groq.live.test.ts": 'import OpenAI from "openai";\nnew OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: GROQ_BASE_URL });',
+    "planner.py": 'from openai import OpenAI\nclient = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1")',
+  });
+  const { apis } = scanRepo(root);
+  assert.equal(apis.openai, undefined, "Groq through the OpenAI SDK is not OpenAI");
+  assert.equal(apis.groq.liveTested, true);
+
+  const real = scanRepo(tree({
+    "src/openAiProvider.ts": 'const OPENAI_ENDPOINT = "https://api.openai.com/v1/chat/completions";\nconst key = env.OPENAI_API_KEY;',
+    "src/proxy.ts": 'import OpenAI from "openai";\nnew OpenAI({ apiKey: env.OPENAI_API_KEY, baseURL: env.OPENAI_BASE_URL });',
+    "src/plain.py": "from openai import OpenAI\nclient = OpenAI()",
+  }));
+  assert.deepEqual(real.apis.openai, { embedded: false, integrated: true, liveTested: false });
+});
+
 test("hosted Ollama: ollama.com through an OpenAI-compatible client, live-tested by its key", () => {
   const root = tree({
     "asura/integrations/ollama.py": 'OLLAMA_BASE_URL = "https://ollama.com/v1"\nfrom openai import OpenAI',

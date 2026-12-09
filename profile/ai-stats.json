@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-08T20:08:25.659Z",
+  "generatedAt": "2026-12-09T07:23:10.979Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -37,7 +37,7 @@
     "apisLiveTested": {
       "status": "ok",
       "value": 2,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; provider used in a live, e2e or smoke test or script",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; provider used in a live, e2e or smoke test or script",
       "items": [
         "GitHub",
         "LangSmith"
@@ -46,7 +46,7 @@
     "apisIntegratedNotLiveTested": {
       "status": "ok",
       "value": 32,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; used in source, no live test",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; used in source, no live test",
       "items": [
         "Amazon Bedrock",
         "Anthropic",
@@ -85,7 +85,7 @@
     "apisIntegrated": {
       "status": "ok",
       "value": 34,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; client or endpoint used in non-test source",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; client or endpoint used in non-test source",
       "items": [
         "Amazon Bedrock",
         "Anthropic",
@@ -126,7 +126,7 @@
     "apisEmbedded": {
       "status": "ok",
       "value": 35,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; SDK declared in a manifest or used in source",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; SDK declared in a manifest or used in source",
       "items": [
         "Amazon Bedrock",
         "Anthropic",
@@ -170,32 +170,32 @@
     },
     "loc": {
       "status": "ok",
-      "value": 191844,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 201479,
-      "docLines": 73184,
-      "withDocs": 274663,
-      "comments": 13923,
+      "value": 192031,
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
+      "withMarkupAndConfig": 201950,
+      "docLines": 73236,
+      "withDocs": 275186,
+      "comments": 13924,
       "topLanguages": [
         {
           "language": "TypeScript",
           "code": 117434,
-          "share": 58.3
+          "share": 58.2
         },
         {
           "language": "Python",
-          "code": 50358,
+          "code": 50474,
           "share": 25
         },
         {
           "language": "JavaScript",
-          "code": 8919,
+          "code": 8976,
           "share": 4.4
         },
         {
           "language": "YAML",
-          "code": 7456,
-          "share": 3.7
+          "code": 7740,
+          "share": 3.8
         },
         {
           "language": "SQL",
@@ -221,49 +221,49 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 674,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08"
+      "value": 676,
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "testCases": {
       "status": "ok",
-      "value": 4156,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; one per it()/test()/def test_ call site"
+      "value": 4165,
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
       "status": "ok",
       "value": 34,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 81.6,
+      "value": 81.9,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1552,
-        "failure": 349
+        "success": 1560,
+        "failure": 344
       },
       "partial": []
     },
     "workflows": {
       "status": "ok",
-      "value": 74,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08"
+      "value": 76,
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "contributions": {
       "status": "ok",
-      "value": 4284,
+      "value": 4293,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3535,
-      "pullRequests": 605,
+      "commits": 3539,
+      "pullRequests": 609,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4284,
-      "activeDays": 117,
+      "calendar": 4293,
+      "activeDays": 118,
       "streak": {
-        "current": 9,
+        "current": 10,
         "longest": 31
       }
     },
@@ -275,15 +275,15 @@
       "totalTokens": 0
     },
     "apiCallsPosthog": {
-      "status": "not_tracked",
-      "value": null,
-      "reason": "POSTHOG_PERSONAL_API_KEY or POSTHOG_PROJECT_ID not set"
+      "status": "ok",
+      "value": 0,
+      "source": "PostHog https://us.posthog.com HogQL count() of events, last 30 days"
     },
     "codebaseMb": {
       "status": "ok",
       "value": 10.4,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
-      "repoDiskMb": 130,
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
+      "repoDiskMb": 130.2,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -394,40 +394,40 @@
     "pluginsAnthropic": {
       "status": "ok",
       "value": 11,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; .claude-plugin/plugin.json and SKILL.md files",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; .claude-plugin/plugin.json and SKILL.md files",
       "plugins": 2,
       "skills": 9
     },
     "pluginsOpenai": {
       "status": "ok",
       "value": 0,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; .codex-plugin manifests and ai-plugin.json",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; .codex-plugin manifests and ai-plugin.json",
       "codexPlugins": 0,
       "manifests": 0
     },
     "mcpServers": {
       "status": "ok",
       "value": 4,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; files that start an MCP server",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; files that start an MCP server",
       "tools": 7
     },
     "featuresReleased": {
       "status": "ok",
       "value": 101,
       "source": "merged pull requests by the owner titled feat: (Conventional Commits)",
-      "last30Days": 65,
+      "last30Days": 64,
       "releases": 4
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 595,
+      "value": 598,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 306
+      "last30Days": 308
     },
     "walkthroughs": {
       "status": "ok",
       "value": 4,
-      "source": "27 own repositories (forks and archived left out, copies of other repositories included), default branch, cloned 2026-12-08; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)",
+      "source": "27 own repositories (forks and archived left out, copies of other repositories included), default branch, cloned 2026-12-09; docs named *walkthrough*: public ones listed, private ones counted only (and only for paths no public repository has)",
       "files": [
         "AXXESSTRIAXIS/docs/PRODUCT_WALKTHROUGH.md",
         "AXXESSTRIAXIS/docs/qa-artifacts/QA3_READINESS_2026_07_24/QA3_MANUAL_WALKTHROUGH_SCRIPT.md",
@@ -487,8 +487,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1745,
-      "agentPullRequests": 432
+      "agentCommits": 1748,
+      "agentPullRequests": 433
     },
     "agentsLocal": {
       "status": "ok",
@@ -560,7 +560,7 @@
         "Vite",
         "Vitest"
       ],
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; manifests and config files",
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; manifests and config files",
       "languages": [
         "TypeScript",
         "Python",
@@ -580,14 +580,14 @@
         "Model Context Protocol",
         "Strands Agents"
       ],
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; dependencies"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; dependencies"
     },
     "vectorStores": {
       "status": "ok",
       "value": [
         "pgvector"
       ],
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; dependencies and SQL"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; dependencies and SQL"
     },
     "mlTooling": {
       "status": "ok",
@@ -602,7 +602,7 @@
         "Transformers",
         "Weights & Biases"
       ],
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; dependencies"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; dependencies"
     },
     "observability": {
       "status": "ok",
@@ -613,7 +613,7 @@
         "PostHog",
         "Sentry"
       ],
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; dependencies and guardrail calls"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; dependencies and guardrail calls"
     },
     "models": {
       "status": "ok",
@@ -637,17 +637,17 @@
         "qwen3.6-27b",
         "qwen3.8-27b"
       ],
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; model IDs named in source and config"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; model IDs named in source and config"
     },
     "notebooks": {
       "status": "ok",
       "value": 2,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09"
     },
     "agentInstructionFiles": {
       "status": "ok",
       "value": 42,
-      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-08; CLAUDE.md, AGENTS.md, GEMINI.md"
+      "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; CLAUDE.md, AGENTS.md, GEMINI.md"
     },
     "security": {
       "status": "ok",

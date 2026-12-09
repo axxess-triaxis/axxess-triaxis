@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-09T11:05:33.276Z",
+  "generatedAt": "2026-12-09T12:22:09.835Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -36,7 +36,7 @@
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
-      "value": 12,
+      "value": 14,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; provider used in a live, e2e or smoke test or script",
       "items": [
         "AWS (other services)",
@@ -47,7 +47,9 @@
         "Hugging Face",
         "LangSmith",
         "Ollama",
+        "OpenAI",
         "PostHog",
+        "Resend",
         "Supabase",
         "Vercel API",
         "WakaTime"
@@ -55,7 +57,7 @@
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 22,
+      "value": 20,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; used in source, no live test",
       "items": [
         "Amazon Bedrock",
@@ -69,10 +71,8 @@
         "Microsoft Graph",
         "Mistral",
         "MLflow",
-        "OpenAI",
         "Razorpay",
         "Render API",
-        "Resend",
         "SendGrid",
         "Sentry",
         "SerpApi",
@@ -170,12 +170,12 @@
     },
     "loc": {
       "status": "ok",
-      "value": 192314,
+      "value": 192329,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-09; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 202393,
+      "withMarkupAndConfig": 202410,
       "docLines": 73239,
-      "withDocs": 275632,
-      "comments": 13962,
+      "withDocs": 275649,
+      "comments": 13965,
       "topLanguages": [
         {
           "language": "TypeScript",
@@ -189,12 +189,12 @@
         },
         {
           "language": "JavaScript",
-          "code": 9124,
+          "code": 9139,
           "share": 4.5
         },
         {
           "language": "YAML",
-          "code": 7900,
+          "code": 7902,
           "share": 3.9
         },
         {
@@ -240,7 +240,7 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1606,
+        "success": 1607,
         "failure": 343
       },
       "partial": []
@@ -252,15 +252,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4326,
+      "value": 4329,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3562,
+      "commits": 3565,
       "pullRequests": 619,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4326,
+      "calendar": 4329,
       "activeDays": 118,
       "streak": {
         "current": 10,
@@ -420,9 +420,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 605,
+      "value": 606,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 315
+      "last30Days": 316
     },
     "walkthroughs": {
       "status": "ok",
@@ -470,7 +470,7 @@
         "distinctAgents": {
           "day": {
             "count": 2,
-            "period": "2026-12-08"
+            "period": "2026-12-09"
           },
           "week": {
             "count": 2,
@@ -487,8 +487,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1762,
-      "agentPullRequests": 440
+      "agentCommits": 1764,
+      "agentPullRequests": 441
     },
     "agentsLocal": {
       "status": "ok",

@@ -11,7 +11,7 @@ The `axxess-triaxis` GitHub profile repository: `README.md` is the public profil
 - `README.md`: the profile; the generated block sits between the exact markers defined as `START` and `END` in `scripts/readme-activity.mjs` (`<!-- readme-activity:start (generated; edits here are overwritten) -->` and `<!-- readme-activity:end -->`)
 - `scripts/ai-stats/`: `collect.mjs` (gathers stats into `profile/ai-stats.json`), `detectors.mjs`, `render.mjs`, `local-agents.mjs`, each with a sibling `*.test.mjs`
 - `scripts/readme-activity.mjs`: refreshes the README activity block; `guard` checks that only the generated block changed
-- `profile/`: generated SVGs, badges and JSON written by the workflows
+- `profile/`: generated SVGs, badges, JSON and `integrations.md` (API and key inventory with history) written by the workflows
 - `portfolio.yml`: self-declared hackathons and corrections read by PORT4LLEO
 - `.github/workflows/`: daily `metrics`, `readme-stats`, `ai-stats`, `readme-activity` and weekly CodeQL
 

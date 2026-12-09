@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkToken, copySummary, walkthroughEntries, git, githubSizeMb, securityScope, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
+import { checkToken, integrationInventory, parseAddedLog, copySummary, walkthroughEntries, git, githubSizeMb, securityScope, scanOrder, sizeEntries, storeIdsToCheck, hidePrivateNames, nextLink, redact, repoLabel } from "./collect.mjs";
 
 test("cursor pagination follows rel=next", () => {
   const header =
@@ -344,4 +344,51 @@ test("follow-up PR 27: GitHub size is left out only with identical-file evidence
     { repo: own[2], scan: { bytes: 100, duplicateBytes: 300, duplicateFiles: 40, pathOverlapBytes: 90 } },
   ];
   assert.deepEqual(githubSizeMb(sizeEntries(own, scanned)), { mb: 3, copiesLeftOut: 1 }, "path overlap alone keeps the size");
+});
+
+test("parseAddedLog keeps the earliest date a path was added", () => {
+  const added = parseAddedLog("@2026-12-09T10:00:00Z\nsrc/a.ts\n\n@2026-08-01T09:00:00Z\nsrc/b.ts\n\n@2026-07-01T09:00:00Z\nsrc/a.ts\n");
+  assert.equal(added.get("src/a.ts"), "2026-07-01T09:00:00Z");
+  assert.equal(added.get("src/b.ts"), "2026-08-01T09:00:00Z");
+});
+
+test("integrationInventory dates each API and key, counts private repositories without naming them", () => {
+  const usage = { embedded: true, integrated: true, liveTested: true };
+  const scans = [
+    {
+      repo: { name: "public-app", private: false },
+      scan: {
+        apis: { anthropic: usage },
+        apiFiles: { anthropic: { source: ["src/llm.ts"], live: ["scripts/live-smoke.mjs"] } },
+        keys: { ANTHROPIC_API_KEY: ["src/llm.ts"], CRON_SECRET: ["src/cron.ts"] },
+        added: { "src/llm.ts": "2026-08-01T00:00:00Z", "scripts/live-smoke.mjs": "2026-12-09T00:00:00Z", "src/cron.ts": "2026-09-01T00:00:00Z" },
+      },
+    },
+    {
+      repo: { name: "SecretLab", private: true },
+      scan: {
+        apis: { anthropic: { embedded: false, integrated: true, liveTested: false } },
+        apiFiles: { anthropic: { source: ["a.py"], live: [] } },
+        keys: { ANTHROPIC_KEY: ["a.py"] },
+        added: { "a.py": "2026-07-15T00:00:00Z" },
+      },
+    },
+  ];
+  const inventory = integrationInventory(scans);
+  assert.deepEqual(inventory.providers, [
+    { name: "Anthropic", tier: "live-tested", repos: 2, publicRepos: ["public-app"], integratedSince: "2026-07-15T00:00:00Z", liveTestedSince: "2026-12-09T00:00:00Z", keys: ["ANTHROPIC_API_KEY", "ANTHROPIC_KEY"] },
+  ]);
+  assert.deepEqual(inventory.keys.map((k) => [k.key, k.provider, k.repos, k.since]), [
+    ["ANTHROPIC_API_KEY", "Anthropic", 1, "2026-08-01T00:00:00Z"],
+    ["ANTHROPIC_KEY", "Anthropic", 1, "2026-07-15T00:00:00Z"],
+  ]);
+  assert.equal(inventory.otherCredentials, 1);
+  const declaredOnly = integrationInventory([
+    { repo: { name: "uses", private: false }, scan: { apis: { openai: { embedded: true, integrated: true, liveTested: false } }, apiFiles: { openai: { source: ["a.ts"], live: [] } }, keys: {}, added: {} } },
+    { repo: { name: "sdk-only", private: false }, scan: { apis: { openai: { embedded: true, integrated: false, liveTested: false } }, apiFiles: {}, keys: {}, added: {} } },
+    { repo: { name: "sdk-only-too", private: false }, scan: { apis: { cohere: { embedded: true, integrated: false, liveTested: false } }, apiFiles: {}, keys: {}, added: {} } },
+  ]).providers;
+  assert.deepEqual(declaredOnly.map((p) => [p.name, p.tier, p.publicRepos]), [["Cohere", "embedded", ["sdk-only-too"]], ["OpenAI", "integrated", ["uses"]]]);
+  assert.deepEqual(inventory.byMonth, { "2026-07": 1 });
+  assert.ok(!JSON.stringify(inventory).includes("SecretLab"));
 });

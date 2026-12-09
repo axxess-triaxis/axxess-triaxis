@@ -18,6 +18,7 @@ import {
   monthsBetween,
   portfolioHackathons,
   isCopyScan,
+  keyProvider,
   MIN_SHARED_PATHS,
   rememberScan,
   scanRepo,
@@ -201,6 +202,102 @@ export function githubSizeMb(entries) {
  * private doc is only counted (its path could name a client or project), and only when no public repository has a
  * doc at the same path.
  */
+/** `git log --diff-filter=A --name-only --format=@%cI` output -> path -> date the path was first added. */
+export function parseAddedLog(out) {
+  const added = new Map();
+  let date = null;
+  for (const line of out.split(/\r?\n/)) {
+    if (line.startsWith("@")) date = line.slice(1);
+    // The log runs newest first, so the last date written for a path is its earliest.
+    else if (line && date) added.set(line, date);
+  }
+  return added;
+}
+
+/** Dates of the files behind each API and credential, from the repository's default-branch history. */
+function historyDates(dir, scan) {
+  const added = parseAddedLog(git(["-c", "core.quotePath=false", "log", "--diff-filter=A", "--name-only", "--format=@%cI"], dir));
+  const wanted = new Set([
+    ...Object.values(scan.apiFiles ?? {}).flatMap(({ source, live }) => [...source, ...live]),
+    ...Object.values(scan.keys ?? {}).flat(),
+  ]);
+  return Object.fromEntries([...wanted].filter((file) => added.has(file)).map((file) => [file, added.get(file)]));
+}
+
+/** GitHub Actions secrets on one repository and its environments: counts only, names and values never read. */
+async function actionsSecretCount(repo) {
+  const own = await gh(`/repos/${repo.full_name}/actions/secrets?per_page=1`, { allow: [403, 404] });
+  if (!own) return null;
+  const environments = await gh(`/repos/${repo.full_name}/environments?per_page=100`, { allow: [403, 404] });
+  let environment = 0;
+  for (const { name } of environments?.environments ?? []) {
+    const secrets = await gh(`/repos/${repo.full_name}/environments/${encodeURIComponent(name)}/secrets?per_page=1`, { allow: [403, 404] });
+    environment += secrets?.total_count ?? 0;
+  }
+  return { repository: own.total_count, environment };
+}
+
+const earliest = (a, b) => (!a ? b : !b ? a : a < b ? a : b);
+
+/**
+ * Integration inventory with history. Per API: tier, repositories using it (copies of other repositories left
+ * out; private ones counted, never named), the date the oldest file using it now was added, the same for its live
+ * tests, and the credential names its code reads. Per credential: provider, repositories, first added. Credentials
+ * that belong to no listed provider (app secrets, other services) are counted, not named.
+ */
+export function integrationInventory(scans) {
+  const names = Object.fromEntries(PROVIDERS.map((provider) => [provider.id, provider.name]));
+  const providers = {};
+  const keys = {};
+  // Repositories that use an API in code (or live-test it); an API only declared as an SDK falls back to the
+  // repositories declaring it.
+  const entry = (id) => (providers[id] ??= { name: names[id], embedded: false, integrated: false, liveTested: false, using: [], declaring: [], integratedSince: null, liveTestedSince: null, keys: [] });
+  for (const { repo, scan } of scans) {
+    if (!scan) continue;
+    const copy = isCopyScan(scan);
+    const added = scan.added ?? {};
+    const firstOf = (files) => files.map((file) => added[file]).filter(Boolean).sort()[0] ?? null;
+    for (const [id, usage] of Object.entries(scan.apis ?? {})) {
+      const item = entry(id);
+      for (const tier of ["embedded", "integrated", "liveTested"]) item[tier] ||= usage[tier];
+      const files = scan.apiFiles?.[id];
+      if (!copy) (files ? item.using : item.declaring).push(repo);
+      if (files) {
+        item.integratedSince = earliest(item.integratedSince, firstOf([...files.source, ...files.live]));
+        item.liveTestedSince = earliest(item.liveTestedSince, firstOf(files.live));
+      }
+    }
+    for (const [key, files] of Object.entries(scan.keys ?? {})) {
+      const item = (keys[key] ??= { key, provider: null, repos: 0, since: null });
+      if (!copy) item.repos += 1;
+      item.since = earliest(item.since, firstOf(files));
+    }
+  }
+  const named = [];
+  let other = 0;
+  for (const item of Object.values(keys)) {
+    const id = keyProvider(item.key);
+    if (!id) {
+      other += 1;
+      continue;
+    }
+    item.provider = names[id];
+    named.push(item);
+    if (providers[id]) providers[id].keys.push(item.key);
+  }
+  const tierOf = (item) => (item.liveTested ? "live-tested" : item.integrated ? "integrated" : "embedded");
+  const list = Object.values(providers)
+    .map((item) => {
+      const repos = item.using.length ? item.using : item.declaring;
+      const publicRepos = repos.filter((repo) => !repo.private).map((repo) => repo.name).sort(byText);
+      return { name: item.name, tier: tierOf(item), repos: repos.length, publicRepos, integratedSince: item.integratedSince, liveTestedSince: item.liveTestedSince, keys: item.keys.sort(byText) };
+    })
+    .sort((a, b) => (a.integratedSince ?? "9").localeCompare(b.integratedSince ?? "9") || byText(a.name, b.name));
+  const byMonth = {};
+  for (const item of list) if (item.integratedSince) byMonth[item.integratedSince.slice(0, 7)] = (byMonth[item.integratedSince.slice(0, 7)] ?? 0) + 1;
+  return { providers: list, keys: named.sort((a, b) => byText(a.provider, b.provider) || byText(a.key, b.key)), otherCredentials: other, byMonth };
+}
+
 export function walkthroughEntries(scans) {
   const publicScans = scans.filter(({ repo }) => !repo.private);
   const publicPaths = new Set(publicScans.flatMap(({ scan }) => scan?.walkthroughs ?? []));
@@ -509,8 +606,15 @@ export async function collect(options) {
       git(["clone", "--quiet", "--filter=blob:none", "--no-tags", "--single-branch", `https://github.com/${repo.full_name}.git`, dir]);
       const scan = repo.size === 0 ? null : scanRepo(dir, { seen, seenPaths });
       const commits = repo.size === 0 ? [] : commitLog(dir);
+      if (scan) scan.added = historyDates(dir, scan);
       // Side calls fail one by one inside repoApiFacts; the scan always stays in the totals.
       const facts = await repoApiFacts(repo, since30);
+      try {
+        facts.secrets = await actionsSecretCount(repo);
+      } catch (error) {
+        facts.secrets = null;
+        log(`actions secrets for ${repoLabel(repo)}: ${redact(error.message)}`);
+      }
       if (facts.failed.length) errors.push({ repo: repo.full_name, error: `API calls failed: ${facts.failed.join(", ")}` });
       facts.webUrls = facts.webUrls.map((url) => ({ url, private: repo.private }));
       scanned.push({ repo, scan, commits, facts });
@@ -563,6 +667,10 @@ export async function collect(options) {
     embedded: pick((tier) => tier.embedded || tier.integrated),
     embeddedOnly: pick((tier) => tier.embedded && !tier.integrated),
   };
+
+  const inventory = integrationInventory(scans);
+  const secretCounts = scanned.map(({ facts }) => facts.secrets);
+  const readableSecrets = secretCounts.filter(Boolean);
 
   // Apps
   const urlPrivacy = new Map();
@@ -639,6 +747,22 @@ export async function collect(options) {
     apisLiveTested: ok(apis.liveTested.length, `${repoSource}; provider used in a live, e2e or smoke test or script`, { items: apis.liveTested }),
     apisIntegratedNotLiveTested: ok(apis.integratedNotLiveTested.length, `${repoSource}; used in source, no live test`, { items: apis.integratedNotLiveTested }),
     apisIntegrated: ok(apis.integrated.length, `${repoSource}; client or endpoint used in non-test source`, { items: apis.integrated }),
+    apiKeys: ok(inventory.keys.length, `${repoSource}; credential names (API key, token, secret, password, DSN, service account) read in source, live tests, workflows or .env examples, matched to a listed API; unit tests left out`, {
+      keys: inventory.keys,
+      otherCredentials: inventory.otherCredentials,
+    }),
+    actionsSecrets: readableSecrets.length
+      ? ok(sum(readableSecrets.map((s) => s.repository + s.environment)), "GitHub Actions secrets set on own repositories and their environments (counts from the API; names and values not read)", {
+          repository: sum(readableSecrets.map((s) => s.repository)),
+          environment: sum(readableSecrets.map((s) => s.environment)),
+          reposCounted: readableSecrets.length,
+          reposUnreadable: secretCounts.length - readableSecrets.length,
+        })
+      : notTracked("token cannot read Actions secrets (needs repo scope and admin access)"),
+    integrations: ok(inventory.providers.length, `${repoSource}; per API: tier, repositories, date the oldest file using it now was added at its path (git history), same for live tests`, {
+      providers: inventory.providers,
+      byMonth: inventory.byMonth,
+    }),
     apisEmbedded: ok(apis.embedded.length, `${repoSource}; SDK declared in a manifest or used in source`, { items: apis.embedded, declaredOnly: apis.embeddedOnly }),
     loc: ok(loc, `${repoSource}; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines`, {
       withMarkupAndConfig: sum(Object.values(languages).map((c) => c.code)),

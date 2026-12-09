@@ -336,15 +336,24 @@ export const usesOpenAiElsewhere = (text) =>
 
 const codeMatches = (provider, text) => provider.code.test(text) && !(provider.id === "openai" && usesOpenAiElsewhere(text));
 
+/**
+ * A file that names this many providers is a catalog of them (a detector, classifier or provider list such as
+ * this script's PROVIDERS), not code that calls them. Real integration files seen so far match at most 5 (an app's
+ * network allowlist or CSP); catalogs match 6 and more.
+ */
+export const CATALOG_MIN_PROVIDERS = 6;
+export const isApiCatalog = (text) => PROVIDERS.filter((provider) => provider.code.test(text)).length >= CATALOG_MIN_PROVIDERS;
+
 const packageMatches = (provider, deps) => [...deps].some((dep) => provider.packages.some((pattern) => pattern.test(dep)));
 
 /**
  * Per provider: embedded (declared as a dependency), integrated (used in non-test source),
  * liveTested (used in a live, e2e or smoke test or script).
  */
-export function apiUsage(root, files, deps) {
+export function apiUsage(root, files, deps, sink) {
   const source = files.filter((file) => /\.([cm]?[jt]sx?|py|go|rb|java|kt|swift)$/.test(file) && !GENERATED.test(file));
-  const texts = source.map((file) => [file, read(root, file)]);
+  // A live test may call many providers on purpose; only other files can be catalogs.
+  const texts = source.map((file) => [file, read(root, file)]).filter(([file, text]) => isLiveTestFile(file) || !isApiCatalog(text));
   const usage = {};
   for (const provider of PROVIDERS) {
     const embedded = packageMatches(provider, deps);
@@ -353,12 +362,23 @@ export function apiUsage(root, files, deps) {
     const liveEnv = LIVE_ENV[provider.id];
     for (const [file, text] of texts) {
       const live = isLiveTestFile(file);
+      const files = sink ? (sink[provider.id] ??= { source: [], live: [] }) : null;
       if (codeMatches(provider, text)) {
-        if (live) liveTested = true;
-        else if (!isTestFile(file)) integrated = true;
-      } else if (live && liveEnv?.test(text)) liveTested = true;
-      if (integrated && liveTested) break;
+        if (live) {
+          liveTested = true;
+          files?.live.push(file);
+        } else if (!isTestFile(file)) {
+          integrated = true;
+          files?.source.push(file);
+        }
+      } else if (live && liveEnv?.test(text)) {
+        liveTested = true;
+        files?.live.push(file);
+      }
+      // With a sink every file is recorded (for history); without one the first proof is enough.
+      if (!sink && integrated && liveTested) break;
     }
+    if (sink && !sink[provider.id]?.source.length && !sink[provider.id]?.live.length) delete sink[provider.id];
     if (embedded || integrated || liveTested) usage[provider.id] = { embedded, integrated: integrated || liveTested, liveTested };
   }
   return usage;
@@ -560,6 +580,71 @@ export function rememberScan(scan, { seen, seenPaths, key = "earlier" }) {
   }
 }
 
+/** Places code reads a named setting from the environment, or a workflow reads a repository secret. */
+const SETTING_READS = [
+  /\benv\.([A-Z][A-Z0-9_]{2,})\b/g, // process.env.X, import.meta.env.X, env.X
+  /\benv\[\s*["'`]([A-Z][A-Z0-9_]{2,})["'`]\s*\]/g,
+  /\bos\.environ(?:\.get)?\s*[[(]\s*["']([A-Z][A-Z0-9_]{2,})["']/g,
+  /\bos\.getenv\(\s*["']([A-Z][A-Z0-9_]{2,})["']/g,
+  /\bDeno\.env\.get\(\s*["']([A-Z][A-Z0-9_]{2,})["']/g,
+  /\bsecrets\.([A-Z][A-Z0-9_]{2,})\b/g,
+];
+
+/**
+ * A setting whose name says it holds a credential: an API key, token, secret, password, DSN or service account.
+ * Identifiers and locations beside a key (KEY_ID, KEY_ALIAS, *_URL, *_PATH) are not credentials, except an AWS
+ * access key id and a webhook URL, which grant access on their own. GitHub's automatic GITHUB_TOKEN is not counted.
+ */
+export function isCredentialName(name) {
+  if (name === "GITHUB_TOKEN" || /^(ACTIONS|RUNNER|GIT_CONFIG)_/.test(name)) return false;
+  // "Key" as in a lookup or identifier key, not a credential.
+  if (/(^|_)(TEAM|PROJECT|PARTITION|CACHE|IDEMPOTENCY|SORT|PRIMARY|ROUTING|LOOKUP|STORAGE|OBJECT)_KEY$/.test(name)) return false;
+  if (/(^|_)(ACCESS_KEY_ID|WEBHOOK_URL)$/.test(name)) return true;
+  if (/_(ID|ALIAS|NAME|PATH|FILE|URL|URI|HOST|REGION|EXISTS|COUNT|LENGTH|TTL)$/.test(name)) return false;
+  return /(^|_)(KEY|SECRET|TOKEN|PASSWORD|PASS|DSN|CREDENTIALS?|SERVICE_ACCOUNT(_JSON)?|KEYSTORE(_BASE64)?)(_|$)/.test(name);
+}
+
+/**
+ * Credential names a repository reads: in source, live tests, GitHub workflows and .env examples. Unit tests are
+ * left out (their keys are fakes, and a scanner's own fixtures would count themselves). Returns name -> files.
+ */
+export function credentialKeys(root, files) {
+  const keys = {};
+  const add = (name, file) => {
+    if (!isCredentialName(name)) return;
+    const list = (keys[name] ??= []);
+    if (!list.includes(file)) list.push(file);
+  };
+  for (const file of files) {
+    const workflow = /(^|\/)\.github\/workflows\/[^/]+\.ya?ml$/.test(file);
+    const example = /(^|\/)\.env(\.[\w-]+)?\.(example|sample|template)$|(^|\/)\.env\.example$/.test(file);
+    const source = /\.([cm]?[jt]sx?|py|go|rb|java|kt|swift)$/.test(file) && !GENERATED.test(file) && (!isTestFile(file) || isLiveTestFile(file));
+    if (!workflow && !example && !source) continue;
+    const text = read(root, file);
+    if (!text) continue;
+    if (example) {
+      for (const match of text.matchAll(/^[ \t]*(?:export[ \t]+)?([A-Z][A-Z0-9_]{2,})[ \t]*=/gm)) add(match[1], file);
+      continue;
+    }
+    for (const pattern of SETTING_READS) for (const match of text.matchAll(pattern)) add(match[1], file);
+  }
+  return keys;
+}
+
+/** The provider a credential belongs to: its live-test key pattern, else a name that starts with the provider. */
+export function keyProvider(fullName) {
+  for (const [id, pattern] of Object.entries(LIVE_ENV)) if (pattern.test(fullName)) return id;
+  // Framework prefixes that expose a setting to the browser: NEXT_PUBLIC_SUPABASE_... is a Supabase key.
+  const name = fullName.replace(/^(NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|PUBLIC)_/, "");
+  const prefixes = { GOOGLE_PLAY: "google-cloud", GCP: "google-cloud", GEMINI: "google-ai", HF: "huggingface", HUGGINGFACE: "huggingface", WHATSAPP: "meta", META: "meta", AZURE: "microsoft-graph", MICROSOFT: "microsoft-graph", LANGCHAIN: "langsmith" };
+  for (const [prefix, id] of Object.entries(prefixes)) if (name === prefix || name.startsWith(`${prefix}_`)) return id;
+  for (const provider of PROVIDERS) {
+    const prefix = provider.id.toUpperCase().replace(/-/g, "_");
+    if (name === prefix || name.startsWith(`${prefix}_`)) return provider.id;
+  }
+  return null;
+}
+
 // Path overlap only shows a relationship when one earlier repository shares at least this many code files: a
 // snapshot shares hundreds, unrelated projects share a few template paths such as src/index.ts.
 export const MIN_SHARED_PATHS = 10;
@@ -572,6 +657,7 @@ export const MIN_SHARED_PATHS = 10;
  */
 export function scanRepo(root, { seen, seenPaths } = {}) {
   const files = listFiles(root);
+  let apiFiles;
   const deps = dependencies(root, files);
   const languages = {};
   let bytes = 0;
@@ -668,7 +754,9 @@ export function scanRepo(root, { seen, seenPaths } = {}) {
     docs,
     tests,
     notebooks,
-    apis: apiUsage(root, files, deps),
+    apis: apiUsage(root, files, deps, (apiFiles = {})),
+    apiFiles,
+    keys: credentialKeys(root, files),
     stack: detectList(STACK, deps, files, root),
     agentFrameworks: detectList(AGENT_FRAMEWORKS, deps, files, root),
     vectorStores: detectList(VECTOR_STORES, deps, files, root, { contentPattern: true }),

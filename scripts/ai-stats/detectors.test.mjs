@@ -8,6 +8,8 @@ import {
   countLines,
   countTestCases,
   isCopyScan,
+  isCredentialName,
+  keyProvider,
   rememberScan,
   isFeatureTitle,
   isLiveTestFile,
@@ -32,6 +34,68 @@ function tree(files) {
   }
   return root;
 }
+
+test("credential names: keys, tokens and secrets count; ids, URLs and GitHub's own token do not", () => {
+  for (const name of ["ANTHROPIC_API_KEY", "OPENAI_KEY", "VERCEL_TOKEN", "CRON_SECRET", "SENTRY_DSN", "AWS_ACCESS_KEY_ID", "SLACK_WEBHOOK_URL", "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "E2E_AXXESS_PASSWORD", "NEXT_PUBLIC_SUPABASE_ANON_KEY"])
+    assert.equal(isCredentialName(name), true, name);
+  for (const name of ["GITHUB_TOKEN", "ASC_KEY_ID", "ANDROID_KEY_ALIAS", "SUPABASE_URL", "NODE_ENV", "KEYBOARD_LAYOUT", "POSTHOG_PROJECT_ID"])
+    assert.equal(isCredentialName(name), false, name);
+});
+
+test("credential keys are read from source, live tests, workflows and .env examples, not unit tests", () => {
+  const root = tree({
+    "src/llm.ts": "const key = process.env.ANTHROPIC_API_KEY;\nconst url = process.env.SUPABASE_URL;",
+    "app/mail.py": 'key = os.environ["RESEND_API_KEY"]\ntoken = os.getenv("LINEAR_API_KEY")',
+    "tests/live/groq.live.test.ts": "skipIf(!process.env.GROQ_API_KEY)",
+    "tests/unit.test.ts": "process.env.FAKE_ONLY_KEY = 'x';",
+    ".github/workflows/ci.yml": "env:\n  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}\n  T: ${{ secrets.GITHUB_TOKEN }}",
+    ".env.example": "STRIPE_SECRET_KEY=\nAPP_NAME=demo\n",
+    "README.md": "Set OPENAI_API_KEY first.",
+  });
+  const { keys } = scanRepo(root);
+  assert.deepEqual(Object.keys(keys).sort(), ["ANTHROPIC_API_KEY", "GROQ_API_KEY", "LINEAR_API_KEY", "RESEND_API_KEY", "STRIPE_SECRET_KEY", "VERCEL_TOKEN"]);
+  assert.deepEqual(keys.VERCEL_TOKEN, [".github/workflows/ci.yml"]);
+});
+
+test("a credential maps to its provider by live-test pattern or name prefix", () => {
+  assert.equal(keyProvider("ANTHROPIC_API_KEY"), "anthropic");
+  assert.equal(keyProvider("ANTHROPIC_KEY"), "anthropic");
+  assert.equal(keyProvider("OPENAI_KEY"), "openai");
+  assert.equal(keyProvider("GEMINI_API_KEY"), "google-ai");
+  assert.equal(keyProvider("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"), "google-cloud");
+  assert.equal(keyProvider("NEXT_PUBLIC_SUPABASE_ANON_KEY"), "supabase");
+  assert.equal(keyProvider("CRON_SECRET"), null);
+});
+
+test("a file naming six or more providers is a catalog, not an integration", () => {
+  const root = tree({
+    "src/classify/integrations.ts": [
+      "anthropic: /api.anthropic.com/,",
+      'aws: "@aws-sdk/client-s3",',
+      "gcp: /googleapis.com/,",
+      "supabase: /supabase.co/,",
+      "firebase: /firebase-admin/,",
+      "sendgrid: /api.sendgrid.com/,",
+    ].join("\n"),
+    "src/allowlist.ts": 'allowedDomains: ["api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.github.com"]',
+  });
+  const { apis } = scanRepo(root);
+  assert.equal(apis.sendgrid, undefined, "named only in the catalog");
+  assert.equal(apis.firebase, undefined);
+  assert.deepEqual(apis.openai, { embedded: false, integrated: true, liveTested: false }, "a four-host allowlist still counts");
+});
+
+test("scanRepo lists the files behind each API, for history", () => {
+  const root = tree({
+    "src/a.ts": "import Anthropic from '@anthropic-ai/sdk';\nnew Anthropic();",
+    "src/b.ts": "new Anthropic();",
+    "src/a.test.ts": "new Anthropic();",
+    "scripts/live-smoke.mjs": "const k = process.env.ANTHROPIC_API_KEY;",
+  });
+  const { apiFiles } = scanRepo(root);
+  assert.deepEqual(apiFiles.anthropic, { source: ["src/a.ts", "src/b.ts"], live: ["scripts/live-smoke.mjs"] });
+  assert.equal(apiFiles.openai, undefined);
+});
 
 test("the OpenAI SDK pointed at Groq or Ollama does not count as OpenAI; OpenAI's own endpoint does", () => {
   const root = tree({

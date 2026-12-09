@@ -89,6 +89,8 @@ Source: AI-Native Builder session analysis, read 2026-12-05.
   </a>
 </p>
 
+<p><a href="./profile/integrations.md">Every API, its history and the keys it uses →</a></p>
+
 <p>
   <img alt="APIs live-tested" src="./profile/badges/apis-live-tested.svg">
   <img alt="APIs integrated, not live-tested" src="./profile/badges/apis-integrated-not-live.svg">

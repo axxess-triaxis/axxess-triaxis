@@ -1,0 +1,34 @@
+name: Live smoke
+
+# Calls each AI-stats data source for real with its key (scripts/ai-stats/live-smoke.mjs), so an expired key is
+# caught before the nightly stats run. Read-only. Runs on change, weekly (Monday 03:00 UTC) and by hand.
+on:
+  pull_request:
+    paths:
+      - "scripts/ai-stats/live-smoke.mjs"
+      - ".github/workflows/live-smoke.yml"
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Live checks
+        run: node scripts/ai-stats/live-smoke.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_KEY || github.token }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: ${{ vars.LANGSMITH_ENDPOINT }}
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}

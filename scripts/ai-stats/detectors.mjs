@@ -327,6 +327,15 @@ export function pyprojectDependencies(text) {
   return deps;
 }
 
+/**
+ * The OpenAI SDK pointed at another provider's OpenAI-compatible endpoint (Groq, Ollama and others) is not a use
+ * of OpenAI: a file that sets its own base URL counts for OpenAI only when it also names OpenAI's host or key.
+ */
+export const usesOpenAiElsewhere = (text) =>
+  /\bbase_?url\s*[:=]/i.test(text) && !/api\.openai\.com|\bOPENAI_API_KEY\b/.test(text);
+
+const codeMatches = (provider, text) => provider.code.test(text) && !(provider.id === "openai" && usesOpenAiElsewhere(text));
+
 const packageMatches = (provider, deps) => [...deps].some((dep) => provider.packages.some((pattern) => pattern.test(dep)));
 
 /**
@@ -344,7 +353,7 @@ export function apiUsage(root, files, deps) {
     const liveEnv = LIVE_ENV[provider.id];
     for (const [file, text] of texts) {
       const live = isLiveTestFile(file);
-      if (provider.code.test(text)) {
+      if (codeMatches(provider, text)) {
         if (live) liveTested = true;
         else if (!isTestFile(file)) integrated = true;
       } else if (live && liveEnv?.test(text)) liveTested = true;

@@ -85,6 +85,27 @@ test("a file naming six or more providers is a catalog, not an integration", () 
   assert.deepEqual(apis.openai, { embedded: false, integrated: true, liveTested: false }, "a four-host allowlist still counts");
 });
 
+test("a live smoke test that calls six providers is not a catalog", () => {
+  const root = tree({
+    "scripts/live-smoke-apis.mjs": [
+      "fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/health`); // supabase.co",
+      'fetch("https://api.vercel.com/v9/projects/x");',
+      'fetch("https://oauth2.googleapis.com/token");',
+      'fetch("https://huggingface.co/api/models/x");',
+      'fetch("https://api.openai.com/v1/models/gpt-4o-mini");',
+      'fetch("https://api.resend.com/domains");',
+    ].join("\n"),
+  });
+  const { apis } = scanRepo(root);
+  for (const id of ["supabase", "vercel", "google-cloud", "huggingface", "openai", "resend"]) assert.equal(apis[id]?.liveTested, true, id);
+});
+
+test("lookup keys and git config are not credentials; browser prefixes still map to the provider", () => {
+  for (const name of ["LINEAR_TEAM_KEY", "IDEMPOTENCY_KEY", "CACHE_KEY", "GIT_CONFIG_KEY_0"]) assert.equal(isCredentialName(name), false, name);
+  assert.equal(keyProvider("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"), "supabase");
+  assert.equal(keyProvider("VITE_POSTHOG_KEY"), "posthog");
+});
+
 test("scanRepo lists the files behind each API, for history", () => {
   const root = tree({
     "src/a.ts": "import Anthropic from '@anthropic-ai/sdk';\nnew Anthropic();",

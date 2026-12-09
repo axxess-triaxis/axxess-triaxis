@@ -383,6 +383,12 @@ test("integrationInventory dates each API and key, counts private repositories w
     ["ANTHROPIC_KEY", "Anthropic", 1, "2026-07-15T00:00:00Z"],
   ]);
   assert.equal(inventory.otherCredentials, 1);
+  const declaredOnly = integrationInventory([
+    { repo: { name: "uses", private: false }, scan: { apis: { openai: { embedded: true, integrated: true, liveTested: false } }, apiFiles: { openai: { source: ["a.ts"], live: [] } }, keys: {}, added: {} } },
+    { repo: { name: "sdk-only", private: false }, scan: { apis: { openai: { embedded: true, integrated: false, liveTested: false } }, apiFiles: {}, keys: {}, added: {} } },
+    { repo: { name: "sdk-only-too", private: false }, scan: { apis: { cohere: { embedded: true, integrated: false, liveTested: false } }, apiFiles: {}, keys: {}, added: {} } },
+  ]).providers;
+  assert.deepEqual(declaredOnly.map((p) => [p.name, p.tier, p.publicRepos]), [["Cohere", "embedded", ["sdk-only-too"]], ["OpenAI", "integrated", ["uses"]]]);
   assert.deepEqual(inventory.byMonth, { "2026-07": 1 });
   assert.ok(!JSON.stringify(inventory).includes("SecretLab"));
 });

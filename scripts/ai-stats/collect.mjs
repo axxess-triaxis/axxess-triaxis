@@ -249,7 +249,9 @@ export function integrationInventory(scans) {
   const names = Object.fromEntries(PROVIDERS.map((provider) => [provider.id, provider.name]));
   const providers = {};
   const keys = {};
-  const entry = (id) => (providers[id] ??= { name: names[id], embedded: false, integrated: false, liveTested: false, repos: 0, publicRepos: [], integratedSince: null, liveTestedSince: null, keys: [] });
+  // Repositories that use an API in code (or live-test it); an API only declared as an SDK falls back to the
+  // repositories declaring it.
+  const entry = (id) => (providers[id] ??= { name: names[id], embedded: false, integrated: false, liveTested: false, using: [], declaring: [], integratedSince: null, liveTestedSince: null, keys: [] });
   for (const { repo, scan } of scans) {
     if (!scan) continue;
     const copy = isCopyScan(scan);
@@ -258,11 +260,8 @@ export function integrationInventory(scans) {
     for (const [id, usage] of Object.entries(scan.apis ?? {})) {
       const item = entry(id);
       for (const tier of ["embedded", "integrated", "liveTested"]) item[tier] ||= usage[tier];
-      if (!copy) {
-        item.repos += 1;
-        if (!repo.private) item.publicRepos.push(repo.name);
-      }
       const files = scan.apiFiles?.[id];
+      if (!copy) (files ? item.using : item.declaring).push(repo);
       if (files) {
         item.integratedSince = earliest(item.integratedSince, firstOf([...files.source, ...files.live]));
         item.liveTestedSince = earliest(item.liveTestedSince, firstOf(files.live));
@@ -288,7 +287,11 @@ export function integrationInventory(scans) {
   }
   const tierOf = (item) => (item.liveTested ? "live-tested" : item.integrated ? "integrated" : "embedded");
   const list = Object.values(providers)
-    .map((item) => ({ name: item.name, tier: tierOf(item), repos: item.repos, publicRepos: item.publicRepos.sort(byText), integratedSince: item.integratedSince, liveTestedSince: item.liveTestedSince, keys: item.keys.sort(byText) }))
+    .map((item) => {
+      const repos = item.using.length ? item.using : item.declaring;
+      const publicRepos = repos.filter((repo) => !repo.private).map((repo) => repo.name).sort(byText);
+      return { name: item.name, tier: tierOf(item), repos: repos.length, publicRepos, integratedSince: item.integratedSince, liveTestedSince: item.liveTestedSince, keys: item.keys.sort(byText) };
+    })
     .sort((a, b) => (a.integratedSince ?? "9").localeCompare(b.integratedSince ?? "9") || byText(a.name, b.name));
   const byMonth = {};
   for (const item of list) if (item.integratedSince) byMonth[item.integratedSince.slice(0, 7)] = (byMonth[item.integratedSince.slice(0, 7)] ?? 0) + 1;

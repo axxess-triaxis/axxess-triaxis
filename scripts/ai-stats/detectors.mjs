@@ -352,7 +352,8 @@ const packageMatches = (provider, deps) => [...deps].some((dep) => provider.pack
  */
 export function apiUsage(root, files, deps, sink) {
   const source = files.filter((file) => /\.([cm]?[jt]sx?|py|go|rb|java|kt|swift)$/.test(file) && !GENERATED.test(file));
-  const texts = source.map((file) => [file, read(root, file)]).filter(([, text]) => !isApiCatalog(text));
+  // A live test may call many providers on purpose; only other files can be catalogs.
+  const texts = source.map((file) => [file, read(root, file)]).filter(([file, text]) => isLiveTestFile(file) || !isApiCatalog(text));
   const usage = {};
   for (const provider of PROVIDERS) {
     const embedded = packageMatches(provider, deps);
@@ -595,7 +596,9 @@ const SETTING_READS = [
  * access key id and a webhook URL, which grant access on their own. GitHub's automatic GITHUB_TOKEN is not counted.
  */
 export function isCredentialName(name) {
-  if (name === "GITHUB_TOKEN" || /^(ACTIONS|RUNNER)_/.test(name)) return false;
+  if (name === "GITHUB_TOKEN" || /^(ACTIONS|RUNNER|GIT_CONFIG)_/.test(name)) return false;
+  // "Key" as in a lookup or identifier key, not a credential.
+  if (/(^|_)(TEAM|PROJECT|PARTITION|CACHE|IDEMPOTENCY|SORT|PRIMARY|ROUTING|LOOKUP|STORAGE|OBJECT)_KEY$/.test(name)) return false;
   if (/(^|_)(ACCESS_KEY_ID|WEBHOOK_URL)$/.test(name)) return true;
   if (/_(ID|ALIAS|NAME|PATH|FILE|URL|URI|HOST|REGION|EXISTS|COUNT|LENGTH|TTL)$/.test(name)) return false;
   return /(^|_)(KEY|SECRET|TOKEN|PASSWORD|PASS|DSN|CREDENTIALS?|SERVICE_ACCOUNT(_JSON)?|KEYSTORE(_BASE64)?)(_|$)/.test(name);
@@ -629,8 +632,10 @@ export function credentialKeys(root, files) {
 }
 
 /** The provider a credential belongs to: its live-test key pattern, else a name that starts with the provider. */
-export function keyProvider(name) {
-  for (const [id, pattern] of Object.entries(LIVE_ENV)) if (pattern.test(name)) return id;
+export function keyProvider(fullName) {
+  for (const [id, pattern] of Object.entries(LIVE_ENV)) if (pattern.test(fullName)) return id;
+  // Framework prefixes that expose a setting to the browser: NEXT_PUBLIC_SUPABASE_... is a Supabase key.
+  const name = fullName.replace(/^(NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|PUBLIC)_/, "");
   const prefixes = { GOOGLE_PLAY: "google-cloud", GCP: "google-cloud", GEMINI: "google-ai", HF: "huggingface", HUGGINGFACE: "huggingface", WHATSAPP: "meta", META: "meta", AZURE: "microsoft-graph", MICROSOFT: "microsoft-graph", LANGCHAIN: "langsmith" };
   for (const [prefix, id] of Object.entries(prefixes)) if (name === prefix || name.startsWith(`${prefix}_`)) return id;
   for (const provider of PROVIDERS) {

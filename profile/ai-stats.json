@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-10T11:54:40.631Z",
+  "generatedAt": "2026-12-10T17:51:44.603Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -1207,10 +1207,10 @@
       "status": "ok",
       "value": 193616,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 203801,
-      "docLines": 83379,
-      "withDocs": 287180,
-      "comments": 14145,
+      "withMarkupAndConfig": 203789,
+      "docLines": 83383,
+      "withDocs": 287172,
+      "comments": 14144,
       "topLanguages": [
         {
           "language": "TypeScript",
@@ -1229,7 +1229,7 @@
         },
         {
           "language": "YAML",
-          "code": 8006,
+          "code": 7994,
           "share": 3.9
         },
         {
@@ -1275,8 +1275,8 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1653,
-        "failure": 365
+        "success": 1660,
+        "failure": 367
       },
       "partial": []
     },
@@ -1287,15 +1287,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4410,
+      "value": 4416,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3620,
-      "pullRequests": 645,
+      "commits": 3624,
+      "pullRequests": 647,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4410,
+      "calendar": 4416,
       "activeDays": 119,
       "streak": {
         "current": 11,
@@ -1318,7 +1318,7 @@
       "status": "ok",
       "value": 10.5,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
-      "repoDiskMb": 130.5,
+      "repoDiskMb": 130.6,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -1344,10 +1344,6 @@
         },
         {
           "url": "https://triaxis-product-investor-demo-tlwtdaoq4.vercel.app",
-          "status": 402
-        },
-        {
-          "url": "https://triaxis-www-frontend-import-84t1otvtm.vercel.app",
           "status": 402
         },
         {
@@ -1455,9 +1451,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 629,
+      "value": 631,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 334
+      "last30Days": 336
     },
     "walkthroughs": {
       "status": "ok",
@@ -1522,8 +1518,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1804,
-      "agentPullRequests": 464
+      "agentCommits": 1806,
+      "agentPullRequests": 466
     },
     "agentsLocal": {
       "status": "ok",

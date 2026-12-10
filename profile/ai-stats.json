@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-10T06:45:17.627Z",
+  "generatedAt": "2026-12-10T07:02:13.983Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -36,7 +36,7 @@
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
-      "value": 22,
+      "value": 25,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; provider used in a live, e2e or smoke test or script",
       "items": [
         "Amazon Bedrock",
@@ -54,18 +54,21 @@
         "Groq",
         "Hugging Face",
         "LangSmith",
+        "Microsoft Graph",
         "Ollama",
         "OpenAI",
+        "OpenRouter",
         "PostHog",
         "Resend",
         "Supabase",
         "Vercel API",
-        "WakaTime"
+        "WakaTime",
+        "Zoom"
       ]
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 17,
+      "value": 15,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; used in source, no live test",
       "items": [
         "Anthropic",
@@ -74,10 +77,8 @@
         "Kaggle",
         "Linear",
         "Meta WhatsApp / Graph",
-        "Microsoft Graph",
         "Mixpanel",
         "MLflow",
-        "OpenRouter",
         "Render API",
         "SendGrid",
         "Sentry",
@@ -89,7 +90,7 @@
     },
     "apisIntegrated": {
       "status": "ok",
-      "value": 39,
+      "value": 40,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; client or endpoint used in non-test source",
       "items": [
         "Amazon Bedrock",
@@ -130,7 +131,8 @@
         "Threads API",
         "Twilio",
         "Vercel API",
-        "WakaTime"
+        "WakaTime",
+        "Zoom"
       ]
     },
     "apiKeys": {
@@ -482,7 +484,7 @@
     },
     "integrations": {
       "status": "ok",
-      "value": 41,
+      "value": 42,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; per API: tier, repositories, date the oldest file using it now was added at its path (git history), same for live tests",
       "providers": [
         {
@@ -663,13 +665,13 @@
         },
         {
           "name": "Microsoft Graph",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 1,
           "publicRepos": [
             "AXXESSTRIAXIS"
           ],
           "integratedSince": "2026-07-16T20:08:05+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "MICROSOFT_CLIENT_SECRET"
           ]
@@ -704,13 +706,13 @@
         },
         {
           "name": "OpenRouter",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 1,
           "publicRepos": [
             "AXXESSTRIAXIS"
           ],
           "integratedSince": "2026-07-27T12:44:42+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "OPENROUTER_API_KEY"
           ]
@@ -1023,6 +1025,17 @@
           "keys": []
         },
         {
+          "name": "Zoom",
+          "tier": "live-tested",
+          "repos": 1,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-12-09T15:01:43+05:30",
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
+          "keys": []
+        },
+        {
           "name": "AssemblyAI",
           "tier": "embedded",
           "repos": 1,
@@ -1055,12 +1068,12 @@
         "2026-09": 11,
         "2026-10": 3,
         "2026-11": 3,
-        "2026-12": 5
+        "2026-12": 6
       }
     },
     "apisEmbedded": {
       "status": "ok",
-      "value": 41,
+      "value": 42,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; SDK declared in a manifest or used in source",
       "items": [
         "Amazon Bedrock",
@@ -1103,7 +1116,8 @@
         "Threads API",
         "Twilio",
         "Vercel API",
-        "WakaTime"
+        "WakaTime",
+        "Zoom"
       ],
       "declaredOnly": [
         "AssemblyAI",
@@ -1112,12 +1126,12 @@
     },
     "loc": {
       "status": "ok",
-      "value": 193432,
+      "value": 193523,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 203610,
-      "docLines": 76944,
-      "withDocs": 280554,
-      "comments": 14131,
+      "withMarkupAndConfig": 203701,
+      "docLines": 76955,
+      "withDocs": 280656,
+      "comments": 14136,
       "topLanguages": [
         {
           "language": "TypeScript",
@@ -1131,7 +1145,7 @@
         },
         {
           "language": "JavaScript",
-          "code": 9946,
+          "code": 10037,
           "share": 4.9
         },
         {
@@ -1168,7 +1182,7 @@
     },
     "testCases": {
       "status": "ok",
-      "value": 4215,
+      "value": 4216,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -1182,8 +1196,8 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1651,
-        "failure": 359
+        "success": 1653,
+        "failure": 361
       },
       "partial": []
     },
@@ -1194,15 +1208,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4397,
+      "value": 4401,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3612,
-      "pullRequests": 640,
+      "commits": 3615,
+      "pullRequests": 641,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4397,
+      "calendar": 4401,
       "activeDays": 119,
       "streak": {
         "current": 11,
@@ -1362,9 +1376,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 623,
+      "value": 625,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 328
+      "last30Days": 330
     },
     "walkthroughs": {
       "status": "ok",
@@ -1429,8 +1443,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1798,
-      "agentPullRequests": 458
+      "agentCommits": 1800,
+      "agentPullRequests": 460
     },
     "agentsLocal": {
       "status": "ok",

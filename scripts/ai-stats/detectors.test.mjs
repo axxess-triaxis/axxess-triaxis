@@ -467,3 +467,18 @@ test("AWS services count on their own, by SDK, boto3 or the AWS CLI; the rest st
   assert.equal(dynamoOnly.aws, undefined, "a split-out client is not also counted as AWS (other services)");
   assert.equal(scanRepo(tree({ "src/a.py": 'boto3.client("bedrock-runtime")' })).apis.aws, undefined, "Bedrock stays separate");
 });
+
+test("OpenRouter, Zoom, Threads, Mixpanel and HubSpot are detected by their API hosts", () => {
+  const root = tree({
+    "src/llm.ts": 'fetch("https://openrouter.ai/api/v1/chat/completions");',
+    "src/zoom.ts": 'fetch("https://zoom.us/oauth/token");',
+    "src/threads.ts": 'fetch("https://graph.threads.net/v1.0/me/threads");',
+    "src/track.ts": 'fetch("https://api.mixpanel.com/track");',
+    "src/crm.ts": 'fetch("https://api.hubapi.com/oauth/v1/token");',
+    "scripts/live-smoke.mjs": 'getJson("https://openrouter.ai/api/v1/key");',
+  });
+  const { apis } = scanRepo(root);
+  for (const id of ["zoom", "threads", "mixpanel", "hubspot"]) assert.deepEqual(apis[id], { embedded: false, integrated: true, liveTested: false }, id);
+  assert.deepEqual(apis.openrouter, { embedded: false, integrated: true, liveTested: true });
+  assert.equal(apis.openai, undefined, "OpenRouter is not counted as OpenAI");
+});

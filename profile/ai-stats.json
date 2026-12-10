@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-10T05:18:47.109Z",
+  "generatedAt": "2026-12-10T05:36:53.055Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -36,10 +36,18 @@
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
-      "value": 14,
+      "value": 22,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; provider used in a live, e2e or smoke test or script",
       "items": [
+        "Amazon Bedrock",
+        "Amazon DynamoDB",
+        "Amazon EventBridge",
+        "Amazon SES",
+        "Amazon SQS",
         "AWS (other services)",
+        "AWS End User Messaging Social (WhatsApp)",
+        "AWS Lambda",
+        "AWS Secrets Manager",
         "GitHub",
         "Google Cloud (other)",
         "Google Gemini / Vertex",
@@ -57,18 +65,10 @@
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 23,
+      "value": 15,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; used in source, no live test",
       "items": [
-        "Amazon Bedrock",
-        "Amazon DynamoDB",
-        "Amazon EventBridge",
-        "Amazon SES",
-        "Amazon SQS",
         "Anthropic",
-        "AWS End User Messaging Social (WhatsApp)",
-        "AWS Lambda",
-        "AWS Secrets Manager",
         "Firebase",
         "Google Workspace (Gmail, Drive)",
         "Kaggle",
@@ -724,13 +724,14 @@
         },
         {
           "name": "Amazon SES",
-          "tier": "integrated",
-          "repos": 1,
+          "tier": "live-tested",
+          "repos": 2,
           "publicRepos": [
+            "AXXESSTRIAXIS",
             "Omnidamus"
           ],
           "integratedSince": "2026-09-16T19:23:01+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
@@ -747,41 +748,43 @@
         },
         {
           "name": "AWS End User Messaging Social (WhatsApp)",
-          "tier": "integrated",
-          "repos": 1,
+          "tier": "live-tested",
+          "repos": 2,
           "publicRepos": [
+            "AXXESSTRIAXIS",
             "Omnidamus"
           ],
           "integratedSince": "2026-09-16T19:23:01+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
           "name": "Amazon Bedrock",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 2,
           "publicRepos": [
             "AXXESSTRIAXIS",
             "GALL-e-LEO"
           ],
           "integratedSince": "2026-09-18T18:11:09+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
           "name": "Amazon SQS",
-          "tier": "integrated",
-          "repos": 1,
+          "tier": "live-tested",
+          "repos": 2,
           "publicRepos": [
+            "AXXESSTRIAXIS",
             "repowatch-app"
           ],
           "integratedSince": "2026-09-27T15:21:34+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
           "name": "AWS Secrets Manager",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 4,
           "publicRepos": [
             "axxess-suite",
@@ -790,7 +793,7 @@
             "STILL"
           ],
           "integratedSince": "2026-09-27T15:21:34+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
@@ -824,19 +827,20 @@
         },
         {
           "name": "Amazon DynamoDB",
-          "tier": "integrated",
-          "repos": 2,
+          "tier": "live-tested",
+          "repos": 3,
           "publicRepos": [
+            "AXXESSTRIAXIS",
             "Omnidamus",
             "STILL"
           ],
           "integratedSince": "2026-10-25T11:35:58+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
           "name": "AWS Lambda",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 3,
           "publicRepos": [
             "AXXESSTRIAXIS",
@@ -844,7 +848,7 @@
             "Omnidamus"
           ],
           "integratedSince": "2026-10-25T11:35:58+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
@@ -921,13 +925,14 @@
         },
         {
           "name": "Amazon EventBridge",
-          "tier": "integrated",
-          "repos": 1,
+          "tier": "live-tested",
+          "repos": 2,
           "publicRepos": [
+            "AXXESSTRIAXIS",
             "STILL"
           ],
           "integratedSince": "2026-12-06T14:48:32+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": []
         },
         {
@@ -1013,17 +1018,17 @@
     },
     "loc": {
       "status": "ok",
-      "value": 193041,
+      "value": 193357,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 203135,
-      "docLines": 73357,
-      "withDocs": 276492,
-      "comments": 14069,
+      "withMarkupAndConfig": 203502,
+      "docLines": 76941,
+      "withDocs": 280443,
+      "comments": 14109,
       "topLanguages": [
         {
           "language": "TypeScript",
           "code": 117667,
-          "share": 57.9
+          "share": 57.8
         },
         {
           "language": "Python",
@@ -1032,12 +1037,12 @@
         },
         {
           "language": "JavaScript",
-          "code": 9630,
-          "share": 4.7
+          "code": 9946,
+          "share": 4.9
         },
         {
           "language": "YAML",
-          "code": 7915,
+          "code": 7966,
           "share": 3.9
         },
         {
@@ -1064,12 +1069,12 @@
     },
     "testFiles": {
       "status": "ok",
-      "value": 682,
+      "value": 683,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10"
     },
     "testCases": {
       "status": "ok",
-      "value": 4202,
+      "value": 4211,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -1079,12 +1084,12 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 82,
+      "value": 81.9,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1627,
-        "failure": 358
+        "success": 1634,
+        "failure": 360
       },
       "partial": []
     },
@@ -1095,15 +1100,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4365,
+      "value": 4372,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3591,
-      "pullRequests": 629,
+      "commits": 3596,
+      "pullRequests": 631,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4365,
+      "calendar": 4372,
       "activeDays": 119,
       "streak": {
         "current": 11,
@@ -1263,9 +1268,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 612,
+      "value": 616,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 317
+      "last30Days": 321
     },
     "walkthroughs": {
       "status": "ok",
@@ -1330,8 +1335,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1784,
-      "agentPullRequests": 447
+      "agentCommits": 1788,
+      "agentPullRequests": 451
     },
     "agentsLocal": {
       "status": "ok",

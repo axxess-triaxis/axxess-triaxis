@@ -482,3 +482,21 @@ test("OpenRouter, Zoom, Threads, Mixpanel and HubSpot are detected by their API 
   assert.deepEqual(apis.openrouter, { embedded: false, integrated: true, liveTested: true });
   assert.equal(apis.openai, undefined, "OpenRouter is not counted as OpenAI");
 });
+
+test("Google Workspace APIs count on their own and not as Google Cloud (other)", () => {
+  const root = tree({
+    "src/mail.ts": 'fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages");',
+    "src/files.ts": 'fetch("https://www.googleapis.com/drive/v3/files");',
+    "scripts/live-smoke.mjs": [
+      'googleGet("https://www.googleapis.com/calendar/v3/users/me/calendarList");',
+      'googleGet("https://sheets.googleapis.com/v4/spreadsheets/x");',
+    ].join("\n"),
+  });
+  const { apis } = scanRepo(root);
+  assert.equal(apis.gmail?.integrated, true);
+  assert.equal(apis["google-drive"]?.integrated, true);
+  for (const id of ["google-calendar", "google-sheets"]) assert.equal(apis[id]?.liveTested, true, id);
+  assert.equal(apis["google-cloud"], undefined, "Workspace hosts are not Google Cloud (other)");
+  assert.equal(scanRepo(tree({ "src/a.ts": 'fetch("https://oauth2.googleapis.com/token");' })).apis["google-cloud"]?.integrated, true);
+  assert.equal(keyProvider("GOOGLE_CLIENT_SECRET"), "google-cloud");
+});

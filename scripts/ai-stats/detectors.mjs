@@ -209,7 +209,7 @@ export const PROVIDERS = [
     ),
   ],
   ["google-ai", "Google Gemini / Vertex", [/^@google\/genai$/, /^@google\/generative-ai$/, /^google-genai$/, /^google-generativeai$/, /^google-cloud-aiplatform$/, /^vertexai$/], /generativelanguage\.googleapis\.com|from google import genai|GoogleGenAI\(|vertexai\.init/],
-  ["google-cloud", "Google Cloud (other)", [/^@google-cloud\//, /^google-cloud-(?!aiplatform)/, /^googleapis$/], /@google-cloud\/|from google\.cloud import|googleapis\.com/],
+  ["google-cloud", "Google Cloud (other)", [/^@google-cloud\//, /^google-cloud-(?!aiplatform)/, /^googleapis$/], /@google-cloud\/|from google\.cloud import|(?<!(gmail|sheets|docs|slides)\.)googleapis\.com(?!\/(gmail|drive|upload\/drive|calendar))/],
   ["groq", "Groq", [/^groq$/, /^groq-sdk$/, /^langchain-groq$/], /api\.groq\.com|from groq import|new Groq\(/],
   ["mistral", "Mistral", [/^@mistralai\//, /^mistralai$/], /api\.mistral\.ai|from mistralai/],
   ["cohere", "Cohere", [/^cohere(-ai)?$/], /api\.cohere\.(ai|com)|import cohere/],
@@ -229,7 +229,13 @@ export const PROVIDERS = [
   ["github", "GitHub", [/^@octokit\//, /^PyGithub$/i, /^@actions\/github$/], /api\.github\.com|new Octokit\(|from github import/],
   ["linear", "Linear", [/^@linear\/sdk$/], /api\.linear\.app|new LinearClient\(/],
   ["slack", "Slack", [/^@slack\//, /^slack[-_]sdk$/, /^slack-bolt$/], /slack\.com\/api|@slack\/web-api|from slack_sdk/],
-  ["google-workspace", "Google Workspace (Gmail, Drive)", [/^@googleapis\/(gmail|drive)/], /gmail\.googleapis\.com|www\.googleapis\.com\/(gmail|drive)/],
+  // Google Workspace, one API each.
+  ["gmail", "Gmail API", [/^@googleapis\/gmail$/], /gmail\.googleapis\.com|www\.googleapis\.com\/gmail/],
+  ["google-drive", "Google Drive API", [/^@googleapis\/drive$/], /www\.googleapis\.com\/(upload\/)?drive/],
+  ["google-calendar", "Google Calendar API", [/^@googleapis\/calendar$/], /www\.googleapis\.com\/calendar/],
+  ["google-sheets", "Google Sheets API", [/^@googleapis\/sheets$/], /sheets\.googleapis\.com/],
+  ["google-docs", "Google Docs API", [/^@googleapis\/docs$/], /docs\.googleapis\.com/],
+  ["google-slides", "Google Slides API", [/^@googleapis\/slides$/], /slides\.googleapis\.com/],
   ["microsoft-graph", "Microsoft Graph", [/^@microsoft\/microsoft-graph-client$/, /^msgraph/], /graph\.microsoft\.com/],
   ["vapi", "Vapi", [/^@vapi-ai\//], /api\.vapi\.ai/],
   ["elevenlabs", "ElevenLabs", [/^elevenlabs$/, /^@elevenlabs\//], /api\.elevenlabs\.io/],
@@ -280,7 +286,6 @@ export const LIVE_ENV = {
   linear: /\bLINEAR_API_KEY\b/,
   slack: /\bSLACK_(BOT_TOKEN|WEBHOOK_URL)\b/,
   "microsoft-graph": /\b(MICROSOFT|AZURE)_(CLIENT_ID|TENANT_ID)\b/,
-  "google-workspace": /\bGOOGLE_(CLIENT_ID|OAUTH_CLIENT_ID)\b/,
   serpapi: /\bSERPAPI_(API_)?KEY\b/,
   speechmatics: /\bSPEECHMATICS_API_KEY\b/,
   assemblyai: /\bASSEMBLYAI_API_KEY\b/,
@@ -674,7 +679,7 @@ export function keyProvider(fullName) {
   for (const [id, pattern] of Object.entries(LIVE_ENV)) if (pattern.test(fullName)) return id;
   // Framework prefixes that expose a setting to the browser: NEXT_PUBLIC_SUPABASE_... is a Supabase key.
   const name = fullName.replace(/^(NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|PUBLIC)_/, "");
-  const prefixes = { GOOGLE_PLAY: "google-cloud", GCP: "google-cloud", GEMINI: "google-ai", HF: "huggingface", HUGGINGFACE: "huggingface", WHATSAPP: "meta", META: "meta", AZURE: "microsoft-graph", MICROSOFT: "microsoft-graph", LANGCHAIN: "langsmith" };
+  const prefixes = { GOOGLE_PLAY: "google-cloud", GOOGLE_CLIENT: "google-cloud", GOOGLE_OAUTH: "google-cloud", GCP: "google-cloud", GEMINI: "google-ai", HF: "huggingface", HUGGINGFACE: "huggingface", WHATSAPP: "meta", META: "meta", AZURE: "microsoft-graph", MICROSOFT: "microsoft-graph", LANGCHAIN: "langsmith" };
   for (const [prefix, id] of Object.entries(prefixes)) if (name === prefix || name.startsWith(`${prefix}_`)) return id;
   for (const provider of PROVIDERS) {
     const prefix = provider.id.toUpperCase().replace(/-/g, "_");

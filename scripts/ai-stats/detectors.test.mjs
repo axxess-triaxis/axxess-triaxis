@@ -451,3 +451,19 @@ test("follow-up PR 27: scans count identical files from earlier repositories", (
   rememberScan(scanRepo(tree(files), { seen, seenPaths }), { seen, seenPaths, key: "x" });
   assert.equal(scanRepo(tree(files), { seen, seenPaths }).duplicateFiles, 2);
 });
+
+test("AWS services count on their own, by SDK, boto3 or the AWS CLI; the rest stay in AWS (other services)", () => {
+  const root = tree({
+    "src/store.ts": 'import { DynamoDBClient } from "@aws-sdk/client-dynamodb";\nimport { SESv2Client } from "@aws-sdk/client-sesv2";',
+    "worker/app.py": 'import boto3\nsm = boto3.client("secretsmanager")\nev = boto3.client("events")',
+    "src/upload.ts": 'import { S3Client } from "@aws-sdk/client-s3";',
+    "scripts/live-smoke.mjs": 'execFileSync("aws", ["sqs", "get-queue-attributes", "--queue-url", url]);\nexecFileSync("aws", ["lambda", "get-function-url-config"]);',
+  });
+  const { apis } = scanRepo(root);
+  for (const id of ["aws-dynamodb", "aws-ses", "aws-secrets-manager", "aws-eventbridge"]) assert.deepEqual(apis[id], { embedded: false, integrated: true, liveTested: false }, id);
+  for (const id of ["aws-sqs", "aws-lambda"]) assert.equal(apis[id]?.liveTested, true, id);
+  assert.equal(apis.aws?.integrated, true, "S3 stays in AWS (other services)");
+  const dynamoOnly = scanRepo(tree({ "src/store.ts": 'import { DynamoDBClient } from "@aws-sdk/client-dynamodb";' })).apis;
+  assert.equal(dynamoOnly.aws, undefined, "a split-out client is not also counted as AWS (other services)");
+  assert.equal(scanRepo(tree({ "src/a.py": 'boto3.client("bedrock-runtime")' })).apis.aws, undefined, "Bedrock stays separate");
+});

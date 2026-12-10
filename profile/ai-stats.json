@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-10T05:36:53.055Z",
+  "generatedAt": "2026-12-10T06:45:17.627Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -65,7 +65,7 @@
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 15,
+      "value": 17,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; used in source, no live test",
       "items": [
         "Anthropic",
@@ -75,19 +75,21 @@
         "Linear",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
+        "Mixpanel",
         "MLflow",
+        "OpenRouter",
         "Render API",
         "SendGrid",
         "Sentry",
         "SerpApi",
-        "Slack",
         "Speechmatics",
+        "Threads API",
         "Twilio"
       ]
     },
     "apisIntegrated": {
       "status": "ok",
-      "value": 37,
+      "value": 39,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; client or endpoint used in non-test source",
       "items": [
         "Amazon Bedrock",
@@ -112,18 +114,20 @@
         "Linear",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
+        "Mixpanel",
         "MLflow",
         "Ollama",
         "OpenAI",
+        "OpenRouter",
         "PostHog",
         "Render API",
         "Resend",
         "SendGrid",
         "Sentry",
         "SerpApi",
-        "Slack",
         "Speechmatics",
         "Supabase",
+        "Threads API",
         "Twilio",
         "Vercel API",
         "WakaTime"
@@ -131,7 +135,7 @@
     },
     "apiKeys": {
       "status": "ok",
-      "value": 48,
+      "value": 55,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; credential names (API key, token, secret, password, DSN, service account) read in source, live tests, workflows or .env examples, matched to a listed API; unit tests left out",
       "keys": [
         {
@@ -267,6 +271,30 @@
           "since": "2026-07-02T21:04:39+05:30"
         },
         {
+          "key": "EXPO_PUBLIC_MIXPANEL_TOKEN",
+          "provider": "Mixpanel",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
+          "key": "MIXPANEL_SERVICE_ACCOUNT_SECRET",
+          "provider": "Mixpanel",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
+          "key": "MIXPANEL_SERVICE_ACCOUNT_USERNAME",
+          "provider": "Mixpanel",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
+          "key": "NEXT_PUBLIC_MIXPANEL_TOKEN",
+          "provider": "Mixpanel",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
+        },
+        {
           "key": "OLLAMA_API_KEY",
           "provider": "Ollama",
           "repos": 1,
@@ -283,6 +311,12 @@
           "provider": "OpenAI",
           "repos": 1,
           "since": "2026-12-09T15:01:46+05:30"
+        },
+        {
+          "key": "OPENROUTER_API_KEY",
+          "provider": "OpenRouter",
+          "repos": 1,
+          "since": "2026-07-11T13:26:25+05:30"
         },
         {
           "key": "EXPO_PUBLIC_POSTHOG_KEY",
@@ -393,6 +427,18 @@
           "since": "2026-07-02T21:04:39+05:30"
         },
         {
+          "key": "THREADS_ACCESS_TOKEN",
+          "provider": "Threads API",
+          "repos": 1,
+          "since": "2026-07-11T13:26:25+05:30"
+        },
+        {
+          "key": "THREADS_APP_SECRET",
+          "provider": "Threads API",
+          "repos": 1,
+          "since": "2026-12-06T09:09:18+05:30"
+        },
+        {
           "key": "TWILIO_AUTH_TOKEN",
           "provider": "Twilio",
           "repos": 1,
@@ -423,7 +469,7 @@
           "since": "2026-12-03T17:25:21+05:30"
         }
       ],
-      "otherCredentials": 84
+      "otherCredentials": 77
     },
     "actionsSecrets": {
       "status": "ok",
@@ -436,24 +482,9 @@
     },
     "integrations": {
       "status": "ok",
-      "value": 38,
+      "value": 41,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; per API: tier, repositories, date the oldest file using it now was added at its path (git history), same for live tests",
       "providers": [
-        {
-          "name": "LangSmith",
-          "tier": "live-tested",
-          "repos": 3,
-          "publicRepos": [
-            "asura",
-            "axxess-triaxis",
-            "AXXESSTRIAXIS"
-          ],
-          "integratedSince": "2026-07-02T21:04:39+05:30",
-          "liveTestedSince": "2026-11-25T19:40:27+05:30",
-          "keys": [
-            "LANGSMITH_API_KEY"
-          ]
-        },
         {
           "name": "Meta WhatsApp / Graph",
           "tier": "integrated",
@@ -475,6 +506,22 @@
           ]
         },
         {
+          "name": "Mixpanel",
+          "tier": "integrated",
+          "repos": 1,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-07-02T21:04:39+05:30",
+          "liveTestedSince": null,
+          "keys": [
+            "EXPO_PUBLIC_MIXPANEL_TOKEN",
+            "MIXPANEL_SERVICE_ACCOUNT_SECRET",
+            "MIXPANEL_SERVICE_ACCOUNT_USERNAME",
+            "NEXT_PUBLIC_MIXPANEL_TOKEN"
+          ]
+        },
+        {
           "name": "PostHog",
           "tier": "live-tested",
           "repos": 2,
@@ -488,21 +535,6 @@
             "EXPO_PUBLIC_POSTHOG_KEY",
             "NEXT_PUBLIC_POSTHOG_KEY",
             "POSTHOG_PERSONAL_API_KEY"
-          ]
-        },
-        {
-          "name": "Sentry",
-          "tier": "integrated",
-          "repos": 1,
-          "publicRepos": [
-            "AXXESSTRIAXIS"
-          ],
-          "integratedSince": "2026-07-02T21:04:39+05:30",
-          "liveTestedSince": null,
-          "keys": [
-            "NEXT_PUBLIC_SENTRY_DSN",
-            "SENTRY_AUTH_TOKEN",
-            "SENTRY_DSN"
           ]
         },
         {
@@ -541,46 +573,6 @@
           ]
         },
         {
-          "name": "Google Cloud (other)",
-          "tier": "live-tested",
-          "repos": 2,
-          "publicRepos": [
-            "AXXESSTRIAXIS",
-            "callismatic"
-          ],
-          "integratedSince": "2026-07-14T11:43:17+05:30",
-          "liveTestedSince": "2026-12-09T15:01:43+05:30",
-          "keys": [
-            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
-          ]
-        },
-        {
-          "name": "Linear",
-          "tier": "integrated",
-          "repos": 1,
-          "publicRepos": [
-            "AXXESSTRIAXIS"
-          ],
-          "integratedSince": "2026-07-14T11:43:17+05:30",
-          "liveTestedSince": null,
-          "keys": [
-            "LINEAR_API_KEY"
-          ]
-        },
-        {
-          "name": "Slack",
-          "tier": "integrated",
-          "repos": 1,
-          "publicRepos": [
-            "AXXESSTRIAXIS"
-          ],
-          "integratedSince": "2026-07-14T11:43:17+05:30",
-          "liveTestedSince": null,
-          "keys": [
-            "SLACK_CLIENT_SECRET"
-          ]
-        },
-        {
           "name": "Anthropic",
           "tier": "integrated",
           "repos": 2,
@@ -612,6 +604,20 @@
             "GITHUB_APP_CLIENT_SECRET",
             "GITHUB_APP_PRIVATE_KEY",
             "GITHUB_WEBHOOK_SECRET"
+          ]
+        },
+        {
+          "name": "Google Cloud (other)",
+          "tier": "live-tested",
+          "repos": 2,
+          "publicRepos": [
+            "AXXESSTRIAXIS",
+            "callismatic"
+          ],
+          "integratedSince": "2026-07-14T19:29:05+05:30",
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
+          "keys": [
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ]
         },
         {
@@ -666,6 +672,76 @@
           "liveTestedSince": null,
           "keys": [
             "MICROSOFT_CLIENT_SECRET"
+          ]
+        },
+        {
+          "name": "Linear",
+          "tier": "integrated",
+          "repos": 1,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-07-21T23:46:54+05:30",
+          "liveTestedSince": null,
+          "keys": [
+            "LINEAR_API_KEY"
+          ]
+        },
+        {
+          "name": "Sentry",
+          "tier": "integrated",
+          "repos": 1,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-07-27T07:59:08Z",
+          "liveTestedSince": null,
+          "keys": [
+            "NEXT_PUBLIC_SENTRY_DSN",
+            "SENTRY_AUTH_TOKEN",
+            "SENTRY_DSN"
+          ]
+        },
+        {
+          "name": "OpenRouter",
+          "tier": "integrated",
+          "repos": 1,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-07-27T12:44:42+05:30",
+          "liveTestedSince": null,
+          "keys": [
+            "OPENROUTER_API_KEY"
+          ]
+        },
+        {
+          "name": "Threads API",
+          "tier": "integrated",
+          "repos": 2,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-08-02T16:00:32+05:30",
+          "liveTestedSince": null,
+          "keys": [
+            "THREADS_ACCESS_TOKEN",
+            "THREADS_APP_SECRET"
+          ]
+        },
+        {
+          "name": "LangSmith",
+          "tier": "live-tested",
+          "repos": 3,
+          "publicRepos": [
+            "asura",
+            "axxess-triaxis",
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-08-20T12:52:22+05:30",
+          "liveTestedSince": "2026-11-25T19:40:27+05:30",
+          "keys": [
+            "LANGSMITH_API_KEY"
           ]
         },
         {
@@ -958,10 +1034,24 @@
           "keys": [
             "ASSEMBLYAI_API_KEY"
           ]
+        },
+        {
+          "name": "Slack",
+          "tier": "embedded",
+          "repos": 1,
+          "publicRepos": [
+            "callismatic"
+          ],
+          "integratedSince": null,
+          "liveTestedSince": null,
+          "keys": [
+            "SLACK_CLIENT_SECRET"
+          ]
         }
       ],
       "byMonth": {
         "2026-07": 15,
+        "2026-08": 2,
         "2026-09": 11,
         "2026-10": 3,
         "2026-11": 3,
@@ -970,7 +1060,7 @@
     },
     "apisEmbedded": {
       "status": "ok",
-      "value": 38,
+      "value": 41,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; SDK declared in a manifest or used in source",
       "items": [
         "Amazon Bedrock",
@@ -996,9 +1086,11 @@
         "Linear",
         "Meta WhatsApp / Graph",
         "Microsoft Graph",
+        "Mixpanel",
         "MLflow",
         "Ollama",
         "OpenAI",
+        "OpenRouter",
         "PostHog",
         "Render API",
         "Resend",
@@ -1008,32 +1100,34 @@
         "Slack",
         "Speechmatics",
         "Supabase",
+        "Threads API",
         "Twilio",
         "Vercel API",
         "WakaTime"
       ],
       "declaredOnly": [
-        "AssemblyAI"
+        "AssemblyAI",
+        "Slack"
       ]
     },
     "loc": {
       "status": "ok",
-      "value": 193357,
+      "value": 193432,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 203502,
-      "docLines": 76941,
-      "withDocs": 280443,
-      "comments": 14109,
+      "withMarkupAndConfig": 203610,
+      "docLines": 76944,
+      "withDocs": 280554,
+      "comments": 14131,
       "topLanguages": [
         {
           "language": "TypeScript",
-          "code": 117667,
+          "code": 117742,
           "share": 57.8
         },
         {
           "language": "Python",
           "code": 50597,
-          "share": 24.9
+          "share": 24.8
         },
         {
           "language": "JavaScript",
@@ -1042,7 +1136,7 @@
         },
         {
           "language": "YAML",
-          "code": 7966,
+          "code": 7999,
           "share": 3.9
         },
         {
@@ -1074,7 +1168,7 @@
     },
     "testCases": {
       "status": "ok",
-      "value": 4211,
+      "value": 4215,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; one per it()/test()/def test_ call site"
     },
     "liveTestFiles": {
@@ -1084,12 +1178,12 @@
     },
     "ciSuccessRate30d": {
       "status": "ok",
-      "value": 81.9,
+      "value": 82.1,
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1634,
-        "failure": 360
+        "success": 1651,
+        "failure": 359
       },
       "partial": []
     },
@@ -1100,15 +1194,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4372,
+      "value": 4397,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3596,
-      "pullRequests": 631,
+      "commits": 3612,
+      "pullRequests": 640,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4372,
+      "calendar": 4397,
       "activeDays": 119,
       "streak": {
         "current": 11,
@@ -1131,7 +1225,7 @@
       "status": "ok",
       "value": 10.5,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
-      "repoDiskMb": 130.1,
+      "repoDiskMb": 130.2,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -1236,7 +1330,7 @@
         "STILL",
         "axxess-suite"
       ],
-      "releases": 5,
+      "releases": 7,
       "partial": []
     },
     "pluginsAnthropic": {
@@ -1264,13 +1358,13 @@
       "value": 101,
       "source": "merged pull requests by the owner titled feat: (Conventional Commits)",
       "last30Days": 63,
-      "releases": 5
+      "releases": 7
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 616,
+      "value": 623,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 321
+      "last30Days": 328
     },
     "walkthroughs": {
       "status": "ok",
@@ -1335,8 +1429,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1788,
-      "agentPullRequests": 451
+      "agentCommits": 1798,
+      "agentPullRequests": 458
     },
     "agentsLocal": {
       "status": "ok",

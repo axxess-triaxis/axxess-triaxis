@@ -246,6 +246,11 @@ export const PROVIDERS = [
   ["openweather", "OpenWeather", [], /api\.openweathermap\.org/],
   ["vercel", "Vercel API", [/^@vercel\/(sdk|client)$/], /api\.vercel\.com/],
   ["render", "Render API", [], /api\.render\.com/],
+  ["openrouter", "OpenRouter", [/^@openrouter\//, /^openrouter$/], /openrouter\.ai\/api/],
+  ["zoom", "Zoom", [/^@zoom\//], /api\.zoom\.us|zoom\.us\/oauth/],
+  ["threads", "Threads API", [], /graph\.threads\.net/],
+  ["mixpanel", "Mixpanel", [/^mixpanel(-browser)?$/], /api(-js)?\.mixpanel\.com/],
+  ["hubspot", "HubSpot", [/^@hubspot\/api-client$/, /^hubspot-api-client$/], /api\.hubapi\.com/],
   ["wakatime", "WakaTime", [], /wakatime\.com\/api/],
 ].map(([id, name, packages, code]) => ({ id, name, packages, code }));
 

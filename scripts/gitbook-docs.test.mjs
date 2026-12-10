@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { absolutize, groupRepos, renderPage, renderSummary, rewriteReadme, slug } from "./gitbook-docs.mjs";
+import { absolutize, groupRepos, renderPage, renderSummary, rewriteReadme, slug, stripHtmlComments } from "./gitbook-docs.mjs";
 
 const ctx = { owner: "o", repo: "r", branch: "main" };
 
@@ -30,6 +30,12 @@ test("rewriteReadme drops the first H1 and HTML comments and fixes links", () =>
   assert.ok(out.includes("src=\"https://raw.githubusercontent.com/o/r/main/a.svg\""));
   assert.ok(out.includes("href=\"https://k.l\""));
   assert.ok(out.includes("[ref]: https://github.com/o/r/blob/main/guide.md"));
+});
+
+test("stripHtmlComments leaves no comment opener behind", () => {
+  assert.equal(stripHtmlComments("a<!-- x -->b"), "ab");
+  assert.ok(!stripHtmlComments("<!<!-- x -->-- y -->z").includes("<!--"));
+  assert.ok(!stripHtmlComments("text <!-- unclosed").includes("<!--"));
 });
 
 test("groupRepos keeps known groups in order and puts the rest last", () => {

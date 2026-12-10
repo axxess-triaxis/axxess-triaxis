@@ -45,10 +45,22 @@ export function absolutize(url, { owner, repo, branch, image }) {
     : `https://github.com/${owner}/${repo}/blob/${branch}/${path}`;
 }
 
+// Removes HTML comments. Repeats until nothing changes, so nested or overlapping comments cannot
+// leave a new "<!--" behind, then drops any unclosed opener that is left.
+export function stripHtmlComments(text) {
+  let out = text;
+  let prev;
+  do {
+    prev = out;
+    out = out.replace(/<!--[\s\S]*?-->/g, "");
+  } while (out !== prev);
+  return out.replace(/<!--/g, "");
+}
+
 // Rewrites a README so it reads on its own inside GitBook: absolute links and images, no HTML
 // comments, and no leading H1 (the page supplies its own title).
 export function rewriteReadme(md, ctx) {
-  let out = md.replace(/\r\n/g, "\n").replace(/<!--[\s\S]*?-->/g, "");
+  let out = stripHtmlComments(md.replace(/\r\n/g, "\n"));
   out = out.replace(/^\s*#\s+[^\n]*\n/, "");
   // Markdown images and links: ![alt](url "title") and [text](url "title")
   out = out.replace(/(!?)\[([^\]]*)\]\(\s*<?([^)\s>]+)>?((?:\s+"[^"]*")?)\s*\)/g,

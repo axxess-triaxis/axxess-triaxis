@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-10T07:02:13.983Z",
+  "generatedAt": "2026-12-10T07:18:24.415Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -73,7 +73,7 @@
       "items": [
         "Anthropic",
         "Firebase",
-        "Google Workspace (Gmail, Drive)",
+        "Gmail API",
         "Kaggle",
         "Linear",
         "Meta WhatsApp / Graph",
@@ -105,9 +105,9 @@
         "AWS Secrets Manager",
         "Firebase",
         "GitHub",
+        "Gmail API",
         "Google Cloud (other)",
         "Google Gemini / Vertex",
-        "Google Workspace (Gmail, Drive)",
         "Groq",
         "Hugging Face",
         "Kaggle",
@@ -137,7 +137,7 @@
     },
     "apiKeys": {
       "status": "ok",
-      "value": 55,
+      "value": 56,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; credential names (API key, token, secret, password, DSN, service account) read in source, live tests, workflows or .env examples, matched to a listed API; unit tests left out",
       "keys": [
         {
@@ -181,6 +181,12 @@
           "provider": "GitHub",
           "repos": 1,
           "since": "2026-09-27T19:17:18+05:30"
+        },
+        {
+          "key": "GOOGLE_CLIENT_SECRET",
+          "provider": "Google Cloud (other)",
+          "repos": 1,
+          "since": "2026-07-02T21:04:39+05:30"
         },
         {
           "key": "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
@@ -471,7 +477,7 @@
           "since": "2026-12-03T17:25:21+05:30"
         }
       ],
-      "otherCredentials": 77
+      "otherCredentials": 76
     },
     "actionsSecrets": {
       "status": "ok",
@@ -619,6 +625,7 @@
           "integratedSince": "2026-07-14T19:29:05+05:30",
           "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
+            "GOOGLE_CLIENT_SECRET",
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ]
         },
@@ -653,7 +660,7 @@
           ]
         },
         {
-          "name": "Google Workspace (Gmail, Drive)",
+          "name": "Gmail API",
           "tier": "integrated",
           "repos": 1,
           "publicRepos": [
@@ -1089,9 +1096,9 @@
         "AWS Secrets Manager",
         "Firebase",
         "GitHub",
+        "Gmail API",
         "Google Cloud (other)",
         "Google Gemini / Vertex",
-        "Google Workspace (Gmail, Drive)",
         "Groq",
         "Hugging Face",
         "Kaggle",
@@ -1129,8 +1136,8 @@
       "value": 193523,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
       "withMarkupAndConfig": 203701,
-      "docLines": 76955,
-      "withDocs": 280656,
+      "docLines": 76956,
+      "withDocs": 280657,
       "comments": 14136,
       "topLanguages": [
         {
@@ -1196,8 +1203,8 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1653,
-        "failure": 361
+        "success": 1655,
+        "failure": 362
       },
       "partial": []
     },
@@ -1208,15 +1215,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4401,
+      "value": 4403,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
       "commits": 3615,
-      "pullRequests": 641,
+      "pullRequests": 643,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4401,
+      "calendar": 4403,
       "activeDays": 119,
       "streak": {
         "current": 11,

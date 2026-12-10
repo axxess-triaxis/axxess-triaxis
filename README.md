@@ -168,18 +168,18 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 
 | | Number | Source, date |
 |---|---|---|
-| GitHub contributions (last year) | **3,005** | GitHub GraphQL `contributionCalendar`, 2026-12-03 |
-| Commits | **2,404** | GitHub GraphQL `totalCommitContributions`, 2026-12-03 |
-| Pull requests opened / merged | **505 / 446** | GitHub search `author:axxess-triaxis is:pr`, 2026-12-03 |
-| Issues opened | **35** | GitHub search `author:axxess-triaxis is:issue`, 2026-12-03 |
-| PR reviews | 40 | *CV* (GitHub profile analysis), 2026-12-02 |
-| Activity | 110 active days, longest streak 31 days, peak 132 contributions on 29 Oct 2026 (the day the suite was verified end to end) | *CV* (GitHub profile analysis), 2026-12-02 |
-| Public repositories | **23** (18 original, 5 research forks) | GitHub REST `/user`, 2026-12-03 |
-| Languages | 19; original code about 70% TypeScript, 23% Python, plus JavaScript, PLpgSQL, C#, Rust, Go | *CV* (GitHub profile analysis), 2026-12-02 |
+| GitHub contributions (last year) | **4,362** | GitHub GraphQL `contributionCalendar`, 2026-12-10 |
+| Commits | **2,856** | GitHub GraphQL `totalCommitContributions`, 2026-12-10 |
+| Pull requests opened / merged | **635 / 612** | GitHub search `author:axxess-triaxis is:pr`, 2026-12-10 |
+| Issues opened | **36** | GitHub search `author:axxess-triaxis is:issue`, 2026-12-10 |
+| PR reviews | **70** | GitHub GraphQL `totalPullRequestReviewContributions`, 2026-12-10 |
+| Activity | 119 active days, longest streak 31 days, current streak 11 days, peak 181 contributions on 7 Dec 2026 | GitHub GraphQL `contributionCalendar`, 2026-12-10 |
+| Public repositories | **27** (20 original, 7 forks) | GitHub REST `/users/axxess-triaxis/repos`, 2026-12-10 |
+| Languages | 20 across original repos; by bytes about 62% TypeScript, 23% Python, 12% JavaScript, plus PLpgSQL, C#, Rust, Go, Java | GitHub REST `/repos/{repo}/languages`, 2026-12-10 |
 | Core code | about 280K lines across the suite | *CV*, founder-stated, 2026-12-02 |
 | CodersRank | **811.6, top 1%** overall; T-SQL top 0.6% worldwide, PLpgSQL top 2%, TypeScript top 4%, Python top 4% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/) profile, read 2026-12-08 |
-| Git Ranker | Diamond tier, score 11,196, top 10.11% (rank #38) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-09 (live badge at the top) |
-| GitScore | top 3% of GitHub accounts | *CV*, 2026-12-02 (live card at the top) |
+| Git Ranker | Diamond tier, score 11,196, top 10.11% (rank #38) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-10 (live badge at the top) |
+| GitScore | 253 / 1000 (grade C), top 3% of GitHub accounts | [GitScore](https://gitscore.live/axxess-triaxis) card, read 2026-12-10 (live card at the top) |
 | Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis) report, read 2026-12-03 |
 
 Third-party scores are computed from public repository activity. They are not audited rankings.

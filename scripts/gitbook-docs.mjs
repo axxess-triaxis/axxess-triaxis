@@ -45,16 +45,27 @@ export function absolutize(url, { owner, repo, branch, image }) {
     : `https://github.com/${owner}/${repo}/blob/${branch}/${path}`;
 }
 
-// Removes HTML comments. Repeats until nothing changes, so nested or overlapping comments cannot
-// leave a new "<!--" behind, then drops any unclosed opener that is left.
+// Removes HTML comments in one left-to-right scan: text is copied up to each "<!--" and resumes
+// after its "-->"; an unclosed comment drops the rest of the text. Nothing removed can join with
+// its neighbours into a new "<!--", because the output is only ever text between comments, and a
+// final check drops any opener that two kept pieces form together.
 export function stripHtmlComments(text) {
-  let out = text;
-  let prev;
-  do {
-    prev = out;
-    out = out.replace(/<!--[\s\S]*?-->/g, "");
-  } while (out !== prev);
-  return out.replace(/<!--/g, "");
+  const OPEN = "<!--";
+  const CLOSE = "-->";
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    const start = text.indexOf(OPEN, i);
+    if (start === -1) {
+      out += text.slice(i);
+      break;
+    }
+    out += text.slice(i, start);
+    const end = text.indexOf(CLOSE, start + OPEN.length);
+    if (end === -1) break;
+    i = end + CLOSE.length;
+  }
+  return out.includes(OPEN) ? out.split(OPEN).join("") : out;
 }
 
 // Rewrites a README so it reads on its own inside GitBook: absolute links and images, no HTML

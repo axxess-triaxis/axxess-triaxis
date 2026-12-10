@@ -169,12 +169,45 @@ export function countTestCases(text, file) {
   return plain.length + each.length;
 }
 
+/**
+ * AWS services counted on their own: [id, name, SDK package names, boto3 / AWS CLI service names]. A service is used
+ * through its SDK client, boto3.client("x"), or the AWS CLI ("aws x verb", or execFileSync("aws", ["x", "verb"])).
+ */
+const AWS_SERVICES = [
+  ["aws-lambda", "AWS Lambda", "lambda", "lambda"],
+  ["aws-secrets-manager", "AWS Secrets Manager", "secrets-manager", "secretsmanager"],
+  ["aws-dynamodb", "Amazon DynamoDB", "dynamodb", "dynamodb"],
+  ["aws-sqs", "Amazon SQS", "sqs", "sqs"],
+  ["aws-eventbridge", "Amazon EventBridge", "eventbridge", "events"],
+  ["aws-ses", "Amazon SES", "ses|sesv2", "ses|sesv2"],
+  ["aws-social-messaging", "AWS End User Messaging Social (WhatsApp)", "socialmessaging", "socialmessaging"],
+];
+const awsProvider = ([id, name, sdk, cli]) => [
+  id,
+  name,
+  [new RegExp(`^@aws-sdk/(client|lib)-(${sdk})$`)],
+  new RegExp(
+    `@aws-sdk/(client|lib)-(${sdk})["'/]|boto3\\.(client|resource)\\(\\s*["'](${cli})["']` +
+      `|["'](${cli})["'],\\s*["'][a-z]+(-[a-z]+)+["']|\\baws (${cli}) [a-z]+(-[a-z]+)+`,
+  ),
+];
+const AWS_SDK_NAMES = AWS_SERVICES.map(([, , sdk]) => sdk).join("|");
+const AWS_CLI_NAMES = AWS_SERVICES.map(([, , , cli]) => cli).join("|");
+
 /** External APIs, matched by package (embedded) and by use in code (integrated). */
 export const PROVIDERS = [
   ["anthropic", "Anthropic", [/^@anthropic-ai\//, /^anthropic$/, /^claude-agent-sdk$/], /api\.anthropic\.com|from anthropic import|import anthropic|@anthropic-ai\/sdk|new Anthropic\(|anthropic\.Anthropic\(/],
   ["openai", "OpenAI", [/^openai$/, /^@openai\//, /^langchain-openai$/, /^@langchain\/openai$/], /api\.openai\.com|from openai import|import openai|new OpenAI\(|OpenAI\(\s*\)/],
   ["bedrock", "Amazon Bedrock", [/^@aws-sdk\/client-bedrock/, /^langchain-aws$/], /bedrock-runtime|BedrockRuntimeClient|client\(\s*["']bedrock|ConverseCommand|invoke_model/],
-  ["aws", "AWS (other services)", [/^@aws-sdk\/(?!client-bedrock)/, /^boto3$/, /^aws-cdk-lib$/, /^aws-lambda-powertools$/], /@aws-sdk\/client-|boto3\.(client|resource)\(|aws-cdk-lib/],
+  ...AWS_SERVICES.map(awsProvider),
+  [
+    "aws",
+    "AWS (other services)",
+    [new RegExp(`^@aws-sdk/(?!client-bedrock|(client|lib)-(${AWS_SDK_NAMES})$)`), /^boto3$/, /^aws-cdk-lib$/, /^aws-lambda-powertools$/],
+    new RegExp(
+      `@aws-sdk/client-(?!bedrock|(${AWS_SDK_NAMES})["'/])|boto3\\.(client|resource)\\(\\s*["'](?!bedrock|(${AWS_CLI_NAMES})["'])|aws-cdk-lib`,
+    ),
+  ],
   ["google-ai", "Google Gemini / Vertex", [/^@google\/genai$/, /^@google\/generative-ai$/, /^google-genai$/, /^google-generativeai$/, /^google-cloud-aiplatform$/, /^vertexai$/], /generativelanguage\.googleapis\.com|from google import genai|GoogleGenAI\(|vertexai\.init/],
   ["google-cloud", "Google Cloud (other)", [/^@google-cloud\//, /^google-cloud-(?!aiplatform)/, /^googleapis$/], /@google-cloud\/|from google\.cloud import|googleapis\.com/],
   ["groq", "Groq", [/^groq$/, /^groq-sdk$/, /^langchain-groq$/], /api\.groq\.com|from groq import|new Groq\(/],

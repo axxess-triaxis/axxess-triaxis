@@ -1,6 +1,6 @@
 {
   "owner": "axxess-triaxis",
-  "generatedAt": "2026-12-10T07:34:59.819Z",
+  "generatedAt": "2026-12-10T11:54:40.631Z",
   "viewer": "axxess-triaxis",
   "tokenStatus": "valid",
   "scannedRepos": [
@@ -36,7 +36,7 @@
   "metrics": {
     "apisLiveTested": {
       "status": "ok",
-      "value": 30,
+      "value": 33,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; provider used in a live, e2e or smoke test or script",
       "items": [
         "Amazon Bedrock",
@@ -44,6 +44,7 @@
         "Amazon EventBridge",
         "Amazon SES",
         "Amazon SQS",
+        "AssemblyAI",
         "AWS (other services)",
         "AWS End User Messaging Social (WhatsApp)",
         "AWS Lambda",
@@ -59,6 +60,7 @@
         "Groq",
         "Hugging Face",
         "LangSmith",
+        "Meta WhatsApp / Graph",
         "Microsoft Graph",
         "Ollama",
         "OpenAI",
@@ -66,6 +68,7 @@
         "PostHog",
         "Resend",
         "Supabase",
+        "Twilio",
         "Vercel API",
         "WakaTime",
         "Zoom"
@@ -73,7 +76,7 @@
     },
     "apisIntegratedNotLiveTested": {
       "status": "ok",
-      "value": 15,
+      "value": 13,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; used in source, no live test",
       "items": [
         "Anthropic",
@@ -81,7 +84,6 @@
         "Gmail API",
         "Kaggle",
         "Linear",
-        "Meta WhatsApp / Graph",
         "Mixpanel",
         "MLflow",
         "Render API",
@@ -89,13 +91,12 @@
         "Sentry",
         "SerpApi",
         "Speechmatics",
-        "Threads API",
-        "Twilio"
+        "Threads API"
       ]
     },
     "apisIntegrated": {
       "status": "ok",
-      "value": 45,
+      "value": 46,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; client or endpoint used in non-test source",
       "items": [
         "Amazon Bedrock",
@@ -104,6 +105,7 @@
         "Amazon SES",
         "Amazon SQS",
         "Anthropic",
+        "AssemblyAI",
         "AWS (other services)",
         "AWS End User Messaging Social (WhatsApp)",
         "AWS Lambda",
@@ -505,14 +507,14 @@
       "providers": [
         {
           "name": "Meta WhatsApp / Graph",
-          "tier": "integrated",
+          "tier": "live-tested",
           "repos": 2,
           "publicRepos": [
             "AXXESSTRIAXIS",
             "callismatic"
           ],
           "integratedSince": "2026-07-02T21:04:39+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "META_APP_SECRET",
             "META_PAGE_ACCESS_TOKEN",
@@ -806,13 +808,14 @@
         },
         {
           "name": "Twilio",
-          "tier": "integrated",
-          "repos": 1,
+          "tier": "live-tested",
+          "repos": 2,
           "publicRepos": [
+            "AXXESSTRIAXIS",
             "callismatic"
           ],
           "integratedSince": "2026-09-13T12:56:34+05:30",
-          "liveTestedSince": null,
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
           "keys": [
             "TWILIO_AUTH_TOKEN"
           ]
@@ -1042,6 +1045,19 @@
           "keys": []
         },
         {
+          "name": "AssemblyAI",
+          "tier": "live-tested",
+          "repos": 1,
+          "publicRepos": [
+            "AXXESSTRIAXIS"
+          ],
+          "integratedSince": "2026-12-09T15:01:43+05:30",
+          "liveTestedSince": "2026-12-09T15:01:43+05:30",
+          "keys": [
+            "ASSEMBLYAI_API_KEY"
+          ]
+        },
+        {
           "name": "Google Calendar API",
           "tier": "live-tested",
           "repos": 1,
@@ -1108,19 +1124,6 @@
           "keys": []
         },
         {
-          "name": "AssemblyAI",
-          "tier": "embedded",
-          "repos": 1,
-          "publicRepos": [
-            "callismatic"
-          ],
-          "integratedSince": null,
-          "liveTestedSince": null,
-          "keys": [
-            "ASSEMBLYAI_API_KEY"
-          ]
-        },
-        {
           "name": "Slack",
           "tier": "embedded",
           "repos": 1,
@@ -1140,7 +1143,7 @@
         "2026-09": 11,
         "2026-10": 3,
         "2026-11": 3,
-        "2026-12": 11
+        "2026-12": 12
       }
     },
     "apisEmbedded": {
@@ -1197,18 +1200,17 @@
         "Zoom"
       ],
       "declaredOnly": [
-        "AssemblyAI",
         "Slack"
       ]
     },
     "loc": {
       "status": "ok",
-      "value": 193587,
+      "value": 193616,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; non-blank, non-comment lines, YAML/HTML/CSS left out; withDocs adds YAML/HTML/CSS and non-blank Markdown/MDX/reStructuredText/AsciiDoc lines",
-      "withMarkupAndConfig": 203765,
-      "docLines": 76957,
-      "withDocs": 280722,
-      "comments": 14140,
+      "withMarkupAndConfig": 203801,
+      "docLines": 83379,
+      "withDocs": 287180,
+      "comments": 14145,
       "topLanguages": [
         {
           "language": "TypeScript",
@@ -1222,12 +1224,12 @@
         },
         {
           "language": "JavaScript",
-          "code": 10101,
+          "code": 10130,
           "share": 5
         },
         {
           "language": "YAML",
-          "code": 7999,
+          "code": 8006,
           "share": 3.9
         },
         {
@@ -1273,7 +1275,7 @@
       "source": "GitHub Actions completed runs, last 30 days (success vs failure, cancelled and skipped left out)",
       "unit": "%",
       "runs": {
-        "success": 1656,
+        "success": 1653,
         "failure": 365
       },
       "partial": []
@@ -1285,15 +1287,15 @@
     },
     "contributions": {
       "status": "ok",
-      "value": 4406,
+      "value": 4410,
       "source": "GitHub GraphQL contributionsCollection, every year since the account was created (includes private when the token allows)",
-      "commits": 3618,
-      "pullRequests": 643,
+      "commits": 3620,
+      "pullRequests": 645,
       "reviews": 72,
       "issues": 36,
       "repositories": 34,
       "private": 0,
-      "calendar": 4406,
+      "calendar": 4410,
       "activeDays": 119,
       "streak": {
         "current": 11,
@@ -1316,7 +1318,7 @@
       "status": "ok",
       "value": 10.5,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; bytes of counted source files, each identical file once; repoDiskMb is GitHub's reported size (files, media and git history), leaving out a repository only when it is mostly copies and holds at least 10 files byte-identical to an earlier repository (path overlap alone keeps its size)",
-      "repoDiskMb": 130.2,
+      "repoDiskMb": 130.5,
       "copiesLeftOut": 1
     },
     "appsWeb": {
@@ -1426,10 +1428,10 @@
     },
     "pluginsAnthropic": {
       "status": "ok",
-      "value": 11,
+      "value": 26,
       "source": "26 own repositories (forks and archived left out, 1 more left out as copies of others), default branch, cloned 2026-12-10; .claude-plugin/plugin.json and SKILL.md files",
       "plugins": 2,
-      "skills": 9
+      "skills": 24
     },
     "pluginsOpenai": {
       "status": "ok",
@@ -1453,9 +1455,9 @@
     },
     "mergedPullRequests": {
       "status": "ok",
-      "value": 627,
+      "value": 629,
       "source": "GitHub search is:pr is:merged author:owner",
-      "last30Days": 332
+      "last30Days": 334
     },
     "walkthroughs": {
       "status": "ok",
@@ -1520,8 +1522,8 @@
         "Claude",
         "Copilot"
       ],
-      "agentCommits": 1802,
-      "agentPullRequests": 462
+      "agentCommits": 1804,
+      "agentPullRequests": 464
     },
     "agentsLocal": {
       "status": "ok",

@@ -274,21 +274,21 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-09 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-11 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-10 | [Live smoke: Twilio, AssemblyAI and WhatsApp Cloud API](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/654) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-10 | [Live smoke: Google Workspace APIs via the CI service account](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/653) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-10 | [Live smoke: APIs keyed from the Vercel project](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/651) |
+| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-10 | [Set up Redis with redisctl init (local Redis)](https://github.com/axxess-triaxis/axxess-suite/pull/17) |
+| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-10 | [fix(ts): envGuard decodes JWTs joined to a name (v0.6.3)](https://github.com/axxess-triaxis/axxess-suite/pull/16) |
+| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-10 | [fix(ts): envGuard catches underscore-joined tokens (v0.6.2)](https://github.com/axxess-triaxis/axxess-suite/pull/15) |
 | [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-09 | [Env guard and Groq defaults from the suite kit (step 18)](https://github.com/axxess-triaxis/port4lleo/pull/25) |
 | [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-09 | [Add live test of the Groq API](https://github.com/axxess-triaxis/port4lleo/pull/24) |
 | [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/port4lleo/pull/21) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-09 | [Live smoke: add OpenAI and Resend checks](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/645) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-09 | [Add live smoke test for integrated external APIs](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/643) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-08 | [Import withSentryConfig from &#64;sentry/nextjs/config (Sentry 11)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/639) |
 | [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-09 | [Env guard from the suite kit (step 19)](https://github.com/axxess-triaxis/Linksmarty/pull/5) |
 | [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-05 | [Linksmarty v1: lead import, exclusion list, ICP score, approval queue](https://github.com/axxess-triaxis/Linksmarty/pull/1) |
-| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-09 | [fix(ts): envGuard finds prefixed tokens and decodes JWT role (v0.6.1)](https://github.com/axxess-triaxis/axxess-suite/pull/14) |
-| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-07 | [feat(ci): reusable repowatch.yml and a weekly suite audit (step 12)](https://github.com/axxess-triaxis/axxess-suite/pull/8) |
-| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-07 | [feat(ci): reusable next-ci.yml for the pnpm + Next.js apps (step 11)](https://github.com/axxess-triaxis/axxess-suite/pull/7) |
 | [CopperNick-Vision](https://github.com/axxess-triaxis/CopperNick-Vision) | 2026-12-09 | [Add live test of the Gemini API](https://github.com/axxess-triaxis/CopperNick-Vision/pull/5) |
 | [CopperNick-Vision](https://github.com/axxess-triaxis/CopperNick-Vision) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/CopperNick-Vision/pull/2) |
 | [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-09 | [still-client and the suite kit for model, stage and secrets (step 17)](https://github.com/axxess-triaxis/Omnidamus/pull/22) |

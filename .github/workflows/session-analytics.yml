@@ -1,0 +1,49 @@
+name: Session analytics
+
+# profile/session-analytics.json is written and pushed once a day by a scheduled task on the machine where the
+# Claude Code sessions run (scripts/session-analytics/run-local.ps1): a runner cannot read local transcripts.
+# This workflow renders that file into the README block. The daily schedule keeps the "not refreshed" note honest
+# when the machine was off.
+on:
+  push:
+    branches: [main]
+    paths:
+      - profile/session-analytics.json
+      - scripts/session-analytics/**
+      - .github/workflows/session-analytics.yml
+  pull_request:
+    paths:
+      - scripts/session-analytics/**
+      - .github/workflows/session-analytics.yml
+  schedule:
+    - cron: "30 18 * * *" # 00:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit README.md
+
+concurrency: session-analytics
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test the scripts
+        run: node --test scripts/session-analytics/*.test.mjs
+      - name: Render the README block
+        if: github.event_name != 'pull_request'
+        id: render
+        run: |
+          cp README.md "$RUNNER_TEMP/before.md"
+          node scripts/session-analytics/render.mjs
+      - name: Commit
+        if: github.event_name != 'pull_request' && steps.render.outputs.changed == 'true'
+        run: |
+          node scripts/session-analytics/render.mjs guard --before "$RUNNER_TEMP/before.md" --after README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update session analytics" README.md
+          git pull --rebase
+          git push

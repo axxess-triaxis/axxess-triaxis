@@ -10,7 +10,7 @@ description: "STILL: the Triaxis Ventures event bus (Amazon EventBridge) that co
 | Language | Python |
 | Default branch | `main` |
 | License | None stated |
-| Last pushed | 2026-12-08 |
+| Last pushed | 2026-12-13 |
 
 STILL lets Triaxis Ventures' products talk to each other: AXXESS TRIaxis, Callismatic,
 Omnidamus, and whatever is built next. Products publish versioned events to one
@@ -297,10 +297,11 @@ product.
 
 ## Recent changes
 
-<sub>Generated 2026-12-06 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-13 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Date | Change |
 |---|---|
+| 2026-12-08 | [feat(axxess): Callismatic leads into the AXXESS CRM (Phase 2, off by default)](https://github.com/axxess-triaxis/STILL/pull/10) |
+| 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/STILL/pull/15) |
 | 2026-12-06 | [feat(render): refuse Render staging AXXESS hosts in the production stack (Suite R10)](https://github.com/axxess-triaxis/STILL/pull/18) |
 | 2026-12-06 | [Publish the STILL contract as the still-client package (AXXESS Suite step 6)](https://github.com/axxess-triaxis/STILL/pull/17) |
-| 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/STILL/pull/14) |

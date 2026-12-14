@@ -10,7 +10,7 @@ description: "Omnichannel conversational relay agent - AWS CDS Agentic AI Partne
 | Language | Python |
 | Default branch | `master` |
 | License | MIT |
-| Last pushed | 2026-12-09 |
+| Last pushed | 2026-12-13 |
 
 An omnichannel conversational relay agent, built for the **AWS Communication
 Developer Services (CDS) Agentic AI Partner Hackathon**
@@ -262,12 +262,10 @@ USD 0.50 a month, and Amazon Bedrock tokens are billed per use.
 
 ## Recent changes
 
-<sub>Generated 2026-11-29 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-13 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Date | Change |
 |---|---|
-| 2026-11-25 | [fix: one receipt per set of details, and no customer data in error logs](https://github.com/axxess-triaxis/Omnidamus/pull/15) |
-| 2026-11-25 | [fix: live defects and customer identifiers in logs](https://github.com/axxess-triaxis/Omnidamus/pull/12) |
-| 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/Omnidamus/pull/11) |
-| 2026-11-20 | [fix(start): grant lambda:InvokeFunction so the public /start URL is reachable](https://github.com/axxess-triaxis/Omnidamus/pull/9) |
-| 2026-11-20 | [feat: org-scoped conversations and an AXXESS start endpoint](https://github.com/axxess-triaxis/Omnidamus/pull/8) |
+| 2026-12-09 | [still-client and the suite kit for model, stage and secrets (step 17)](https://github.com/axxess-triaxis/Omnidamus/pull/22) |
+| 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/Omnidamus/pull/18) |
+| 2026-12-07 | [feat: read the customer's AXXESS lead history before replying (automation Phase 3)](https://github.com/axxess-triaxis/Omnidamus/pull/6) |

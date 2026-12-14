@@ -1,6 +1,6 @@
 # Triaxis Ventures documentation
 
-One page for each public repository of [axxess-triaxis](https://github.com/axxess-triaxis), built from that repository's README. Generated on 2026-12-10 by `scripts/gitbook-docs.mjs` in the profile repository; edit the source README, not these pages.
+One page for each public repository of [axxess-triaxis](https://github.com/axxess-triaxis), built from that repository's README. Generated on 2026-12-14 by `scripts/gitbook-docs.mjs` in the profile repository; edit the source README, not these pages.
 
 ## AXXESS TRIaxis and the AXXESS Suite
 
@@ -28,5 +28,6 @@ One page for each public repository of [axxess-triaxis](https://github.com/axxes
 ## Sites and profile
 
 - [triaxis-ventures](repos/triaxis-ventures.md)
+- [axxess-triaxis.github.io](repos/axxess-triaxis-github-io.md): Personal portfolio of Sudipta Koushik Sarmah, AI fullstack developer: featured projects, hackathon builds and every public repo, refreshed daily from the GitHub API
 - [axxess-triaxis](repos/axxess-triaxis.md): Profile README
 - [codespaces-react](repos/codespaces-react.md)

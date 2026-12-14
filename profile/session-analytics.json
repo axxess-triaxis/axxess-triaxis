@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-14T16:56:36.314Z",
+  "generatedAt": "2026-12-14T18:28:27.566Z",
   "note": "Aggregates only. Costs are API-equivalent at list prices, not subscription billing.",
   "values": {
     "sessions": {
-      "value": 123,
+      "value": 124,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "messages": {
-      "value": 154527,
+      "value": 154821,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "toolCalls": {
-      "value": 49190,
+      "value": 49294,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "activeDays": {
@@ -27,11 +27,11 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast7Days": {
-      "value": 11,
+      "value": 12,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast30Days": {
-      "value": 71,
+      "value": 72,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "cacheHitRatePct": {
@@ -39,42 +39,42 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "compactedSessionsPct": {
-      "value": 35.2,
+      "value": 34.7,
       "source": "cc-lens 0.4.1 (local API), last 30 days"
     },
     "subagentSessionsPct": {
-      "value": 45.5,
+      "value": 46,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "mcpSessionsPct": {
-      "value": 84.6,
+      "value": 84.7,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "planModeSessionsPct": {
-      "value": 11.4,
+      "value": 11.3,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "topTools": {
       "value": [
         {
           "name": "Bash",
-          "calls": 23404
+          "calls": 23453
         },
         {
           "name": "Edit",
-          "calls": 4815
+          "calls": 4827
         },
         {
           "name": "Read",
-          "calls": 4443
+          "calls": 4450
         },
         {
           "name": "Write",
-          "calls": 2654
+          "calls": 2658
         },
         {
           "name": "PowerShell",
-          "calls": 1641
+          "calls": 1653
         }
       ],
       "source": "cc-lens 0.4.1 (local API)"
@@ -88,8 +88,8 @@
         },
         {
           "model": "claude-opus-5-5",
-          "outputTokens": 45726454,
-          "costUsd": 9390
+          "outputTokens": 45904142,
+          "costUsd": 9420
         },
         {
           "model": "claude-opus-4-8",
@@ -100,31 +100,31 @@
       "source": "cc-lens 0.4.1 (local API) /api/costs?range=all, API-equivalent at list prices"
     },
     "costTotalUsd": {
-      "value": 24654,
+      "value": 24684,
       "source": "cc-lens 0.4.1 (local API) /api/costs?range=all, API-equivalent at list prices"
     },
     "costLast7DaysUsd": {
-      "value": 713,
+      "value": 742,
       "source": "cc-lens 0.4.1 (local API), API-equivalent at list prices"
     },
     "costLast30DaysUsd": {
-      "value": 4110,
+      "value": 4139,
       "source": "cc-lens 0.4.1 (local API), API-equivalent at list prices"
     },
     "costAltEstimateUsd": {
-      "value": 9383,
+      "value": 9398,
       "source": "yonk-labs/claude-session-analyzer@4ee2672, API-equivalent; prices models it does not know (e.g. Sonnet 5) at a default, so not comparable"
     },
     "outputTokens": {
-      "value": 34031143,
+      "value": 34091810,
       "source": "yonk-labs/claude-session-analyzer@4ee2672"
     },
     "cacheReadTokens": {
-      "value": 17732045207,
+      "value": 17750642331,
       "source": "yonk-labs/claude-session-analyzer@4ee2672"
     },
     "freshInputTokens": {
-      "value": 889161,
+      "value": 889331,
       "source": "yonk-labs/claude-session-analyzer@4ee2672"
     }
   }

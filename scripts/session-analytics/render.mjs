@@ -3,14 +3,19 @@
 //   node scripts/session-analytics/render.mjs [--data profile/session-analytics.json] [--readme README.md]
 //   node scripts/session-analytics/render.mjs guard --before FILE --after FILE
 //
-// Only the text between the two markers is ever changed. The data file is written on the machine where the
+// Two generated blocks: the badge row near the top of the README (BADGES_START/BADGES_END) and the full section
+// (START/END). Only the text between those markers is ever changed. The data file is written on the machine where the
 // sessions run (scripts/session-analytics/collect.mjs); when it is older than STALE_DAYS the block says so.
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const START = "<!-- session-analytics:start (generated; edits here are overwritten) -->";
 export const END = "<!-- session-analytics:end -->";
+export const BADGES_START = "<!-- session-analytics-badges:start (generated; edits here are overwritten) -->";
+export const BADGES_END = "<!-- session-analytics-badges:end -->";
 export const STALE_DAYS = 3;
+const COLOR = "D97757";
+const ANCHOR = "#claude-code-measured";
 
 const int = (n) => Math.round(n).toLocaleString("en-US");
 const usd = (n) => `$${int(n)}`;
@@ -22,6 +27,33 @@ const compact = (n) => {
 };
 const MODEL_NAMES = { "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5": "Sonnet 5", "claude-opus-4-8": "Opus 4.8", "claude-haiku-5-5": "Haiku 5.5" };
 const modelName = (id) => MODEL_NAMES[id] ?? id;
+
+/** shields.io static badge path segment: dashes and underscores doubled, the rest URL-encoded. */
+const shield = (text) => encodeURIComponent(text.replace(/-/g, "--").replace(/_/g, "__"));
+const pct = (n) => `${Math.round(n)}%`;
+const usdShort = (n) => (n >= 1000 ? `$${(n / 1000).toFixed(1)}K` : usd(n));
+
+/** The badge row, markers included: headline numbers linking to the full section. */
+export function badges(data) {
+  const v = Object.fromEntries(Object.entries(data.values).map(([k, x]) => [k, x.value]));
+  const asOf = data.generatedAt.slice(0, 10);
+  const items = [
+    ["Claude Code", `${int(v.sessions)} sessions`, `Claude Code: ${int(v.sessions)} sessions over ${v.activeDays} active days`],
+    ["Tokens generated", compact(v.outputTokens), `Claude Code output tokens: ${compact(v.outputTokens)}, each response counted once`],
+    ["Served from cache", `${v.cacheReadSharePct.toFixed(1)}%`, `Claude Code input tokens served from prompt cache: ${v.cacheReadSharePct}%`],
+    ["Subagents", `${pct(v.subagentSessionsPct)} of sessions`, `Subagents used in ${v.subagentSessionsPct}% of sessions`],
+    ["MCP", `${pct(v.mcpSessionsPct)} of sessions`, `MCP tools used in ${v.mcpSessionsPct}% of sessions`],
+    ["API-equivalent cost", usdShort(v.costTotalUsd), `Claude Code cost at Anthropic list prices: ${usd(v.costTotalUsd)} (not subscription billing)`],
+  ];
+  return [
+    BADGES_START,
+    `<p>`,
+    ...items.map(([label, message, alt]) =>
+      `  <a href="${ANCHOR}"><img alt="${alt} (${asOf})" src="https://img.shields.io/badge/${shield(label)}-${shield(message)}-${COLOR}"></a>`),
+    `</p>`,
+    BADGES_END,
+  ].join("\n");
+}
 
 /** The generated block, markers included. `now` decides whether the data is stale. */
 export function block(data, now = new Date()) {
@@ -53,26 +85,29 @@ export function block(data, now = new Date()) {
   return lines.join("\n");
 }
 
-function markers(text) {
-  const starts = text.split(START).length - 1;
-  const ends = text.split(END).length - 1;
-  if (starts !== 1 || ends !== 1 || text.indexOf(END) < text.indexOf(START)) throw new Error("README session-analytics markers are broken");
-  return [text.indexOf(START), text.indexOf(END) + END.length];
+function markers(text, start = START, end = END) {
+  const starts = text.split(start).length - 1;
+  const ends = text.split(end).length - 1;
+  if (starts !== 1 || ends !== 1 || text.indexOf(end) < text.indexOf(start)) throw new Error("README session-analytics markers are broken");
+  return [text.indexOf(start), text.indexOf(end) + end.length];
 }
 
-export function applyBlock(readme, generated) {
+export function applyBlock(readme, generated, start = START, end = END) {
   const eol = readme.includes("\r\n") ? "\r\n" : "\n";
   const text = readme.replace(/\r\n/g, "\n");
-  const [from, to] = markers(text);
+  const [from, to] = markers(text, start, end);
   return (text.slice(0, from) + generated + text.slice(to)).replace(/\n/g, eol);
 }
 
-/** True when the two READMEs differ only between the markers. */
+/** True when the two READMEs differ only inside the generated blocks. */
 export function onlyBlockChanged(before, after) {
   const outside = (readme) => {
-    const text = readme.replace(/\r\n/g, "\n");
-    const [from, to] = markers(text);
-    return text.slice(0, from) + text.slice(to);
+    let text = readme.replace(/\r\n/g, "\n");
+    for (const [start, end] of [[START, END], [BADGES_START, BADGES_END]]) {
+      const [from, to] = markers(text, start, end);
+      text = text.slice(0, from) + text.slice(to);
+    }
+    return text;
   };
   return outside(before) === outside(after);
 }
@@ -96,7 +131,7 @@ function main() {
   const readmePath = options.readme ?? "README.md";
   const data = JSON.parse(readFileSync(options.data ?? "profile/session-analytics.json", "utf8"));
   const readme = readFileSync(readmePath, "utf8");
-  const next = applyBlock(readme, block(data));
+  const next = applyBlock(applyBlock(readme, block(data)), badges(data), BADGES_START, BADGES_END);
   const changed = next !== readme;
   if (changed) writeFileSync(readmePath, next);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);

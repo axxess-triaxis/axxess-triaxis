@@ -21,7 +21,12 @@ try {
   git -C $clone pull --quiet --rebase
   if ($LASTEXITCODE) { throw "pull failed" }
 
-  node (Join-Path $clone "scripts\session-analytics\collect.mjs") --out (Join-Path $clone "profile\session-analytics.json")
+  # Task Scheduler runs without the Store app alias for python, so pass the interpreter's real path.
+  $python = (& py -3 -c "import sys; print(sys.executable)" 2>$null)
+  if (-not $python) { $python = (& python -c "import sys; print(sys.executable)" 2>$null) }
+  if (-not $python) { throw "python not found" }
+  $output = node (Join-Path $clone "scripts\session-analytics\collect.mjs") --out (Join-Path $clone "profile\session-analytics.json") --python $python 2>&1
+  $output | ForEach-Object { Write-Log "collect: $_" }
   if ($LASTEXITCODE) { throw "collect failed" }
 
   git -C $clone add profile/session-analytics.json

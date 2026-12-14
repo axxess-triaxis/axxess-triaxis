@@ -1,3 +1,8 @@
+<p>
+  <a href="https://axxess-triaxis.github.io"><img alt="Portfolio: axxess-triaxis.github.io" src="https://img.shields.io/badge/Portfolio-axxess--triaxis.github.io-B06BFF?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+</p>
+<p><b>Portfolio:</b> <a href="https://axxess-triaxis.github.io">axxess-triaxis.github.io</a>. Projects, hackathons and open-source work in one page.</p>
+
 <a href="https://www.git-ranker.com/users/axxess-triaxis"><img alt="Git Ranker tier and score for axxess-triaxis" src="https://www.git-ranker.com/api/v1/badges/U_kgDOEdJPfQ"></a>
 <p>
   <!-- CodersRank values copied from https://profile.codersrank.io/user/axxess-triaxis/ on 2026-12-10 (score 845.8). Static badges: the live

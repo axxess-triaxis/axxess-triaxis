@@ -49,39 +49,16 @@ Source: [CodersRank profile](https://profile.codersrank.io/user/axxess-triaxis/)
 
 </details>
 
+<!-- session-analytics-badges:start (generated; edits here are overwritten) -->
 <p>
-  <!-- AI-Native Builder (ai-native-builder.com) Claude Code report, read 2026-12-05: 100 of 108 sessions
-       sampled, 2026-07-26 to 2026-12-05. Static badges; update by hand. -->
-  <img alt="Claude Code maturity: 7.6/10, AI-Native Builder (2026-12-05)" src="https://img.shields.io/badge/Claude%20Code-7.6%2F10%20AI--Native%20Builder-D97757">
-  <img alt="Autonomy calibration 10/10" src="https://img.shields.io/badge/Autonomy-10%2F10-D97757">
-  <img alt="Oversight quality 9.8/10" src="https://img.shields.io/badge/Oversight-9.8%2F10-D97757">
-  <img alt="Task breadth 10/10" src="https://img.shields.io/badge/Task%20breadth-10%2F10-D97757">
-  <img alt="Max consecutive tool calls 117.5" src="https://img.shields.io/badge/Max%20tool--call%20chain-117.5-D97757">
+  <a href="#claude-code-measured"><img alt="Claude Code: 125 sessions over 50 active days (2026-12-14)" src="https://img.shields.io/badge/Claude%20Code-125%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code output tokens: 33.0M, each response counted once (2026-12-14)" src="https://img.shields.io/badge/Tokens%20generated-33.0M-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code input tokens served from prompt cache: 98.29% (2026-12-14)" src="https://img.shields.io/badge/Served%20from%20cache-98.3%25-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Subagents used in 45.6% of sessions (2026-12-14)" src="https://img.shields.io/badge/Subagents-46%25%20of%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="MCP tools used in 84.8% of sessions (2026-12-14)" src="https://img.shields.io/badge/MCP-85%25%20of%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code cost at Anthropic list prices: $5,606 (not subscription billing) (2026-12-14)" src="https://img.shields.io/badge/API--equivalent%20cost-%245.6K-D97757"></a>
 </p>
-
-<details>
-<summary><b>Claude Code maturity detail</b>: 7.6/10, AI-Native Builder, 108 sessions (2026-07-26 to 2026-12-05)</summary>
-
-| Dimension | Weight | Score |
-|---|---:|---:|
-| Delegation Intelligence | 25% | 4.4 |
-| Autonomy Calibration | 20% | 10.0 |
-| Oversight Quality | 20% | 9.8 |
-| Complexity Progression | 15% | 5.0 |
-| Task Breadth | 10% | 10.0 |
-| New Work Generation | 10% | 7.9 |
-
-| Benchmark (site's Anthropic engineering cohort) | Feb '25 | Aug '25 | Me |
-|---|---:|---:|---:|
-| Max consecutive tool calls (higher is better) | 9.8 | 21.2 | 117.5 |
-| Avg human turns per session (lower is better) | 6.2 | 4.1 | 10.8 |
-| Avg task complexity, 1-5 (higher is better) | 3.2 | 3.8 | 2.6 |
-
-**Task mix:** Debugging 21%, Feature Implementation 13%, Code Understanding 9%, Papercut Fix 6%, Refactoring 4%, Design & Planning 3%, Data Science 1%, Front-End 1%, Other 42%.
-
-Source: AI-Native Builder session analysis, read 2026-12-05.
-
-</details>
+<!-- session-analytics-badges:end -->
 
 <p>
   <!-- Self-generated card from .github/workflows/readme-stats.yml (github-readme-stats definitions: all-time authored

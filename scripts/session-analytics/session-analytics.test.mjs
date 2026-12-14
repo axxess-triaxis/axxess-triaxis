@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { summarise } from "./collect.mjs";
-import { END, START, applyBlock, block, onlyBlockChanged } from "./render.mjs";
+import { BADGES_END, BADGES_START, END, START, applyBlock, badges, block, onlyBlockChanged } from "./render.mjs";
 import { addLine, costOf, newState, totals } from "./tokens.mjs";
 
 const NOW = Date.parse("2026-12-15T00:00:00Z");
@@ -85,10 +85,20 @@ test("block flags stale data", () => {
   assert.match(block(DATA, new Date("2026-12-24T00:00:00Z")), /Not refreshed for 9 days/);
 });
 
+test("badges render shields that link to the section", () => {
+  const text = badges(DATA);
+  assert.ok(text.startsWith(BADGES_START) && text.endsWith(BADGES_END));
+  assert.match(text, /Claude%20Code-122%20sessions-D97757/);
+  assert.match(text, /API--equivalent%20cost-/);
+  assert.equal(text.match(/href="#claude-code-measured"/g).length, 6);
+});
+
 test("applyBlock replaces only the marked block and keeps CRLF", () => {
-  const readme = `# Me\r\n\r\n${START}\r\nold\r\n${END}\r\n\r\n## After\r\n`;
+  const readme = `# Me\r\n${BADGES_START}\r\n${BADGES_END}\r\n\r\n${START}\r\nold\r\n${END}\r\n\r\n## After\r\n`;
   const next = applyBlock(readme, block(DATA));
-  assert.ok(next.startsWith("# Me\r\n\r\n") && next.endsWith(`${END}\r\n\r\n## After\r\n`));
+  assert.ok(next.startsWith(`# Me\r\n${BADGES_START}`) && next.endsWith(`${END}\r\n\r\n## After\r\n`));
+  const both = applyBlock(next, badges(DATA), BADGES_START, BADGES_END);
+  assert.ok(onlyBlockChanged(readme, both));
   assert.ok(!next.includes("old"));
   assert.ok(onlyBlockChanged(readme, next));
   assert.ok(!onlyBlockChanged(readme, next.replace("## After", "## Changed")));

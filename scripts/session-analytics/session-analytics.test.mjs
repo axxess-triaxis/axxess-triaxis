@@ -1,74 +1,88 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseYonk, summarise } from "./collect.mjs";
+import { summarise } from "./collect.mjs";
 import { END, START, applyBlock, block, onlyBlockChanged } from "./render.mjs";
+import { addLine, costOf, newState, totals } from "./tokens.mjs";
 
-const YONK = `==========
-USAGE PROFILE  (122 sessions under /home/me/.claude/projects)
-==========
-  OUT (generated)    :      33,991,784 tok
-  IN  fresh (full $) :         889,065 tok
-  IN  cache-read     :  17,722,939,467 tok   <- standing context, replayed
-  IN  cache-write    :     306,998,280 tok
-  BLOAT (read/fresh) :         19934.4x
-  EST. SPEND         :      ~$9,373.43   (some models default-priced)
-`;
+const NOW = Date.parse("2026-12-15T00:00:00Z");
+const line = ({ id, req, model = "claude-opus-5-5", ts = "2026-12-14T10:00:00Z", usage }) =>
+  JSON.stringify({ type: "assistant", requestId: req, timestamp: ts, message: { id, model, usage } });
+const U = { input_tokens: 10, output_tokens: 1_000_000, cache_read_input_tokens: 2_000_000, cache_creation_input_tokens: 300, cache_creation: { ephemeral_1h_input_tokens: 100 } };
+
+test("addLine counts each response once and splits cache-write tiers", () => {
+  const state = newState();
+  addLine(state, line({ id: "m1", req: "r1", usage: U }), NOW);
+  addLine(state, line({ id: "m1", req: "r1", usage: U }), NOW); // the same response written on a second line
+  addLine(state, line({ id: "m2", req: "r2", usage: U, ts: "2026-10-01T00:00:00Z" }), NOW);
+  addLine(state, JSON.stringify({ type: "user", message: { usage: U } }), NOW);
+  addLine(state, "not json with \"usage\"", NOW);
+  addLine(state, line({ id: "m3", req: "r3", model: "<synthetic>", usage: U }), NOW);
+  const t = state.models["claude-opus-5-5"];
+  assert.deepEqual(t, { responses: 2, input: 20, output: 2_000_000, cacheRead: 4_000_000, write5m: 400, write1h: 200 });
+  assert.equal(state.last30["claude-opus-5-5"].responses, 1);
+  assert.equal(state.last7["claude-opus-5-5"].responses, 1);
+  assert.equal(state.models["<synthetic>"], undefined);
+});
+
+test("costOf uses list prices and leaves unknown models unpriced", () => {
+  const t = { input: 1e6, output: 1e6, cacheRead: 1e6, write5m: 1e6, write1h: 1e6 };
+  assert.equal(costOf("claude-opus-5-5", t), 4 + 20 + 0.2 + 5 + 8);
+  assert.equal(costOf("claude-sonnet-5", t), 2 + 10 + 0.2 + 2.5 + 4);
+  assert.equal(costOf("some-future-model", t), null);
+  const all = totals({ "claude-sonnet-5": { responses: 1, ...t }, "some-future-model": { responses: 1, ...t } });
+  assert.equal(all.output, 2e6);
+  assert.deepEqual(all.unpriced, ["some-future-model"]);
+});
 
 const CC = {
-  stats: { stats: { totalMessages: 1000, firstSessionDate: "2026-07-26T11:14:12.349Z" }, computed: { sessionCount: 122, totalToolCalls: 500, activeDays: 49 } },
-  costs: {
-    total_cost: 11151.2,
-    models: [
-      { model: "claude-opus-5-5", output_tokens: 10, estimated_cost: 9370.9 },
-      { model: "claude-haiku", output_tokens: 1, estimated_cost: 0.2 },
-    ],
-    by_project: [{ slug: "C:\\secret\\private-repo", display_name: "private-repo", estimated_cost: 5 }],
-  },
+  stats: { stats: { firstSessionDate: "2026-07-26T11:14:12.349Z" }, computed: { sessionCount: 122, totalToolCalls: 500, activeDays: 49 } },
   tools: {
     tools: [{ name: "Bash", total_calls: 300 }, { name: "mcp__ccd_turn__update_plan", total_calls: 200 }, { name: "Edit", total_calls: 100 }],
     feature_adoption: { task_agents: { pct: 0.459 }, mcp: { pct: 0.844 }, plan_mode: { pct: 0.115 } },
   },
-  insights: { cache_hit_rate: 0.9996, insights: [{ id: "compaction-thrash", affected_sessions: 25 }] },
+  insights: { insights: [{ id: "compaction-thrash", affected_sessions: 25 }] },
   activity: { streaks: { longest: 6 } },
-  digest7: { sessions: 14, total_cost: 1613.4, cache_hit_rate: 0.9999 },
-  digest30: { sessions: 70, total_cost: 4090.6, cache_hit_rate: 0.99967 },
+  digest7: { sessions: 14 },
+  digest30: { sessions: 70 },
 };
 
-test("parseYonk reads the totals block", () => {
-  assert.deepEqual(parseYonk(YONK), {
-    sessions: 122, outputTokens: 33991784, freshInputTokens: 889065, cacheReadTokens: 17722939467, cacheWriteTokens: 306998280, spendUsd: 9373.43,
-  });
-  assert.throws(() => parseYonk("nothing here"), /session count/);
-});
+function usage() {
+  const state = newState();
+  addLine(state, line({ id: "a", req: "1", usage: U }), NOW);
+  addLine(state, line({ id: "b", req: "2", model: "claude-sonnet-5", usage: U, ts: "2026-09-01T00:00:00Z" }), NOW);
+  return state;
+}
 
-test("summarise keeps aggregates only and labels costs", () => {
-  const s = summarise(CC, parseYonk(YONK));
-  const text = JSON.stringify(s);
-  assert.ok(!text.includes("private-repo") && !text.includes("secret"), "no project names or paths");
-  assert.ok(!text.includes("mcp__"), "no MCP tool names");
+test("summarise keeps aggregates only, with sources, and prices from the transcripts", () => {
+  const s = summarise(CC, usage());
+  assert.ok(!JSON.stringify(s).includes("mcp__"), "no MCP tool names");
   assert.equal(s.sessions.value, 122);
   assert.equal(s.compactedSessionsPct.value, 35.7);
-  assert.equal(s.cacheHitRatePct.value, 99.97);
-  assert.deepEqual(s.models.value, [{ model: "claude-opus-5-5", outputTokens: 10, costUsd: 9371 }]);
-  assert.match(s.costTotalUsd.source, /API-equivalent/);
+  assert.equal(s.apiResponses.value, 2);
+  assert.equal(s.outputTokens.value, 2_000_000);
+  assert.equal(s.cacheWriteTokens.value, 600);
+  assert.equal(s.costTotalUsd.value, Math.round(costOf("claude-opus-5-5", usage().models["claude-opus-5-5"]) + costOf("claude-sonnet-5", usage().models["claude-sonnet-5"])));
+  assert.equal(s.costLast7DaysUsd.value, 20); // only the Opus response is recent: 1M output at $20 + small reads
+  assert.deepEqual(s.models.value.map((m) => m.model), ["claude-opus-5-5", "claude-sonnet-5"]);
+  assert.match(s.costTotalUsd.source, /list prices/);
   for (const [key, entry] of Object.entries(s)) assert.ok(entry.source, `${key} has a source`);
 });
 
-const DATA = { generatedAt: "2026-12-10T16:00:00.000Z", values: summarise(CC, parseYonk(YONK)) };
+const DATA = { generatedAt: "2026-12-14T16:00:00.000Z", values: summarise(CC, usage()) };
 
-test("block renders the numbers and the API-equivalent caveat", () => {
-  const text = block(DATA, new Date("2026-12-11T00:00:00Z"));
+test("block renders tokens, costs and the caveats", () => {
+  const text = block(DATA, new Date("2026-12-15T00:00:00Z"));
   assert.ok(text.startsWith(START) && text.endsWith(END));
   assert.match(text, /\*\*122\*\*/);
-  assert.match(text, /\*\*\$11,151\*\* all time/);
-  assert.doesNotMatch(text, /second analyzer/);
-  assert.match(text, /Opus 5\.5 \$9,371/);
-  assert.match(text, /API-equivalent at list prices/);
+  assert.match(text, /\*\*2\.0M\*\* generated/);
+  assert.match(text, /each API response once/);
+  assert.match(text, /API-equivalent at Anthropic list prices/);
+  assert.match(text, /Opus 5\.5 \$/);
   assert.doesNotMatch(text, /Not refreshed/);
 });
 
 test("block flags stale data", () => {
-  assert.match(block(DATA, new Date("2026-12-20T00:00:00Z")), /Not refreshed for 9 days/);
+  assert.match(block(DATA, new Date("2026-12-24T00:00:00Z")), /Not refreshed for 9 days/);
 });
 
 test("applyBlock replaces only the marked block and keeps CRLF", () => {

@@ -1,17 +1,9 @@
 {
-  "generatedAt": "2026-12-14T18:28:27.566Z",
+  "generatedAt": "2026-12-14T18:54:18.060Z",
   "note": "Aggregates only. Costs are API-equivalent at list prices, not subscription billing.",
   "values": {
     "sessions": {
-      "value": 124,
-      "source": "cc-lens 0.4.1 (local API)"
-    },
-    "messages": {
-      "value": 154821,
-      "source": "cc-lens 0.4.1 (local API)"
-    },
-    "toolCalls": {
-      "value": 49294,
+      "value": 125,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "activeDays": {
@@ -27,105 +19,114 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast7Days": {
-      "value": 12,
+      "value": 13,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast30Days": {
-      "value": 72,
+      "value": 73,
       "source": "cc-lens 0.4.1 (local API)"
     },
-    "cacheHitRatePct": {
-      "value": 99.97,
-      "source": "cc-lens 0.4.1 (local API)"
-    },
-    "compactedSessionsPct": {
-      "value": 34.7,
-      "source": "cc-lens 0.4.1 (local API), last 30 days"
-    },
-    "subagentSessionsPct": {
-      "value": 46,
-      "source": "cc-lens 0.4.1 (local API)"
-    },
-    "mcpSessionsPct": {
-      "value": 84.7,
-      "source": "cc-lens 0.4.1 (local API)"
-    },
-    "planModeSessionsPct": {
-      "value": 11.3,
+    "toolCalls": {
+      "value": 49401,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "topTools": {
       "value": [
         {
           "name": "Bash",
-          "calls": 23453
+          "calls": 23511
         },
         {
           "name": "Edit",
-          "calls": 4827
+          "calls": 4829
         },
         {
           "name": "Read",
-          "calls": 4450
+          "calls": 4453
         },
         {
           "name": "Write",
-          "calls": 2658
+          "calls": 2669
         },
         {
           "name": "PowerShell",
-          "calls": 1653
+          "calls": 1654
         }
       ],
       "source": "cc-lens 0.4.1 (local API)"
+    },
+    "compactedSessionsPct": {
+      "value": 34.2,
+      "source": "cc-lens 0.4.1 (local API), last 30 days"
+    },
+    "subagentSessionsPct": {
+      "value": 45.6,
+      "source": "cc-lens 0.4.1 (local API)"
+    },
+    "mcpSessionsPct": {
+      "value": 84.8,
+      "source": "cc-lens 0.4.1 (local API)"
+    },
+    "planModeSessionsPct": {
+      "value": 11.2,
+      "source": "cc-lens 0.4.1 (local API)"
+    },
+    "apiResponses": {
+      "value": 48122,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
+    },
+    "outputTokens": {
+      "value": 32985908,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
+    },
+    "freshInputTokens": {
+      "value": 886645,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
+    },
+    "cacheReadTokens": {
+      "value": 17374393730,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
+    },
+    "cacheWriteTokens": {
+      "value": 300865917,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
+    },
+    "cacheReadSharePct": {
+      "value": 98.29,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; cache reads / all input tokens"
     },
     "models": {
       "value": [
         {
           "model": "claude-sonnet-5",
-          "outputTokens": 38965229,
-          "costUsd": 15263
+          "responses": 26726,
+          "outputTokens": 17969278,
+          "costUsd": 3358
         },
         {
           "model": "claude-opus-5-5",
-          "outputTokens": 45904142,
-          "costUsd": 9420
-        },
-        {
-          "model": "claude-opus-4-8",
-          "outputTokens": 8954,
-          "costUsd": 1
+          "responses": 21326,
+          "outputTokens": 14936634,
+          "costUsd": 2247
         }
       ],
-      "source": "cc-lens 0.4.1 (local API) /api/costs?range=all, API-equivalent at list prices"
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costTotalUsd": {
-      "value": 24684,
-      "source": "cc-lens 0.4.1 (local API) /api/costs?range=all, API-equivalent at list prices"
-    },
-    "costLast7DaysUsd": {
-      "value": 742,
-      "source": "cc-lens 0.4.1 (local API), API-equivalent at list prices"
+      "value": 5606,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast30DaysUsd": {
-      "value": 4139,
-      "source": "cc-lens 0.4.1 (local API), API-equivalent at list prices"
+      "value": 1372,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
-    "costAltEstimateUsd": {
-      "value": 9398,
-      "source": "yonk-labs/claude-session-analyzer@4ee2672, API-equivalent; prices models it does not know (e.g. Sonnet 5) at a default, so not comparable"
+    "costLast7DaysUsd": {
+      "value": 206,
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
-    "outputTokens": {
-      "value": 34091810,
-      "source": "yonk-labs/claude-session-analyzer@4ee2672"
-    },
-    "cacheReadTokens": {
-      "value": 17750642331,
-      "source": "yonk-labs/claude-session-analyzer@4ee2672"
-    },
-    "freshInputTokens": {
-      "value": 889331,
-      "source": "yonk-labs/claude-session-analyzer@4ee2672"
+    "unpricedModels": {
+      "value": [],
+      "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; models with no list price in tokens.mjs, tokens counted but not priced"
     }
   }
 }

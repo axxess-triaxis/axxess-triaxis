@@ -20,7 +20,7 @@ const compact = (n) => {
   if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
   return String(n);
 };
-const MODEL_NAMES = { "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5": "Sonnet 5", "claude-opus-4-8": "Opus 4.8" };
+const MODEL_NAMES = { "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5": "Sonnet 5", "claude-opus-4-8": "Opus 4.8", "claude-haiku-5-5": "Haiku 5.5" };
 const modelName = (id) => MODEL_NAMES[id] ?? id;
 
 /** The generated block, markers included. `now` decides whether the data is stale. */
@@ -35,18 +35,19 @@ export function block(data, now = new Date()) {
     START,
     "## Claude Code, measured",
     "",
-    `<sub>From my local Claude Code transcripts since ${v.firstSession}, as of ${asOf}.${stale} Aggregates only; costs are API-equivalent at list prices, not what my subscription bills. Every value and its source: [profile/session-analytics.json](./profile/session-analytics.json).</sub>`,
+    `<sub>From my local Claude Code transcripts since ${v.firstSession}, as of ${asOf}.${stale} Aggregates only. Tokens count each API response once; costs are API-equivalent at Anthropic list prices, not what my subscription bills. Every value and its source: [profile/session-analytics.json](./profile/session-analytics.json).</sub>`,
     "",
     "| | |",
     "|---|---|",
     `| Sessions | **${int(v.sessions)}** (${v.sessionsLast7Days} in the last 7 days, ${v.sessionsLast30Days} in 30) over ${v.activeDays} active days; longest streak ${v.longestStreakDays} days |`,
-    `| Volume | ${int(v.messages)} messages, ${int(v.toolCalls)} tool calls; ${compact(v.outputTokens)} tokens generated |`,
+    `| Volume | ${int(v.apiResponses)} model responses, ${int(v.toolCalls)} tool calls |`,
     `| Most used tools | ${tools} |`,
     `| Workflow | subagents in ${v.subagentSessionsPct}% of sessions, MCP tools in ${v.mcpSessionsPct}%, plan mode in ${v.planModeSessionsPct}% |`,
-    `| Context | ${v.cacheHitRatePct}% cache hit rate; ${compact(v.cacheReadTokens)} cache-read tokens vs ${compact(v.freshInputTokens)} fresh input; ${v.compactedSessionsPct}% of last-30-day sessions compacted |`,
-    `| Cost (API-equivalent) | **${usd(v.costTotalUsd)}** all time (${usd(v.costLast30DaysUsd)} last 30 days, ${usd(v.costLast7DaysUsd)} last 7); by model: ${models}. |`,
+    `| Tokens | **${compact(v.outputTokens)}** generated; input ${compact(v.cacheReadTokens)} cache reads, ${compact(v.cacheWriteTokens)} cache writes, ${compact(v.freshInputTokens)} uncached (${v.cacheReadSharePct}% of input served from cache) |`,
+    `| Context | ${v.compactedSessionsPct}% of last-30-day sessions ran long enough to compact |`,
+    `| Cost (API-equivalent) | **${usd(v.costTotalUsd)}** all time (${usd(v.costLast30DaysUsd)} last 30 days, ${usd(v.costLast7DaysUsd)} last 7); by model: ${models} |`,
     "",
-    "<sub>Generated daily by [scripts/session-analytics](./scripts/session-analytics) from cc-lens and claude-session-analyzer, run locally.</sub>",
+    "<sub>Generated daily by [scripts/session-analytics](./scripts/session-analytics): tokens and cost from the transcripts, sessions and tools from cc-lens, run locally.</sub>",
     END,
   ];
   return lines.join("\n");

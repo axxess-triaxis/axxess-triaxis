@@ -10,13 +10,13 @@ description: "AXXESS Suite shared kit: model defaults, stage and secrets helpers
 | Language | Python |
 | Default branch | `main` |
 | License | None stated |
-| Last pushed | 2026-12-09 |
+| Last pushed | 2026-12-10 |
 
 The shared kit for the **AXXESS Suite**: AXXESS TRIaxis, Callismatic, Omnidamus, PORT4LLEO and
 Linksmarty, with STILL as the harness (its contract ships as `still-client` from the STILL repo)
 and RepoWatch in CI/CD. Public. Products pin a release wheel by URL and hash.
 
-## What is in it (v0.6.1)
+## What is in it (v0.6.3)
 
 | Part | What |
 | --- | --- |
@@ -31,7 +31,7 @@ and RepoWatch in CI/CD. Public. Products pin a release wheel by URL and hash.
 | `scripts/render_deploy_guard.py` | The guard `render-deploy.yml` runs (step 10): staging never targets a production host, production only targets a registered one, the hook must be `https://api.render.com/deploy/...`. `render-deploy.yml` checks this repo out at its `suite-ref` with the caller's read-only `suite-token`. |
 | `.github/workflows/repowatch-weekly.yml` | Every Monday: axxess-workflows' `repowatch.yml` on the six suite repos and RepoWatch, then one open issue labelled `repowatch` is updated with the summary. This repo is public, so the report is too: give `REPOWATCH_TOKEN`, if ever set, no access to Dependabot alerts. |
 | `ts/` (`@axxess-suite/kit`, v0.3.0): `prodRegistry.ts` (generated) and `stage.ts` (`currentStage`, `isProductionIdentifier`, `requireNotProduction`, `sideEffectsAllowed`) | Same rules as the Python modules. |
-| `ts/` (`@axxess-suite/kit`, since v0.2.0) | TS kit for AXXESS, PORT4LLEO and Linksmarty: `models.ts` **generated** from `models.json` (`node ts/scripts/generate-models.mjs`; CI fails if stale), `paidModelsEnabled()`, `groqModelIds()`, `groqMaxTokens()`, and `findPublicSecrets()` (the `NEXT_PUBLIC_` secret guard lifted from PORT4LLEO; since v0.6.1 it finds token prefixes anywhere in the value, e.g. `Bearer ghp_...`, and decodes JWT payloads to check `role`). No dependencies; plain `.ts` with explicit `.ts` imports (needs `allowImportingTsExtensions`, or a bundler that resolves them). |
+| `ts/` (`@axxess-suite/kit`, since v0.2.0) | TS kit for AXXESS, PORT4LLEO and Linksmarty: `models.ts` **generated** from `models.json` (`node ts/scripts/generate-models.mjs`; CI fails if stale), `paidModelsEnabled()`, `groqModelIds()`, `groqMaxTokens()`, and `findPublicSecrets()` (the `NEXT_PUBLIC_` secret guard lifted from PORT4LLEO; since v0.6.1 it finds token prefixes anywhere in the value, e.g. `Bearer ghp_...` (and since v0.6.2 `KEY_ghp_...`, since v0.6.3 `KEY_eyJ...` JWTs too), and decodes JWT payloads to check `role`). No dependencies; plain `.ts` with explicit `.ts` imports (needs `allowImportingTsExtensions`, or a bundler that resolves them). |
 
 ```python
 from axxess_suite.models import build_model
@@ -57,7 +57,7 @@ Pin the wheel by URL and hash, so hash-locked, wheels-only installs (and images 
 the release notes give the exact line:
 
 ```
-axxess-suite[models] @ https://github.com/axxess-triaxis/axxess-suite/releases/download/v0.6.1/axxess_suite-0.6.1-py3-none-any.whl     --hash=sha256:<from SHA256SUMS>
+axxess-suite[models] @ https://github.com/axxess-triaxis/axxess-suite/releases/download/v0.6.3/axxess_suite-0.6.3-py3-none-any.whl     --hash=sha256:<from SHA256SUMS>
 ```
 
 An existing release is never replaced, because products pin its hash. For a tag pushed before

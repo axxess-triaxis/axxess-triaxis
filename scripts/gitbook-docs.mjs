@@ -24,7 +24,7 @@ export const GROUPS = [
   ["Research and hackathon projects", [
     "asura", "Picketty", "GALL-e-LEO", "CopperNick-Vision", "geoint-x", "Roadslug", "pulsemesh",
   ]],
-  ["Sites and profile", ["triaxis-ventures", "axxess-triaxis", "codespaces-react"]],
+  ["Sites and profile", ["triaxis-ventures", "axxess-triaxis.github.io", "axxess-triaxis", "codespaces-react"]],
 ];
 
 export function slug(name) {

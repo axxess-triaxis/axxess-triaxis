@@ -10,7 +10,7 @@ description: "A personal secretary AI agent with a phone operator built in -- ma
 | Language | Python |
 | Default branch | `master` |
 | License | MIT |
-| Last pushed | 2026-12-08 |
+| Last pushed | 2026-12-13 |
 
 **A personal secretary AI agent, with a phone operator built in.** It manages the parts of
 your day a real assistant would — WhatsApp messages, your to-do list, calendar, CRM, and
@@ -942,8 +942,12 @@ USD 0.50 a month, and Amazon Bedrock tokens are billed per use.
 
 ## Recent changes
 
-<sub>Generated 2026-12-06 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-13 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Date | Change |
 |---|---|
-| 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/callismatic/pull/22) |
+| 2026-12-08 | [feat(outbound): lead brief from AXXESS as background for the call agent (Phase 2)](https://github.com/axxess-triaxis/callismatic/pull/17) |
+| 2026-12-07 | [Stage and secrets from the suite kit; staging never publishes to the prod bus (step 16)](https://github.com/axxess-triaxis/callismatic/pull/29) |
+| 2026-12-07 | [Add Codespaces dev container](https://github.com/axxess-triaxis/callismatic/pull/26) |
+| 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/callismatic/pull/24) |
+| 2026-12-07 | [feat: still-client and the suite kit replace the vendored copies (step 15)](https://github.com/axxess-triaxis/callismatic/pull/28) |

@@ -189,7 +189,7 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 | Languages | 20 across original repos; by bytes about 62% TypeScript, 23% Python, 12% JavaScript, plus PLpgSQL, C#, Rust, Go, Java | GitHub REST `/repos/{repo}/languages`, 2026-12-10 |
 | Core code | about 280K lines across the suite | *CV*, founder-stated, 2026-12-02 |
 | CodersRank | **845.8, top 0.8%** overall (#4,838 of 628,595); worldwide T-SQL top 0.2%, PLpgSQL top 0.6%, Python top 0.9%, TypeScript top 1.2% | [CodersRank](https://profile.codersrank.io/user/axxess-triaxis/) profile and API, read 2026-12-15 |
-| Git Ranker | Diamond tier, score 11,505, top 9.57% (rank #36) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-14 (live badge at the top) |
+| Git Ranker | Diamond tier, score 11,560, top 9.31% (rank #35) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-14 (live badge at the top) |
 | GitScore | 253 / 1000 (grade C), top 3% of GitHub accounts | [GitScore](https://gitscore.live/axxess-triaxis) card, read 2026-12-10 (live card at the top) |
 | Gitalyze | 43 / 100, classed ML/AI Engineer | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis) report, read 2026-12-03 |
 | Claude Code sessions | **125** over 50 active days (26 Jul – 15 Dec 2026): 48,122 model responses, 49,401 tool calls; subagents in 46% of sessions, MCP tools in 85% | [cc-lens](https://github.com/Arindam200/cc-lens) 0.4.1 and local transcripts, 2026-12-15; refreshed daily in [Claude Code, measured](#claude-code-measured) |

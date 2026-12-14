@@ -190,6 +190,23 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 
 Third-party scores are computed from public repository activity. They are not audited rankings.
 
+<!-- session-analytics:start (generated; edits here are overwritten) -->
+## Claude Code, measured
+
+<sub>From my local Claude Code transcripts since 2026-07-26, as of 2026-12-14. Aggregates only; costs are API-equivalent at list prices, not what my subscription bills. Every value and its source: [profile/session-analytics.json](./profile/session-analytics.json).</sub>
+
+| | |
+|---|---|
+| Sessions | **123** (11 in the last 7 days, 71 in 30) over 50 active days; longest streak 6 days |
+| Volume | 154,527 messages, 49,190 tool calls; 34.0M tokens generated |
+| Most used tools | Bash 23,404 · Edit 4,815 · Read 4,443 · Write 2,654 · PowerShell 1,641 |
+| Workflow | subagents in 45.5% of sessions, MCP tools in 84.6%, plan mode in 11.4% |
+| Context | 99.97% cache hit rate; 17.7B cache-read tokens vs 889.2K fresh input; 35.2% of last-30-day sessions compacted |
+| Cost (API-equivalent) | **$24,654** all time ($4,110 last 30 days, $713 last 7); by model: Sonnet 5 $15,263 · Opus 5.5 $9,390 · Opus 4.8 $1. |
+
+<sub>Generated daily by [scripts/session-analytics](./scripts/session-analytics) from cc-lens and claude-session-analyzer, run locally.</sub>
+<!-- session-analytics:end -->
+
 ## The AXXESS Suite: one product to sell, four that run the company
 
 Triaxis Ventures sells **AXXESS TRIaxis**. The rest run the company itself, with Triaxis Ventures as Tenant 0 on every

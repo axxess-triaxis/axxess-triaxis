@@ -197,12 +197,12 @@ Third-party scores are computed from public repository activity. They are not au
 
 | | |
 |---|---|
-| Sessions | **123** (11 in the last 7 days, 71 in 30) over 50 active days; longest streak 6 days |
-| Volume | 154,527 messages, 49,190 tool calls; 34.0M tokens generated |
-| Most used tools | Bash 23,404 · Edit 4,815 · Read 4,443 · Write 2,654 · PowerShell 1,641 |
-| Workflow | subagents in 45.5% of sessions, MCP tools in 84.6%, plan mode in 11.4% |
-| Context | 99.97% cache hit rate; 17.7B cache-read tokens vs 889.2K fresh input; 35.2% of last-30-day sessions compacted |
-| Cost (API-equivalent) | **$24,654** all time ($4,110 last 30 days, $713 last 7); by model: Sonnet 5 $15,263 · Opus 5.5 $9,390 · Opus 4.8 $1. |
+| Sessions | **124** (12 in the last 7 days, 72 in 30) over 50 active days; longest streak 6 days |
+| Volume | 154,821 messages, 49,294 tool calls; 34.1M tokens generated |
+| Most used tools | Bash 23,453 · Edit 4,827 · Read 4,450 · Write 2,658 · PowerShell 1,653 |
+| Workflow | subagents in 46% of sessions, MCP tools in 84.7%, plan mode in 11.3% |
+| Context | 99.97% cache hit rate; 17.8B cache-read tokens vs 889.3K fresh input; 34.7% of last-30-day sessions compacted |
+| Cost (API-equivalent) | **$24,684** all time ($4,139 last 30 days, $742 last 7); by model: Sonnet 5 $15,263 · Opus 5.5 $9,420 · Opus 4.8 $1. |
 
 <sub>Generated daily by [scripts/session-analytics](./scripts/session-analytics) from cc-lens and claude-session-analyzer, run locally.</sub>
 <!-- session-analytics:end -->

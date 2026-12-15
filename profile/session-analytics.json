@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-15T13:04:02.745Z",
+  "generatedAt": "2026-12-15T16:32:07.374Z",
   "note": "Aggregates only. Costs are API-equivalent at list prices, not subscription billing.",
   "values": {
     "sessions": {
-      "value": 126,
+      "value": 127,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "activeDays": {
@@ -19,22 +19,22 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast7Days": {
-      "value": 10,
+      "value": 11,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast30Days": {
-      "value": 72,
+      "value": 73,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "toolCalls": {
-      "value": 49649,
+      "value": 49721,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "topTools": {
       "value": [
         {
           "name": "Bash",
-          "calls": 23645
+          "calls": 23658
         },
         {
           "name": "Edit",
@@ -50,45 +50,45 @@
         },
         {
           "name": "PowerShell",
-          "calls": 1664
+          "calls": 1690
         }
       ],
       "source": "cc-lens 0.4.1 (local API)"
     },
     "compactedSessionsPct": {
-      "value": 36.1,
+      "value": 35.6,
       "source": "cc-lens 0.4.1 (local API), last 30 days"
     },
     "subagentSessionsPct": {
-      "value": 45.2,
+      "value": 44.9,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "mcpSessionsPct": {
-      "value": 84.9,
+      "value": 85,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "planModeSessionsPct": {
-      "value": 11.1,
+      "value": 11,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "apiResponses": {
-      "value": 48351,
+      "value": 48385,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "outputTokens": {
-      "value": 34144533,
+      "value": 34187510,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "freshInputTokens": {
-      "value": 887199,
+      "value": 887279,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "cacheReadTokens": {
-      "value": 17430324929,
+      "value": 17436905520,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "cacheWriteTokens": {
-      "value": 301805673,
+      "value": 302040979,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "cacheReadSharePct": {
@@ -105,23 +105,23 @@
         },
         {
           "model": "claude-opus-5-5",
-          "responses": 21553,
-          "outputTokens": 15072794,
-          "costUsd": 2268
+          "responses": 21587,
+          "outputTokens": 15115771,
+          "costUsd": 2272
         }
       ],
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costTotalUsd": {
-      "value": 5637,
+      "value": 5641,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast30DaysUsd": {
-      "value": 1342,
+      "value": 1340,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast7DaysUsd": {
-      "value": 201,
+      "value": 185,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "unpricedModels": {

@@ -1,8 +1,9 @@
 // Token usage and API-equivalent cost straight from Claude Code transcripts. No dependencies; Node 20+.
 //
-// Claude Code writes one API response across several transcript lines and repeats the same `usage` on each, so
+// Claude Code writes one API response across several transcript lines and repeats its `usage` on each, so
 // summing every line overcounts (by ~2.6x on this machine). Each response is counted once, keyed by message id
-// and request id. Cost uses Anthropic first-party list prices; models not in PRICES are reported but not priced.
+// and request id. Its first lines can hold a partial output count (seen in subagents), so the highest is kept.
+// Cost uses Anthropic first-party list prices; models not in PRICES are reported but not priced.
 import { createReadStream, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
@@ -27,7 +28,7 @@ export function costOf(model, t) {
   return (t.input * p.input + t.output * p.output + t.cacheRead * p.cacheRead + t.write5m * p.write5m + t.write1h * p.write1h) / 1e6;
 }
 
-/** Accumulates one transcript line into `state`; ignores lines that are not assistant responses or were seen before. */
+/** Accumulates one transcript line into `state`, if it is an assistant response; a repeat only raises its output count. */
 export function addLine(state, line, now) {
   if (!line.includes('"usage"')) return;
   let entry;
@@ -40,13 +41,20 @@ export function addLine(state, line, now) {
   const usage = message?.usage;
   if (entry.type !== "assistant" || !usage || typeof usage !== "object" || message.model === "<synthetic>") return;
   const key = `${message.id}|${entry.requestId}`;
-  if (state.seen.has(key)) return;
-  state.seen.add(key);
+  const output = usage.output_tokens ?? 0;
+  const seen = state.seen.get(key);
+  if (seen) {
+    if (output > seen.output) {
+      for (const bucket of seen.buckets) bucket.output += output - seen.output;
+      seen.output = output;
+    }
+    return;
+  }
   const write1h = usage.cache_creation?.ephemeral_1h_input_tokens ?? 0;
   const tokens = {
     responses: 1,
     input: usage.input_tokens ?? 0,
-    output: usage.output_tokens ?? 0,
+    output,
     cacheRead: usage.cache_read_input_tokens ?? 0,
     write5m: (usage.cache_creation_input_tokens ?? 0) - write1h,
     write1h,
@@ -56,9 +64,10 @@ export function addLine(state, line, now) {
   if (age <= 30 * DAY) buckets.push((state.last30[message.model] ??= empty()));
   if (age <= 7 * DAY) buckets.push((state.last7[message.model] ??= empty()));
   for (const bucket of buckets) for (const [k, v] of Object.entries(tokens)) bucket[k] += v;
+  state.seen.set(key, { output, buckets });
 }
 
-export const newState = () => ({ seen: new Set(), models: {}, last30: {}, last7: {} });
+export const newState = () => ({ seen: new Map(), models: {}, last30: {}, last7: {} });
 
 /** Totals across models: tokens, priced cost and the models that could not be priced. */
 export function totals(byModel) {

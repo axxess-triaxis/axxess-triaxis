@@ -24,6 +24,17 @@ test("addLine counts each response once and splits cache-write tiers", () => {
   assert.equal(state.models["<synthetic>"], undefined);
 });
 
+test("addLine keeps the highest output count when a response's first line is partial", () => {
+  const state = newState();
+  const at = (output_tokens) => addLine(state, line({ id: "m1", req: "r1", usage: { ...U, output_tokens } }), NOW);
+  at(5);
+  at(700);
+  at(700);
+  at(300); // a lower count never reduces the total
+  const expected = { responses: 1, input: 10, output: 700, cacheRead: 2_000_000, write5m: 200, write1h: 100 };
+  for (const period of [state.models, state.last30, state.last7]) assert.deepEqual(period["claude-opus-5-5"], expected);
+});
+
 test("costOf uses list prices and leaves unknown models unpriced", () => {
   const t = { input: 1e6, output: 1e6, cacheRead: 1e6, write5m: 1e6, write1h: 1e6 };
   assert.equal(costOf("claude-opus-5-5", t), 4 + 20 + 0.2 + 5 + 8);

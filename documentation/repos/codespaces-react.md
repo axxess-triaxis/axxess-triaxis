@@ -1,3 +1,7 @@
+---
+description: "React and Vite starter for GitHub Codespaces, from GitHub's template; no product code yet"
+---
+
 # codespaces-react
 
 | | |

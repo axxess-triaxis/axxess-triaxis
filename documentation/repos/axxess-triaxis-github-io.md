@@ -11,7 +11,7 @@ description: "Personal portfolio of Sudipta Koushik Sarmah, AI fullstack develop
 | Language | HTML |
 | Default branch | `main` |
 | License | None stated |
-| Last pushed | 2026-12-14 |
+| Last pushed | 2026-12-15 |
 
 Portfolio site, served by GitHub Pages at https://axxess-triaxis.github.io.
 

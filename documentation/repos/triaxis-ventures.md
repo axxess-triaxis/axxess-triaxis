@@ -1,3 +1,7 @@
+---
+description: "Wix Velo page code for the Triaxis Ventures site, synced through Wix Git Integration; superseded by AXXESSTRIAXIS"
+---
+
 # triaxis-ventures
 
 | | |

@@ -1,6 +1,6 @@
 # Triaxis Ventures documentation
 
-One page for each public repository of [axxess-triaxis](https://github.com/axxess-triaxis), built from that repository's README. Generated on 2026-12-14 by `scripts/gitbook-docs.mjs` in the profile repository; edit the source README, not these pages.
+One page for each public repository of [axxess-triaxis](https://github.com/axxess-triaxis), built from that repository's README. Generated on 2026-12-15 by `scripts/gitbook-docs.mjs` in the profile repository; edit the source README, not these pages.
 
 ## AXXESS TRIaxis and the AXXESS Suite
 
@@ -27,7 +27,7 @@ One page for each public repository of [axxess-triaxis](https://github.com/axxes
 
 ## Sites and profile
 
-- [triaxis-ventures](repos/triaxis-ventures.md)
+- [triaxis-ventures](repos/triaxis-ventures.md): Wix Velo page code for the Triaxis Ventures site, synced through Wix Git Integration; superseded by AXXESSTRIAXIS
 - [axxess-triaxis.github.io](repos/axxess-triaxis-github-io.md): Personal portfolio of Sudipta Koushik Sarmah, AI fullstack developer: featured projects, hackathon builds and every public repo, refreshed daily from the GitHub API
 - [axxess-triaxis](repos/axxess-triaxis.md): Profile README
-- [codespaces-react](repos/codespaces-react.md)
+- [codespaces-react](repos/codespaces-react.md): React and Vite starter for GitHub Codespaces, from GitHub's template; no product code yet

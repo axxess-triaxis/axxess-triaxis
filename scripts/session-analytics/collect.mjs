@@ -75,6 +75,9 @@ export function summarise({ stats, tools, insights, activity, digest7, digest30 
   };
 }
 
+/** How long cc-lens may take to answer its first request: it reads every transcript, 30 s or more. Giving up early and asking again only adds to its work. */
+const START_LIMIT_MS = 300_000;
+
 function freePort() {
   return new Promise((resolve, reject) => {
     const server = createServer();
@@ -96,6 +99,9 @@ async function readCcLens(dir) {
     env: { ...process.env, PORT: String(port), HOSTNAME: "127.0.0.1", NEXT_TELEMETRY_DISABLED: "1" },
     stdio: "ignore",
   });
+  let exited = false;
+  child.on("error", () => (exited = true));
+  child.on("exit", () => (exited = true));
   const base = `http://127.0.0.1:${port}/api`;
   const get = async (path) => {
     const response = await fetch(`${base}/${path}`, { signal: AbortSignal.timeout(600_000) });
@@ -103,12 +109,14 @@ async function readCcLens(dir) {
     return response.json();
   };
   try {
-    for (let i = 0; ; i++) {
+    const deadline = Date.now() + START_LIMIT_MS;
+    for (;;) {
       try {
-        await fetch(`${base}/usage`, { signal: AbortSignal.timeout(5_000) });
+        await fetch(`${base}/usage`, { signal: AbortSignal.timeout(START_LIMIT_MS) });
         break;
       } catch {
-        if (i > 60) throw new Error("cc-lens server did not start");
+        if (exited) throw new Error("cc-lens server exited before it answered");
+        if (Date.now() > deadline) throw new Error("cc-lens server did not start");
         await new Promise((r) => setTimeout(r, 2_000));
       }
     }

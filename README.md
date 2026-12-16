@@ -49,12 +49,12 @@ Source: [CodersRank profile](https://profile.codersrank.io/user/axxess-triaxis/)
 
 <!-- session-analytics-badges:start (generated; edits here are overwritten) -->
 <p>
-  <a href="#claude-code-measured"><img alt="Claude Code: 128 sessions over 51 active days (2026-12-16)" src="https://img.shields.io/badge/Claude%20Code-128%20sessions-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Claude Code output tokens: 34.3M, each response counted once (2026-12-16)" src="https://img.shields.io/badge/Tokens%20generated-34.3M-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Claude Code input tokens served from prompt cache: 98.29% (2026-12-16)" src="https://img.shields.io/badge/Served%20from%20cache-98.3%25-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Subagents used in 45.3% of sessions (2026-12-16)" src="https://img.shields.io/badge/Subagents-45%25%20of%20sessions-D97757"></a>
-  <a href="#claude-code-measured"><img alt="MCP tools used in 85.2% of sessions (2026-12-16)" src="https://img.shields.io/badge/MCP-85%25%20of%20sessions-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Claude Code cost at Anthropic list prices: $5,658 (not subscription billing) (2026-12-16)" src="https://img.shields.io/badge/API--equivalent%20cost-%245.7K-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code: 130 sessions over 52 active days (2026-12-16)" src="https://img.shields.io/badge/Claude%20Code-130%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code output tokens: 34.5M, each response counted once (2026-12-16)" src="https://img.shields.io/badge/Tokens%20generated-34.5M-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code input tokens served from prompt cache: 98.27% (2026-12-16)" src="https://img.shields.io/badge/Served%20from%20cache-98.3%25-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Subagents used in 47.7% of sessions (2026-12-16)" src="https://img.shields.io/badge/Subagents-48%25%20of%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="MCP tools used in 85.4% of sessions (2026-12-16)" src="https://img.shields.io/badge/MCP-85%25%20of%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code cost at Anthropic list prices: $5,696 (not subscription billing) (2026-12-16)" src="https://img.shields.io/badge/API--equivalent%20cost-%245.7K-D97757"></a>
 </p>
 <!-- session-analytics-badges:end -->
 
@@ -180,13 +180,13 @@ Third-party scores are computed from public repository activity. They are not au
 
 | | |
 |---|---|
-| Sessions | **128** (7 in the last 7 days, 74 in 30) over 51 active days; longest streak 6 days |
-| Volume | 48,458 model responses, 49,886 tool calls |
-| Most used tools | Bash 23,747 · Edit 4,831 · Read 4,463 · Write 2,675 · PowerShell 1,697 |
-| Workflow | subagents in 45.3% of sessions, MCP tools in 85.2%, plan mode in 10.9% |
-| Tokens | **34.3M** generated; input 17.5B cache reads, 303.4M cache writes, 887.5K uncached (98.29% of input served from cache) |
-| Context | 35.1% of last-30-day sessions ran long enough to compact |
-| Cost (API-equivalent) | **$5,658** all time ($1,356 last 30 days, $190 last 7); by model: Sonnet 5 $3,368 · Opus 5.5 $2,289 |
+| Sessions | **130** (9 in the last 7 days, 76 in 30) over 52 active days; longest streak 6 days |
+| Volume | 48,676 model responses, 50,203 tool calls |
+| Most used tools | Bash 23,861 · Edit 4,835 · Read 4,472 · Write 2,684 · PowerShell 1,738 |
+| Workflow | subagents in 47.7% of sessions, MCP tools in 85.4%, plan mode in 10.8% |
+| Tokens | **34.5M** generated; input 17.5B cache reads, 306.7M cache writes, 888.0K uncached (98.27% of input served from cache) |
+| Context | 35.5% of last-30-day sessions ran long enough to compact |
+| Cost (API-equivalent) | **$5,696** all time ($1,367 last 30 days, $162 last 7); by model: Sonnet 5 $3,368 · Opus 5.5 $2,327 |
 
 <sub>Generated daily by [scripts/session-analytics](./scripts/session-analytics): tokens and cost from the transcripts, sessions and tools from cc-lens, run locally.</sub>
 <!-- session-analytics:end -->

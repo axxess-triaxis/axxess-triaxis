@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T17:03:45.731Z",
+  "generatedAt": "2026-12-18T18:14:46.078Z",
   "note": "Aggregates only. Costs are API-equivalent at list prices, not subscription billing.",
   "values": {
     "sessions": {
-      "value": 135,
+      "value": 141,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "activeDays": {
-      "value": 53,
+      "value": 54,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "firstSession": {
@@ -19,80 +19,80 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast7Days": {
-      "value": 13,
+      "value": 19,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast30Days": {
-      "value": 79,
+      "value": 84,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "toolCalls": {
-      "value": 50679,
+      "value": 51416,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "topTools": {
       "value": [
         {
           "name": "Bash",
-          "calls": 24088
+          "calls": 24506
         },
         {
           "name": "Edit",
-          "calls": 4836
+          "calls": 4840
         },
         {
           "name": "Read",
-          "calls": 4490
+          "calls": 4500
         },
         {
           "name": "Write",
-          "calls": 2792
+          "calls": 2811
         },
         {
           "name": "PowerShell",
-          "calls": 1744
+          "calls": 1762
         }
       ],
       "source": "cc-lens 0.4.1 (local API)"
     },
     "compactedSessionsPct": {
-      "value": 34.2,
+      "value": 35.7,
       "source": "cc-lens 0.4.1 (local API), last 30 days"
     },
     "subagentSessionsPct": {
-      "value": 47.4,
+      "value": 46.1,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "mcpSessionsPct": {
-      "value": 85.9,
+      "value": 86.5,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "planModeSessionsPct": {
-      "value": 10.4,
+      "value": 9.9,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "apiResponses": {
-      "value": 48895,
+      "value": 49537,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "outputTokens": {
-      "value": 35085752,
+      "value": 35467055,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "freshInputTokens": {
-      "value": 888493,
+      "value": 889949,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "cacheReadTokens": {
-      "value": 17558273111,
+      "value": 17694739101,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "cacheWriteTokens": {
-      "value": 310049834,
+      "value": 316617768,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once"
     },
     "cacheReadSharePct": {
-      "value": 98.26,
+      "value": 98.24,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; cache reads / all input tokens"
     },
     "models": {
@@ -105,23 +105,23 @@
         },
         {
           "model": "claude-opus-5-5",
-          "responses": 22072,
-          "outputTokens": 15949966,
-          "costUsd": 2374
+          "responses": 22712,
+          "outputTokens": 16327754,
+          "costUsd": 2461
         }
       ],
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costTotalUsd": {
-      "value": 5743,
+      "value": 5830,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast30DaysUsd": {
-      "value": 1371,
+      "value": 1393,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast7DaysUsd": {
-      "value": 149,
+      "value": 236,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "unpricedModels": {

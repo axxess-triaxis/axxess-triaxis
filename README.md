@@ -258,7 +258,7 @@ reported only when runs complete.
 
 Since Jul 2025 I have also worked as an independent AI domain evaluator (frontier model evaluations of reasoning, tool
 use and domain accuracy) and expert-network advisor. BBA (Financial Management), University of Calcutta · CFA Level I ·
-FRM Part I · CAIIB · AWS AI & ML Scholar (2026). NexFellow Fellow · NVIDIA Inception.
+FRM Part I · CAIIB · AWS AI & ML Scholar (2026) · LangChain Academy: [Introduction to LangChain - Python](https://academy.langchain.com/certificates/t5w6fhe9oq) (2026). NexFellow Fellow · NVIDIA Inception.
 
 ## How I hold claims
 

@@ -276,27 +276,27 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-17 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-19 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
+| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-18 | [Update CodersRank and Git Ranker figures (read 2026-12-18)](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/6) |
+| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-17 | [Add an AXXESS Lite link](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/5) |
+| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-16 | [Use the investor domain for the Investor demo button](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/4) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-18 | [feat(analytics): remove Mixpanel; PostHog is the one analytics tool](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/685) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-17 | [fix(deps): vite 8.3.7 for critical GHSA-p4f5-76q4-ffq7 (main gate red)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/680) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-16 | [refactor(dashboard): extract DashboardSection data loading and briefing export](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/674) |
 | [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-16 | [Update flagged Go, .NET, Python and web dependencies](https://github.com/axxess-triaxis/pulsemesh/pull/11) |
 | [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-08 | [fix: restrict CI workflow token permissions](https://github.com/axxess-triaxis/pulsemesh/pull/9) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-18 | [Live-test Kaggle and MLflow; fix both for current library versions](https://github.com/axxess-triaxis/asura/pull/21) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-09 | [Add live test of the hosted Ollama integration](https://github.com/axxess-triaxis/asura/pull/19) |
+| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-09 | [Integrate LinkML ontology validation and ODK](https://github.com/axxess-triaxis/asura/pull/18) |
 | [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-08 | [feat(outbound): lead brief from AXXESS as background for the call agent (Phase 2)](https://github.com/axxess-triaxis/callismatic/pull/17) |
 | [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-07 | [Stage and secrets from the suite kit; staging never publishes to the prod bus (step 16)](https://github.com/axxess-triaxis/callismatic/pull/29) |
 | [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-07 | [Add Codespaces dev container](https://github.com/axxess-triaxis/callismatic/pull/26) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-17 | [fix(deps): vite 8.3.7 for critical GHSA-p4f5-76q4-ffq7 (main gate red)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/680) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-16 | [refactor(dashboard): extract DashboardSection data loading and briefing export](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/674) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-16 | [refactor(dashboard): split buildDashboardSnapshot by data source, golden tests first](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/673) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-09 | [Add live test of the hosted Ollama integration](https://github.com/axxess-triaxis/asura/pull/19) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-09 | [Integrate LinkML ontology validation and ODK](https://github.com/axxess-triaxis/asura/pull/18) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-08 | [Add warn-only AI-Readiness Assess Gate workflow](https://github.com/axxess-triaxis/asura/pull/15) |
 | [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-17 | [Add an Azure Container Apps build of the routing agent](https://github.com/axxess-triaxis/Omnidamus/pull/23) |
 | [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-09 | [still-client and the suite kit for model, stage and secrets (step 17)](https://github.com/axxess-triaxis/Omnidamus/pull/22) |
 | [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/Omnidamus/pull/18) |
-| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-17 | [Add an AXXESS Lite link](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/5) |
-| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-16 | [Use the investor domain for the Investor demo button](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/4) |
-| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-16 | [Add an Investor demo link](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/3) |
 | [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-16 | [Update Next.js and flagged dependencies](https://github.com/axxess-triaxis/port4lleo/pull/29) |
 | [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-09 | [Env guard and Groq defaults from the suite kit (step 18)](https://github.com/axxess-triaxis/port4lleo/pull/25) |
 | [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-09 | [Add live test of the Groq API](https://github.com/axxess-triaxis/port4lleo/pull/24) |
@@ -317,7 +317,6 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 | [codespaces-react](https://github.com/axxess-triaxis/codespaces-react) | 2026-12-08 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/codespaces-react/pull/1) |
 | [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-16 | [Update Vitest to 4 and fix flagged dependencies](https://github.com/axxess-triaxis/Linksmarty/pull/9) |
 | [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-09 | [Env guard from the suite kit (step 19)](https://github.com/axxess-triaxis/Linksmarty/pull/5) |
-| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-05 | [Linksmarty v1: lead import, exclusion list, ICP score, approval queue](https://github.com/axxess-triaxis/Linksmarty/pull/1) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-16 | [Build still-client with setuptools 84.2.1](https://github.com/axxess-triaxis/STILL/pull/24) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-08 | [feat(axxess): Callismatic leads into the AXXESS CRM (Phase 2, off by default)](https://github.com/axxess-triaxis/STILL/pull/10) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-07 | [Add CodeQL analysis workflow](https://github.com/axxess-triaxis/STILL/pull/15) |

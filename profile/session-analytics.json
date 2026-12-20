@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:45:13.513Z",
+  "generatedAt": "2026-12-20T16:32:47.258Z",
   "note": "Aggregates only. Costs are API-equivalent at list prices, not subscription billing.",
   "values": {
     "sessions": {
@@ -23,7 +23,7 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast30Days": {
-      "value": 83,
+      "value": 81,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "toolCalls": {
@@ -56,7 +56,7 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "compactedSessionsPct": {
-      "value": 36.1,
+      "value": 37,
       "source": "cc-lens 0.4.1 (local API), last 30 days"
     },
     "subagentSessionsPct": {
@@ -117,7 +117,7 @@
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast30DaysUsd": {
-      "value": 1351,
+      "value": 1294,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast7DaysUsd": {

@@ -168,9 +168,9 @@ Account created 2 July 2026. Each number says where it comes from and when it wa
 | Git Ranker | Diamond tier, score 12,335, top 9.19% (rank #35) | [Git Ranker](https://www.git-ranker.com/users/axxess-triaxis) API, read 2026-12-21 (live badge at the top) |
 | GitScore | 256 / 1000 (grade C), top 3% of GitHub accounts | [GitScore](https://gitscore.live/axxess-triaxis) card, read 2026-12-18 (live card at the top) |
 | Gitalyze | 49 / 100 (classed ML/AI Engineer, 100% confidence) | [Gitalyze](https://gitalyze.dev?user=axxess-triaxis) report, read 2026-12-18 |
-| Claude Code sessions | **125** over 50 active days (26 Jul – 15 Dec 2026): 48,122 model responses, 49,401 tool calls; subagents in 46% of sessions, MCP tools in 85% | [cc-lens](https://github.com/Arindam200/cc-lens) 0.4.1 and local transcripts, 2026-12-15; refreshed daily in [Claude Code, measured](#claude-code-measured) |
-| Claude Code tokens | **33.0M** generated; input 17.4B cache reads, 300.9M cache writes, 0.89M uncached (98.3% served from cache) | Local transcripts, each API response counted once ([tokens.mjs](./scripts/session-analytics/tokens.mjs)), 2026-12-15 |
-| Claude Code cost (API-equivalent) | **$5,606** all time (Sonnet 5 $3,358, Opus 5.5 $2,247); actually billed as a subscription | Token counts above × [Anthropic list prices](https://platform.claude.com/docs/en/about-claude/pricing), 2026-12-15 |
+| Claude Code sessions | **145** over 55 active days (26 Jul – 21 Dec 2026): 49,635 model responses, 51,616 tool calls; subagents in 45% of sessions, MCP tools in 86% | [cc-lens](https://github.com/Arindam200/cc-lens) 0.4.1 and local transcripts, 2026-12-21; refreshed daily in [Claude Code, measured](#claude-code-measured) |
+| Claude Code tokens | **35.6M** generated; input 17.7B cache reads, 318.0M cache writes, 0.89M uncached (98.2% served from cache) | Local transcripts, each API response counted once ([tokens.mjs](./scripts/session-analytics/tokens.mjs)), 2026-12-21 |
+| Claude Code cost (API-equivalent) | **$5,849** all time (Sonnet 5 $3,368, Opus 5.5 $2,480); actually billed as a subscription | Token counts above × [Anthropic list prices](https://platform.claude.com/docs/en/about-claude/pricing), 2026-12-21 |
 
 Third-party scores are computed from public repository activity. They are not audited rankings.
 

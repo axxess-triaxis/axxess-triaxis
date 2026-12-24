@@ -50,12 +50,12 @@ Source: [CodersRank profile](https://profile.codersrank.io/user/axxess-triaxis/)
 
 <!-- session-analytics-badges:start (generated; edits here are overwritten) -->
 <p>
-  <a href="#claude-code-measured"><img alt="Claude Code: 158 sessions over 57 active days (2026-12-23)" src="https://img.shields.io/badge/Claude%20Code-158%20sessions-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Claude Code output tokens: 36.1M, each response counted once (2026-12-23)" src="https://img.shields.io/badge/Tokens%20generated-36.1M-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Claude Code input tokens served from prompt cache: 98.16% (2026-12-23)" src="https://img.shields.io/badge/Served%20from%20cache-98.2%25-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Subagents used in 41.1% of sessions (2026-12-23)" src="https://img.shields.io/badge/Subagents-41%25%20of%20sessions-D97757"></a>
-  <a href="#claude-code-measured"><img alt="MCP tools used in 86.7% of sessions (2026-12-23)" src="https://img.shields.io/badge/MCP-87%25%20of%20sessions-D97757"></a>
-  <a href="#claude-code-measured"><img alt="Claude Code cost at Anthropic list prices: $5,922 (not subscription billing) (2026-12-23)" src="https://img.shields.io/badge/API--equivalent%20cost-%245.9K-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code: 162 sessions over 58 active days (2026-12-24)" src="https://img.shields.io/badge/Claude%20Code-162%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code output tokens: 36.7M, each response counted once (2026-12-24)" src="https://img.shields.io/badge/Tokens%20generated-36.7M-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code input tokens served from prompt cache: 98.15% (2026-12-24)" src="https://img.shields.io/badge/Served%20from%20cache-98.2%25-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Subagents used in 40.7% of sessions (2026-12-24)" src="https://img.shields.io/badge/Subagents-41%25%20of%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="MCP tools used in 85.2% of sessions (2026-12-24)" src="https://img.shields.io/badge/MCP-85%25%20of%20sessions-D97757"></a>
+  <a href="#claude-code-measured"><img alt="Claude Code cost at Anthropic list prices: $5,922 (not subscription billing) (2026-12-24)" src="https://img.shields.io/badge/API--equivalent%20cost-%245.9K-D97757"></a>
 </p>
 <!-- session-analytics-badges:end -->
 
@@ -177,17 +177,17 @@ Third-party scores are computed from public repository activity. They are not au
 <!-- session-analytics:start (generated; edits here are overwritten) -->
 ## Claude Code, measured
 
-<sub>From my local Claude Code transcripts since 2026-07-26, as of 2026-12-23. Aggregates only. Tokens count each API response once; costs are API-equivalent at Anthropic list prices, not what my subscription bills. Every value and its source: [profile/session-analytics.json](./profile/session-analytics.json).</sub>
+<sub>From my local Claude Code transcripts since 2026-07-26, as of 2026-12-24. Aggregates only. Tokens count each API response once; costs are API-equivalent at Anthropic list prices, not what my subscription bills. Every value and its source: [profile/session-analytics.json](./profile/session-analytics.json).</sub>
 
 | | |
 |---|---|
-| Sessions | **158** (27 in the last 7 days, 98 in 30) over 57 active days; longest streak 6 days |
-| Volume | 50,227 model responses, 52,583 tool calls |
-| Most used tools | Bash 25,043 · Edit 4,840 · Read 4,615 · Write 2,827 · PowerShell 1,880 |
-| Workflow | subagents in 41.1% of sessions, MCP tools in 86.7%, plan mode in 8.9% |
-| Tokens | **36.1M** generated; input 17.8B cache reads, 334.4M cache writes, 891.5K uncached (98.16% of input served from cache) |
-| Context | 34.7% of last-30-day sessions ran long enough to compact |
-| Cost (API-equivalent) | **$5,922** all time ($1,362 last 30 days, $225 last 7); by model: Sonnet 5 $3,368 · Opus 5.5 $2,553 |
+| Sessions | **162** (25 in the last 7 days, 97 in 30) over 58 active days; longest streak 6 days |
+| Volume | 50,541 model responses, 53,104 tool calls |
+| Most used tools | Bash 25,408 · Edit 4,840 · Read 4,622 · Write 2,827 · PowerShell 1,889 |
+| Workflow | subagents in 40.7% of sessions, MCP tools in 85.2%, plan mode in 8.6% |
+| Tokens | **36.7M** generated; input 17.9B cache reads, 337.1M cache writes, 892.3K uncached (98.15% of input served from cache) |
+| Context | 36.1% of last-30-day sessions ran long enough to compact |
+| Cost (API-equivalent) | **$5,922** all time ($1,334 last 30 days, $164 last 7); by model: Sonnet 5 $3,368 · Opus 5.5 $2,553 |
 
 <sub>Generated daily by [scripts/session-analytics](./scripts/session-analytics): tokens and cost from the transcripts, sessions and tools from cc-lens, run locally.</sub>
 <!-- session-analytics:end -->

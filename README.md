@@ -276,13 +276,13 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-23 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-25 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(render): deploy staging from GitHub Actions and check the live commit](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/713) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-22 | [Re-sync the suite kit to v0.6.3 (env guard fixes)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/709) |
-| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-22 | [Groq defaults, env guard and prod registry from the suite kit (step 20)](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/648) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(automation): refresh the gaps README every day](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/740) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(automation): UiPath bot that checks the governance record](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/739) |
+| [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(ai): link the system card beside each answer](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/735) |
 | [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-18 | [Update CodersRank and Git Ranker figures (read 2026-12-18)](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/6) |
 | [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-17 | [Add an AXXESS Lite link](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/5) |
 | [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-16 | [Use the investor domain for the Investor demo button](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/4) |
@@ -305,9 +305,6 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 | [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-16 | [Update Vitest to 4 and fix flagged dependencies](https://github.com/axxess-triaxis/Linksmarty/pull/9) |
 | [axxess-workflows](https://github.com/axxess-triaxis/axxess-workflows) | 2026-12-14 | [Workflow comments: axxess-suite is public](https://github.com/axxess-triaxis/axxess-workflows/pull/5) |
 | [axxess-workflows](https://github.com/axxess-triaxis/axxess-workflows) | 2026-12-14 | [README: axxess-suite is public](https://github.com/axxess-triaxis/axxess-workflows/pull/4) |
-| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-10 | [Set up Redis with redisctl init (local Redis)](https://github.com/axxess-triaxis/axxess-suite/pull/17) |
-| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-10 | [fix(ts): envGuard decodes JWTs joined to a name (v0.6.3)](https://github.com/axxess-triaxis/axxess-suite/pull/16) |
-| [axxess-suite](https://github.com/axxess-triaxis/axxess-suite) | 2026-12-10 | [fix(ts): envGuard catches underscore-joined tokens (v0.6.2)](https://github.com/axxess-triaxis/axxess-suite/pull/15) |
 <!-- readme-activity:end -->
 
 ## GitHub activity

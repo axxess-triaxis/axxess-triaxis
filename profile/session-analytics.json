@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-26T18:36:44.426Z",
+  "generatedAt": "2026-12-27T16:31:32.718Z",
   "note": "Aggregates only. Costs are API-equivalent at list prices, not subscription billing.",
   "values": {
     "sessions": {
-      "value": 168,
+      "value": 171,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "activeDays": {
-      "value": 60,
+      "value": 61,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "firstSession": {
@@ -15,15 +15,15 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "longestStreakDays": {
-      "value": 6,
+      "value": 7,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast7Days": {
-      "value": 27,
+      "value": 30,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "sessionsLast30Days": {
-      "value": 86,
+      "value": 89,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "toolCalls": {
@@ -56,19 +56,19 @@
       "source": "cc-lens 0.4.1 (local API)"
     },
     "compactedSessionsPct": {
-      "value": 27.9,
+      "value": 27,
       "source": "cc-lens 0.4.1 (local API), last 30 days"
     },
     "subagentSessionsPct": {
-      "value": 39.3,
+      "value": 38.6,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "mcpSessionsPct": {
-      "value": 85.7,
+      "value": 84.2,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "planModeSessionsPct": {
-      "value": 8.3,
+      "value": 8.2,
       "source": "cc-lens 0.4.1 (local API)"
     },
     "apiResponses": {
@@ -117,7 +117,7 @@
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast30DaysUsd": {
-      "value": 1101,
+      "value": 1053,
       "source": "local transcripts (scripts/session-analytics/tokens.mjs), each API response counted once; Anthropic list prices (Claude API skill model table, cached 2026-11-03): cache writes 1.25x input (5 min) / 2x (1 h)"
     },
     "costLast7DaysUsd": {

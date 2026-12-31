@@ -276,7 +276,7 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-29 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-31 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
@@ -284,25 +284,12 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(automation): UiPath bot that checks the governance record](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/739) |
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(ai): link the system card beside each answer](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/735) |
 | [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-18 | [Update CodersRank and Git Ranker figures (read 2026-12-18)](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/6) |
-| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-17 | [Add an AXXESS Lite link](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/5) |
-| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-16 | [Use the investor domain for the Investor demo button](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/4) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-21 | [Check the Render host exactly in the staging rule test (CodeQL 1)](https://github.com/axxess-triaxis/STILL/pull/25) |
-| [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-16 | [Build still-client with setuptools 84.2.1](https://github.com/axxess-triaxis/STILL/pull/24) |
 | [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-21 | [Add an agent evaluation and prompt-injection suite](https://github.com/axxess-triaxis/callismatic/pull/32) |
 | [asura](https://github.com/axxess-triaxis/asura) | 2026-12-18 | [Live-test Kaggle and MLflow; fix both for current library versions](https://github.com/axxess-triaxis/asura/pull/21) |
 | [axxess-daily-skills](https://github.com/axxess-triaxis/axxess-daily-skills) | 2026-12-21 | [Drop an unused import from the merge rule](https://github.com/axxess-triaxis/axxess-daily-skills/commit/0b196b0a1dda3dacb9d8f0a13a97d9ff39952377) |
 | [axxess-daily-skills](https://github.com/axxess-triaxis/axxess-daily-skills) | 2026-12-21 | [Wait 10 minutes after the first check before calling a PR green](https://github.com/axxess-triaxis/axxess-daily-skills/commit/f0f66e532e401fdeb058e90957fed0abcf3d2345) |
 | [axxess-daily-skills](https://github.com/axxess-triaxis/axxess-daily-skills) | 2026-12-21 | [Queue runs that start together instead of skipping them](https://github.com/axxess-triaxis/axxess-daily-skills/commit/6af2605aa46cfe558247e84d8cd743e305058276) |
-| [port4lleo](https://github.com/axxess-triaxis/port4lleo) | 2026-12-16 | [Update Next.js and flagged dependencies](https://github.com/axxess-triaxis/port4lleo/pull/29) |
-| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | 2026-12-17 | [Add an Azure Container Apps build of the routing agent](https://github.com/axxess-triaxis/Omnidamus/pull/23) |
-| [pulsemesh](https://github.com/axxess-triaxis/pulsemesh) | 2026-12-16 | [Update flagged Go, .NET, Python and web dependencies](https://github.com/axxess-triaxis/pulsemesh/pull/11) |
-| [repowatch-app](https://github.com/axxess-triaxis/repowatch-app) | 2026-12-16 | [Add CI and update PyJWT](https://github.com/axxess-triaxis/repowatch-app/pull/11) |
-| [geoint-x](https://github.com/axxess-triaxis/geoint-x) | 2026-12-16 | [Add CI and update flagged dependencies](https://github.com/axxess-triaxis/geoint-x/pull/6) |
-| [Picketty](https://github.com/axxess-triaxis/Picketty) | 2026-12-16 | [Add CI and update Pillow](https://github.com/axxess-triaxis/Picketty/pull/5) |
-| [CopperNick-Vision](https://github.com/axxess-triaxis/CopperNick-Vision) | 2026-12-16 | [Add CI for the existing tests](https://github.com/axxess-triaxis/CopperNick-Vision/pull/6) |
-| [GALL-e-LEO](https://github.com/axxess-triaxis/GALL-e-LEO) | 2026-12-16 | [Add tests and CI for the agent strategies](https://github.com/axxess-triaxis/GALL-e-LEO/pull/5) |
-| [codespaces-react](https://github.com/axxess-triaxis/codespaces-react) | 2026-12-16 | [Update flagged development dependencies](https://github.com/axxess-triaxis/codespaces-react/pull/3) |
-| [Linksmarty](https://github.com/axxess-triaxis/Linksmarty) | 2026-12-16 | [Update Vitest to 4 and fix flagged dependencies](https://github.com/axxess-triaxis/Linksmarty/pull/9) |
 <!-- readme-activity:end -->
 
 ## GitHub activity

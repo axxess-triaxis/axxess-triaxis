@@ -276,17 +276,15 @@ Vitest · Playwright · pytest · Sentry · LangSmith · PostHog · Capacitor
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent work
 
-<sub>Generated 2026-12-31 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2027-01-01 from the public history of my repositories, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Repository | Date | Change |
 |---|---|---|
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(automation): refresh the gaps README every day](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/740) |
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(automation): UiPath bot that checks the governance record](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/739) |
 | [AXXESSTRIAXIS](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | 2026-12-23 | [feat(ai): link the system card beside each answer](https://github.com/axxess-triaxis/AXXESSTRIAXIS/pull/735) |
-| [axxess-triaxis.github.io](https://github.com/axxess-triaxis/axxess-triaxis.github.io) | 2026-12-18 | [Update CodersRank and Git Ranker figures (read 2026-12-18)](https://github.com/axxess-triaxis/axxess-triaxis.github.io/pull/6) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | 2026-12-21 | [Check the Render host exactly in the staging rule test (CodeQL 1)](https://github.com/axxess-triaxis/STILL/pull/25) |
 | [callismatic](https://github.com/axxess-triaxis/callismatic) | 2026-12-21 | [Add an agent evaluation and prompt-injection suite](https://github.com/axxess-triaxis/callismatic/pull/32) |
-| [asura](https://github.com/axxess-triaxis/asura) | 2026-12-18 | [Live-test Kaggle and MLflow; fix both for current library versions](https://github.com/axxess-triaxis/asura/pull/21) |
 | [axxess-daily-skills](https://github.com/axxess-triaxis/axxess-daily-skills) | 2026-12-21 | [Drop an unused import from the merge rule](https://github.com/axxess-triaxis/axxess-daily-skills/commit/0b196b0a1dda3dacb9d8f0a13a97d9ff39952377) |
 | [axxess-daily-skills](https://github.com/axxess-triaxis/axxess-daily-skills) | 2026-12-21 | [Wait 10 minutes after the first check before calling a PR green](https://github.com/axxess-triaxis/axxess-daily-skills/commit/f0f66e532e401fdeb058e90957fed0abcf3d2345) |
 | [axxess-daily-skills](https://github.com/axxess-triaxis/axxess-daily-skills) | 2026-12-21 | [Queue runs that start together instead of skipping them](https://github.com/axxess-triaxis/axxess-daily-skills/commit/6af2605aa46cfe558247e84d8cd743e305058276) |
